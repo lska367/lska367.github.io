@@ -1,0 +1,8 @@
+# 构建产物与本地缓存
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 系统文件
+.DS_Store
+*.swp

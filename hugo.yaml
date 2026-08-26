@@ -1,0 +1,83 @@
+# 个人博客配置 —— Hugo + PaperMod
+# 说明：黑色背景为主（defaultTheme: dark），中文优先
+baseURL: https://lska367.github.io/
+languageCode: zh-CN
+title: "lska367 的博客"
+theme: PaperMod
+enableRobotsTXT: true
+enableEmoji: true
+hasCJKLanguage: true
+timeZone: Asia/Shanghai
+
+# 首页文章列表来源
+params:
+  # --- 外观：深色为默认 ---
+  defaultTheme: dark          # 默认黑色背景
+  disableThemeToggle: false   # 保留右上角深浅切换开关（默认深色）
+  ShowReadingTime: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+  ShowShareButtons: false
+  ShowWordCount: true
+  comments: false
+
+  # 主页名片（Home-Info 模式，简洁）
+  homeInfoParams:
+    Title: "你好，我是 lska367 👋"
+    Content: >
+      这里记录我的学习与思考：
+      系统与存储方向的研究笔记（KV Cache、LLM 推理优化）、
+      读过的论文、踩过的坑，以及零碎的想法。
+
+  mainSections: ["posts"]
+
+  # 网站图标用 emoji，免去作图
+  assets:
+    favicon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>"
+
+  # KaTeX 数学公式（贴论文笔记时用得上，默认关闭，文章里加 math: true 按篇开启）
+  math: false
+
+  # 搜索（本地 index，部署后无需后端）
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+# 菜单
+menu:
+  main:
+    - identifier: home
+      name: 首页
+      url: /
+      weight: 1
+    - identifier: posts
+      name: 文章
+      url: /posts/
+      weight: 2
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 3
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 4
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 5
+
+# 代码高亮（深色风格，行号可选）
+markup:
+  highlight:
+    style: dracula
+    lineNos: false
+    noClasses: false
+
+# 自动把 merge 的 master 分支等这类特殊情况排除在发布外
+# （部署时用 GitHub Actions，这里不用额外配置）
