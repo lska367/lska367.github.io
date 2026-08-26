@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="lska367">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26282e"/>
+      <stop offset="1" stop-color="#16171b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <!-- 圆角底（深色，贴合黑底主题） -->
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#bg)" stroke="#33353c" stroke-width="1.5"/>
+  <!-- 细光圈 -->
+  <circle cx="60" cy="60" r="44" fill="none" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="35" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- 钢笔笔尖（写作/博客的意象） -->
+  <path d="M60 32 C68 32 77 60 81 77 C79 85 70 89 60 89 C50 89 41 85 39 77 C43 60 52 32 60 32 Z"
+        fill="url(#accent)"/>
+  <!-- 笔尖中缝 -->
+  <line x1="60" y1="89" x2="60" y2="74" stroke="#16171b" stroke-width="3" stroke-linecap="round"/>
+  <!-- 墨点 -->
+  <circle cx="60" cy="96" r="3" fill="#38bdf8" fill-opacity="0.7"/>
+</svg>

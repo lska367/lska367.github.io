@@ -1,7 +1,7 @@
 # 个人博客配置 —— Hugo + PaperMod
 # 说明：黑色背景为主（defaultTheme: dark），中文优先
 baseURL: https://lska367.github.io/
-languageCode: zh-CN
+locale: zh-CN
 title: "lska367 的博客"
 theme: PaperMod
 enableRobotsTXT: true
@@ -21,13 +21,22 @@ params:
   ShowWordCount: true
   comments: false
 
-  # 主页名片（Home-Info 模式，简洁）
-  homeInfoParams:
-    Title: "你好，我是 lska367 👋"
-    Content: >
-      这里记录我的学习与思考：
-      系统与存储方向的研究笔记（KV Cache、LLM 推理优化）、
-      读过的论文、踩过的坑，以及零碎的想法。
+  # 主页：Profile 模式（大头像 + 一句话简介，更有辨识度）
+  profileMode:
+    enabled: true
+    title: "lska367"
+    subtitle: "记录学习与思考：KV Cache / LLM 推理优化 / 系统与存储研究笔记、论文精读、踩坑日志。"
+    imageUrl: "/img/avatar.svg"
+    imageTitle: "lska367"
+    imageWidth: 140
+    imageHeight: 140
+
+  # 社交图标（显示在首页头像下方）
+  socialIcons:
+    - name: github
+      url: "https://github.com/lska367"
+    - name: email
+      url: "mailto:yangkamboy@outlook.com"
 
   mainSections: ["posts"]
 
