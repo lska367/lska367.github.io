@@ -272,7 +272,7 @@
   "beginner_roadmap": [
     {
       "stage": "STAGE 01 · 数学与机器学习根基",
-      "col": "#1b6b63",
+      "col": "#3ed6a8",
       "anchor": "#stage-01",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-01",
       "courses": "MIT 18.06 · 3Blue1Brown · MacKay ITILA · Stanford CS229",
@@ -302,7 +302,7 @@
     },
     {
       "stage": "STAGE 02 · Transformer 与大模型架构",
-      "col": "#2346ae",
+      "col": "#6ea8ff",
       "anchor": "#stage-02",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-02",
       "courses": "Stanford CS336 · Karpathy Zero to Hero · MIT 6.5940",
@@ -332,7 +332,7 @@
     },
     {
       "stage": "STAGE 03 · 体系结构、GPU 与操作系统",
-      "col": "#a87110",
+      "col": "#f4bf44",
       "anchor": "#stage-03",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-03",
       "courses": "DeepMind Scaling Book · CMU 15-418 · OSTEP · GPU MODE",
@@ -362,7 +362,7 @@
     },
     {
       "stage": "STAGE 04 · 分布式系统与高并发网络",
-      "col": "#c4532f",
+      "col": "#f27b55",
       "anchor": "#stage-04",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-04",
       "courses": "CMU 10-714 · HF Ultra-Scale Playbook · vLLM / SGLang Docs",
