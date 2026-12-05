@@ -263,7 +263,7 @@
       "num": 26,
       "id": "s26",
       "title": "全栈正交协同路径：不同场景的最优技术闭环",
-      "subtitle": "点击四大典型部署场景，观察信号流纵向贯通五层架构并实时分解各层乘数加速贡献",
+      "subtitle": "点击四大典型部署场景，观察信号流纵向贯通五层架构并实时分解同指标逐步增量倍率",
       "layer": "finale",
       "url": "https://lska367.github.io/slides/llm-inference/#s26",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=26"
