@@ -4395,7 +4395,16 @@ function setSvgCol(el, attr, val) {
   if (!el) return;
   const tag = (el.tagName || '').toLowerCase();
   const rAttr = el.getAttribute ? el.getAttribute('r') : null;
-  el.setAttribute(attr, String(darkSvgAttr(tag, attr, val, rAttr ? { r: rAttr } : null)));
+  const mapped = String(darkSvgAttr(tag, attr, val, rAttr ? { r: rAttr } : null));
+  if (attr === 'stroke' && el._skPaths && el._skPaths.length) {
+    el._skPaths.forEach(p => p.setAttribute('stroke', mapped));
+    return;
+  }
+  el.setAttribute(attr, mapped);
+  if (attr === 'fill' && el._skPaths && el._skPaths.length && el.dataset && el.dataset.skSolid === '1') {
+    const sc = RoughSketch._solidStrokeFor(mapped);
+    el._skPaths.forEach(p => p.setAttribute('stroke', sc));
+  }
 }
 
 function svgEl(tag, attrs = {}, text = null) {
@@ -4455,6 +4464,10 @@ function setCap(sid, txt) {
   if (el) {
     el.innerHTML = mathHtml(txt);
     if (window.RoughSketch) window.RoughSketch.renderElement(el, true);
+  }
+  if (window.RoughSketch) {
+    const svg = document.getElementById(sid + '-svg');
+    if (svg) window.RoughSketch.sketchSvgContent(svg);
   }
 }
 
@@ -4749,12 +4762,163 @@ const RoughSketch = {
     }
   },
 
+  _solidStrokeFor(fillCol) {
+    const low = String(fillCol || '').toLowerCase();
+    const map = {
+      '#2c58cc': '#7db4ff',
+      '#3b6be0': '#8cc0ff',
+      '#2952c4': '#7db4ff',
+      '#17786b': '#4ae0bc',
+      '#1d8a7a': '#56e8c4',
+      '#18756a': '#4ae0bc',
+      '#c44d2a': '#ff9470',
+      '#c24d29': '#ff9470',
+      '#98660e': '#f7c852',
+      '#8d6210': '#f7c852',
+      '#96650d': '#f7c852',
+      '#22699e': '#66c6fa',
+      '#0a1026': '#7c98d4',
+      '#131b33': '#526ca6',
+      '#141d36': '#526ca6',
+      '#1a2442': '#5b76b0',
+      '#1b2646': '#5b76b0',
+      '#1c2748': '#5b76b0',
+      '#202c50': '#627eba',
+      '#233056': '#6884c2',
+      '#28365e': '#6e8bc9',
+      '#2e3e6a': '#7692d0'
+    };
+    return map[low] || '#789be0';
+  },
+
+  _roundedRectAt(ox, oy, w, h, r, rough, rnd) {
+    const x0 = ox, y0 = oy, x1 = ox + w, y1 = oy + h;
+    const cr = Math.max(4, Math.min(r, w * 0.24, h * 0.36));
+    const j = (s) => (rnd() - 0.5) * 2 * rough * s;
+    const parts = [];
+    parts.push(this._bowedLine(x0 + cr, y0, x1 - cr, y0, rough, rnd, true));
+    parts.push(`Q ${(x1 + j(1.65)).toFixed(1)} ${(y0 + j(1.65)).toFixed(1)} ${(x1 + j(1.15)).toFixed(1)} ${(y0 + cr + j(1.15)).toFixed(1)}`);
+    parts.push(this._bowedLine(x1, y0 + cr, x1, y1 - cr, rough, rnd, false));
+    parts.push(`Q ${(x1 + j(1.65)).toFixed(1)} ${(y1 + j(1.65)).toFixed(1)} ${(x1 - cr + j(1.15)).toFixed(1)} ${(y1 + j(1.15)).toFixed(1)}`);
+    parts.push(this._bowedLine(x1 - cr, y1, x0 + cr, y1, rough, rnd, false));
+    parts.push(`Q ${(x0 + j(1.65)).toFixed(1)} ${(y1 + j(1.65)).toFixed(1)} ${(x0 + j(1.15)).toFixed(1)} ${(y1 - cr + j(1.15)).toFixed(1)}`);
+    parts.push(this._bowedLine(x0, y1 - cr, x0, y0 + cr, rough, rnd, false));
+    parts.push(`Q ${(x0 + j(1.65)).toFixed(1)} ${(y0 + j(1.65)).toFixed(1)} ${(x0 + cr + j(1.75)).toFixed(1)} ${(y0 + j(1.45)).toFixed(1)}`);
+    return parts.join(' ');
+  },
+
+  sketchSvgContent(svg) {
+    if (!svg) return;
+    // Only sketch static diagram layer (#sN-static) or standalone chapter stack SVGs (never dynamic #sN-anim!)
+    const host = svg.querySelector('[id$="-static"]') || svg;
+    const rects = Array.from(host.querySelectorAll('rect'));
+    const svgId = svg.id || (svg.closest('.slide') && svg.closest('.slide').id) || 'svg';
+
+    rects.forEach((rect, idx) => {
+      if (rect.dataset.skDone === '1' || rect.dataset.noSketch === '1') return;
+      if (rect.closest('[id$="-anim"]') || rect.closest('.svg-sketch-outline')) return;
+
+      const x = parseFloat(rect.getAttribute('x') || '0');
+      const y = parseFloat(rect.getAttribute('y') || '0');
+      const w = parseFloat(rect.getAttribute('width') || '0');
+      const h = parseFloat(rect.getAttribute('height') || '0');
+      if (Number.isNaN(w) || Number.isNaN(h) || w < 38 || h < 22) return;
+
+      // Detect flush inner header cap / left badge strip sitting inside immediately preceding card rect
+      const prev = idx > 0 ? rects[idx - 1] : null;
+      if (prev && prev.parentElement === rect.parentElement) {
+        const px = parseFloat(prev.getAttribute('x') || 'NaN');
+        const py = parseFloat(prev.getAttribute('y') || 'NaN');
+        const pw = parseFloat(prev.getAttribute('width') || 'NaN');
+        const ph = parseFloat(prev.getAttribute('height') || 'NaN');
+        const sameOrigin = Math.abs(px - x) < 1.5 && Math.abs(py - y) < 1.5;
+        const isHeaderStrip = sameOrigin && Math.abs(pw - w) < 1.5 && h < ph * 0.55;
+        const isLeftBadge = sameOrigin && Math.abs(ph - h) < 1.5 && w < pw * 0.35;
+        if (isHeaderStrip || isLeftBadge) {
+          rect.setAttribute('rx', '7');
+          rect.setAttribute('ry', '7');
+          rect.dataset.skDone = '1';
+          return;
+        }
+      }
+
+      const origStroke = rect.getAttribute('stroke');
+      const fill = rect.getAttribute('fill') || '';
+      const hasStroke = Boolean(origStroke && origStroke !== 'none' && origStroke !== 'transparent');
+      const isSolid = !hasStroke;
+      if (isSolid && (!fill || fill === 'none' || fill === 'transparent')) return;
+
+      const cr = Math.max(6, Math.min(11, w * 0.14, h * 0.28));
+      rect.setAttribute('rx', cr.toFixed(1));
+      rect.setAttribute('ry', cr.toFixed(1));
+
+      const strokeCol = hasStroke ? origStroke : this._solidStrokeFor(fill);
+      const swBase = parseFloat(rect.getAttribute('stroke-width') || '1.5');
+      const sw1 = Math.max(1.35, Math.min(2.3, swBase * 1.08));
+      const sw2 = Math.max(0.95, sw1 * 0.68);
+      const dash = rect.getAttribute('stroke-dasharray') || '';
+      const opAttr = rect.getAttribute('opacity');
+      const rough = Math.min(1.05, Math.max(0.58, Math.min(w, h) / 72));
+
+      const seedBase = `${svgId}:r${idx}:${Math.round(x)},${Math.round(y)},${Math.round(w)}x${Math.round(h)}`;
+      const d1 = this._roundedRectAt(x, y, w, h, cr, rough, this._rng(this._hash(seedBase + ':1')));
+      const d2 = this._roundedRectAt(x, y, w, h, cr, rough * 1.24, this._rng(this._hash(seedBase + ':2')));
+
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'svg-sketch-outline');
+      g.setAttribute('pointer-events', 'none');
+      if (opAttr) g.setAttribute('opacity', opAttr);
+
+      const mkPath = (d, sw, op) => {
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', strokeCol);
+        p.setAttribute('stroke-width', sw.toFixed(2));
+        p.setAttribute('stroke-opacity', op);
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        if (dash) p.setAttribute('stroke-dasharray', dash);
+        return p;
+      };
+
+      const p1 = mkPath(d1, sw1, hasStroke ? '0.94' : '0.78');
+      const p2 = mkPath(d2, sw2, hasStroke ? '0.74' : '0.54');
+      g.appendChild(p1);
+      g.appendChild(p2);
+
+      rect.setAttribute('stroke', 'none');
+      rect.dataset.skDone = '1';
+      if (isSolid) rect.dataset.skSolid = '1';
+      rect._skPaths = [p1, p2];
+
+      if (rect.parentElement) {
+        let anchor = rect;
+        const nxt = idx + 1 < rects.length ? rects[idx + 1] : null;
+        if (nxt && nxt.parentElement === rect.parentElement) {
+          const nx = parseFloat(nxt.getAttribute('x') || 'NaN');
+          const ny = parseFloat(nxt.getAttribute('y') || 'NaN');
+          const nw = parseFloat(nxt.getAttribute('width') || 'NaN');
+          const nh = parseFloat(nxt.getAttribute('height') || 'NaN');
+          const sameOrig = Math.abs(nx - x) < 1.5 && Math.abs(ny - y) < 1.5;
+          if (sameOrig && ((Math.abs(nw - w) < 1.5 && nh < h * 0.55) || (Math.abs(nh - h) < 1.5 && nw < w * 0.35))) {
+            anchor = nxt;
+          }
+        }
+        rect.parentElement.insertBefore(g, anchor.nextSibling);
+      }
+    });
+  },
+
   renderScope(root, force = false) {
     if (!root) return;
     const targets = [];
     if (root.matches && root.matches(this._selector)) targets.push(root);
     root.querySelectorAll(this._selector).forEach(el => targets.push(el));
     targets.forEach(el => this.renderElement(el, force));
+    root.querySelectorAll('.svg-viewport > svg, .chapter-stack-card > svg').forEach(svg => {
+      this.sketchSvgContent(svg);
+    });
   },
 
   renderActive(force = false) {
@@ -7260,7 +7424,7 @@ ANIM_CONTROLLERS.s23 = {
       st.appendChild(svgEl('text', { x: 400, y: 92, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#14183c' }, '混布 GPU 实例 (同时承接长 Prefill + 高并发 Decode)'));
 
       // Animated interference wave bar
-      this.colocBar = svgEl('rect', { x: 136, y: 114, width: 240, height: 64, rx: 2, fill: '#c4532f' });
+      this.colocBar = svgEl('rect', { x: 136, y: 114, width: 240, height: 64, rx: 6, fill: '#c4532f', 'data-no-sketch': '1' });
       st.appendChild(this.colocBar);
       st.appendChild(svgEl('text', { x: 256, y: 151, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#f8faf9' }, '突发 32K Prefill 抢占算力'));
 
