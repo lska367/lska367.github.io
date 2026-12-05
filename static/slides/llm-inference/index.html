@@ -1793,6 +1793,77 @@ input[type="range"].clay-slider::-moz-range-thumb {
     transition-duration: 0.15s !important;
   }
 }
+
+/* ===========================================
+   12. EXCALIDRAW / ROUGH-SVG HAND-DRAWN SKETCH CARD OVERLAY
+   Double-pass wobbly rounded ink outline + 42-deg diagonal hachure fill
+   =========================================== */
+.has-sketch {
+  position: relative !important;
+  isolation: isolate;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.has-sketch::before,
+.has-sketch::after {
+  display: none !important;
+}
+.has-sketch > svg.sketch-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: -1;
+  filter: drop-shadow(0 6px 14px rgba(13, 20, 64, 0.10));
+}
+.slide[data-layer="finale"] .has-sketch > svg.sketch-frame {
+  filter: drop-shadow(0 10px 24px rgba(4, 8, 28, 0.42));
+}
+.tile-tab.has-sketch > svg.sketch-frame,
+.prereq-inline.has-sketch > svg.sketch-frame,
+.method-item.has-sketch > svg.sketch-frame,
+.stone-caption.has-sketch > svg.sketch-frame,
+.chapter-step.has-sketch > svg.sketch-frame,
+.cover-pillar.has-sketch > svg.sketch-frame,
+.rm-card.has-sketch > svg.sketch-frame,
+.guide-prereq-card.has-sketch > svg.sketch-frame,
+.guide-analogy.has-sketch > svg.sketch-frame {
+  filter: drop-shadow(0 2px 5px rgba(13, 20, 64, 0.07));
+}
+.tile-tab.has-sketch {
+  color: var(--ink) !important;
+  text-shadow: 0 0 6px rgba(255, 255, 252, 0.92);
+}
+.tile-tab.active.has-sketch {
+  color: #14183c !important;
+  font-weight: 800;
+  text-shadow: 0 0 7px rgba(255, 250, 232, 0.96);
+}
+.formula-card.has-sketch,
+.method-card.has-sketch,
+.method-item.has-sketch,
+.prereq-inline.has-sketch,
+.stone-caption.has-sketch,
+.mech-header-slab.has-sketch,
+.chapter-eq.has-sketch,
+.chapter-prereq.has-sketch,
+.chapter-step.has-sketch,
+.cover-eq-band.has-sketch,
+.cover-pillar.has-sketch,
+.guide-analogy.has-sketch,
+.guide-prereq-card.has-sketch,
+.rm-card.has-sketch {
+  text-shadow: 0 0 8px rgba(255, 255, 253, 0.92), 0 0 3px rgba(255, 255, 253, 0.98);
+}
+.causal-card.has-sketch,
+.guide-try.has-sketch {
+  text-shadow: 0 1px 4px rgba(10, 16, 48, 0.85);
+}
 </style>
 </head>
 <body>
@@ -4149,7 +4220,15 @@ const TesseraWall = {
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = 'rgba(20, 24, 60, 0.036)';
+      // Crisp sketchbook graph-paper grid (major 48px + fine 16px sub-grid)
+      ctx.strokeStyle = 'rgba(22, 32, 68, 0.028)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let gx = 16; gx < W; gx += 16) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+      for (let gy = 16; gy < H; gy += 16) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(22, 32, 68, 0.072)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let gx = 48; gx < W; gx += 48) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
@@ -4281,14 +4360,321 @@ function svgEl(tag, attrs = {}, text = null) {
 
 function setCap(sid, txt) {
   const el = document.getElementById(sid + '-cap');
-  if (el) el.innerHTML = mathHtml(txt);
+  if (el) {
+    el.innerHTML = mathHtml(txt);
+    if (window.RoughSketch) window.RoughSketch.renderElement(el, true);
+  }
 }
 
 function setTabUI(sid, mode) {
   document.querySelectorAll(`.tile-tab[data-slide="${sid}"]`).forEach(btn => {
     btn.classList.toggle('active', btn.dataset.mode === mode);
   });
+  const slideEl = document.getElementById(sid);
+  if (slideEl && window.RoughSketch) window.RoughSketch.renderScope(slideEl, false);
 }
+
+/* =====================================================================
+ * 2B. EXCALIDRAW / ROUGH-STYLE HAND-DRAWN ROUNDED SKETCH CARD ENGINE
+ *     Zero-dependency deterministic double-pass wobbly rounded borders
+ *     + clipped 42-deg diagonal hand-drawn hachure fills!
+ * ===================================================================== */
+const RoughSketch = {
+  _clipSeq: 0,
+  _layerPalette: {
+    phys:   { stroke: '#1b4ca8', hachure: '#2359bd', hOp: 0.21 },
+    data:   { stroke: '#1d7a46', hachure: '#259155', hOp: 0.22 },
+    model:  { stroke: '#3c38c2', hachure: '#5249dc', hOp: 0.21 },
+    engine: { stroke: '#b8740a', hachure: '#d68f18', hOp: 0.23 },
+    serve:  { stroke: '#0c6eb0', hachure: '#1685cc', hOp: 0.22 },
+    hw:     { stroke: '#b84220', hachure: '#d45834', hOp: 0.21 },
+    finale: { stroke: '#c98814', hachure: '#e6a829', hOp: 0.24 }
+  },
+
+  _hash(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  },
+
+  _rng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  },
+
+  _bowedLine(ax, ay, bx, by, rough, rnd, moveFirst) {
+    const dx = bx - ax, dy = by - ay;
+    const len = Math.hypot(dx, dy);
+    if (len < 0.5) return '';
+    const nx = -dy / len, ny = dx / len;
+    const bowMax = Math.min(3.8, Math.max(0.9, len * 0.0115));
+    const bow = (rnd() - 0.5) * 2 * bowMax * rough;
+    const j = (s) => (rnd() - 0.5) * 2 * rough * s;
+    const sx = ax + j(1.45), sy = ay + j(1.45);
+    const ex = bx + j(1.45), ey = by + j(1.45);
+    const c1x = ax + dx * 0.33 + nx * (bow + j(0.85));
+    const c1y = ay + dy * 0.33 + ny * (bow + j(0.85));
+    const c2x = ax + dx * 0.68 + nx * (bow * 0.88 + j(0.85));
+    const c2y = ay + dy * 0.68 + ny * (bow * 0.88 + j(0.85));
+    const prefix = moveFirst ? `M ${sx.toFixed(1)} ${sy.toFixed(1)} ` : '';
+    return `${prefix}C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+  },
+
+  _roundedRectPass(w, h, r, pad, rough, rnd) {
+    const x0 = pad, y0 = pad, x1 = w - pad, y1 = h - pad;
+    const cr = Math.max(4, Math.min(r, (x1 - x0) * 0.28, (y1 - y0) * 0.42));
+    const j = (s) => (rnd() - 0.5) * 2 * rough * s;
+    const parts = [];
+    // Top edge -> Top-right rounded corner (authentic Excalidraw double-sketched corner curl)
+    parts.push(this._bowedLine(x0 + cr, y0, x1 - cr, y0, rough, rnd, true));
+    parts.push(`Q ${(x1 + j(2.1)).toFixed(1)} ${(y0 + j(2.1)).toFixed(1)} ${(x1 + j(1.5)).toFixed(1)} ${(y0 + cr + j(1.5)).toFixed(1)}`);
+    // Right edge -> Bottom-right rounded corner
+    parts.push(this._bowedLine(x1, y0 + cr, x1, y1 - cr, rough, rnd, false));
+    parts.push(`Q ${(x1 + j(2.1)).toFixed(1)} ${(y1 + j(2.1)).toFixed(1)} ${(x1 - cr + j(1.5)).toFixed(1)} ${(y1 + j(1.5)).toFixed(1)}`);
+    // Bottom edge -> Bottom-left rounded corner
+    parts.push(this._bowedLine(x1 - cr, y1, x0 + cr, y1, rough, rnd, false));
+    parts.push(`Q ${(x0 + j(2.1)).toFixed(1)} ${(y1 + j(2.1)).toFixed(1)} ${(x0 + j(1.5)).toFixed(1)} ${(y1 - cr + j(1.5)).toFixed(1)}`);
+    // Left edge -> Top-left rounded corner (slight natural pen overlap)
+    parts.push(this._bowedLine(x0, y1 - cr, x0, y0 + cr, rough, rnd, false));
+    parts.push(`Q ${(x0 + j(2.1)).toFixed(1)} ${(y0 + j(2.1)).toFixed(1)} ${(x0 + cr + j(2.2)).toFixed(1)} ${(y0 + j(1.9)).toFixed(1)}`);
+    return parts.join(' ');
+  },
+
+  _hachurePath(w, h, pad, gap, rough, rnd) {
+    const x0 = pad, y0 = pad, x1 = w - pad, y1 = h - pad;
+    if (x1 - x0 < 8 || y1 - y0 < 8) return '';
+    const slope = 0.92; // ~42.6 deg bottom-left to top-right `/`
+    const cMin = y0 + slope * x0;
+    const cMax = y1 + slope * x1;
+    const j = (s) => (rnd() - 0.5) * 2 * rough * s;
+    const segs = [];
+    let c = cMin + gap * 0.45;
+    while (c < cMax) {
+      const pts = [];
+      const yL = c - slope * x0;
+      if (yL >= y0 - 0.1 && yL <= y1 + 0.1) pts.push([x0, yL]);
+      const yR = c - slope * x1;
+      if (yR >= y0 - 0.1 && yR <= y1 + 0.1) pts.push([x1, yR]);
+      const xT = (c - y0) / slope;
+      if (xT > x0 + 0.1 && xT < x1 - 0.1) pts.push([xT, y0]);
+      const xB = (c - y1) / slope;
+      if (xB > x0 + 0.1 && xB < x1 - 0.1) pts.push([xB, y1]);
+
+      if (pts.length >= 2) {
+        const [p0, p1] = pts[0][0] <= pts[1][0] ? [pts[0], pts[1]] : [pts[1], pts[0]];
+        const dx = p1[0] - p0[0], dy = p1[1] - p0[1];
+        const len = Math.hypot(dx, dy);
+        if (len > 4) {
+          const nx = -dy / len, ny = dx / len;
+          const bow = (rnd() - 0.5) * 3.1 * rough * Math.min(1.65, len / 52);
+          const mx = (p0[0] + p1[0]) * 0.5 + nx * bow + j(0.85);
+          const my = (p0[1] + p1[1]) * 0.5 + ny * bow + j(0.85);
+          segs.push(`M ${(p0[0] + j(1.35)).toFixed(1)} ${(p0[1] + j(1.35)).toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${(p1[0] + j(1.35)).toFixed(1)} ${(p1[1] + j(1.35)).toFixed(1)}`);
+        }
+      }
+      c += gap * (0.80 + rnd() * 0.38);
+    }
+    return segs.join(' ');
+  },
+
+  _styleFor(el) {
+    const cl = el.classList;
+    const slide = el.closest('.slide');
+    const layer = (slide && slide.dataset.layer) || 'phys';
+    const lp = this._layerPalette[layer] || this._layerPalette.phys;
+
+    if (cl.contains('mech-header-slab')) {
+      return { stroke: lp.stroke, hachure: lp.hachure, hOp: lp.hOp, fill: 'rgba(255,255,253,0.93)', r: 17, gap: 10.5, sw1: 2.2, sw2: 1.4, rough: 1.15 };
+    }
+    if (cl.contains('stone-stage')) {
+      return { stroke: '#1562a6', hachure: '#1f7cc4', hOp: 0.17, fill: 'rgba(255,255,253,0.93)', r: 18, gap: 11, sw1: 2.2, sw2: 1.4, rough: 1.15 };
+    }
+    if (cl.contains('svg-viewport')) {
+      return { stroke: '#3560a8', hachure: '', hOp: 0, fill: 'rgba(255,255,254,0.97)', r: 13, gap: 0, sw1: 1.45, sw2: 0.95, rough: 0.85 };
+    }
+    if (cl.contains('stone-caption')) {
+      return { stroke: '#b8760a', hachure: '#de9a1c', hOp: 0.25, fill: 'rgba(255,254,248,0.95)', r: 12, gap: 8.5, sw1: 1.85, sw2: 1.2, rough: 1.05 };
+    }
+    if (cl.contains('formula-card')) {
+      return { stroke: '#b8750a', hachure: '#dc961a', hOp: 0.27, fill: 'rgba(255,254,249,0.94)', r: 16, gap: 9.2, sw1: 2.25, sw2: 1.45, rough: 1.2 };
+    }
+    if (cl.contains('method-card')) {
+      return { stroke: '#0c6bb5', hachure: '#1684d4', hOp: 0.22, fill: 'rgba(253,254,255,0.93)', r: 16, gap: 9.8, sw1: 2.25, sw2: 1.45, rough: 1.2 };
+    }
+    if (cl.contains('method-item')) {
+      const idx = Array.from(el.parentElement ? el.parentElement.children : []).indexOf(el);
+      if (idx % 2 === 0) {
+        return { stroke: '#5632cc', hachure: '#6d4ae6', hOp: 0.16, fill: 'rgba(255,255,255,0.95)', r: 13, gap: 9.8, sw1: 1.85, sw2: 1.2, rough: 1.05 };
+      }
+      return { stroke: '#0c70b8', hachure: '#188ad8', hOp: 0.16, fill: 'rgba(255,255,255,0.95)', r: 13, gap: 9.8, sw1: 1.85, sw2: 1.2, rough: 1.05 };
+    }
+    if (cl.contains('prereq-inline')) {
+      return { stroke: '#237d16', hachure: '#309e20', hOp: 0.29, fill: 'rgba(253,255,252,0.95)', r: 11, gap: 8, sw1: 1.85, sw2: 1.15, rough: 1.0 };
+    }
+    if (cl.contains('causal-card')) {
+      return { stroke: '#e8b339', hachure: '#f0c451', hOp: 0.22, fill: 'rgba(15,24,72,0.95)', r: 16, gap: 9.5, sw1: 2.2, sw2: 1.4, rough: 1.15 };
+    }
+    if (cl.contains('tabula-foot')) {
+      return { stroke: '#23509e', hachure: '#356ac4', hOp: 0.17, fill: 'rgba(254,255,254,0.93)', r: 13, gap: 10, sw1: 1.85, sw2: 1.2, rough: 1.0 };
+    }
+    if (cl.contains('tile-tab')) {
+      if (cl.contains('active')) {
+        return { stroke: '#b87408', hachure: '#e09b18', hOp: 0.36, fill: 'rgba(255,250,234,0.97)', r: 10, gap: 7, sw1: 1.9, sw2: 1.2, rough: 0.95 };
+      }
+      return { stroke: '#4b5c86', hachure: '#6578a8', hOp: 0.14, fill: 'rgba(252,253,254,0.95)', r: 10, gap: 8.5, sw1: 1.5, sw2: 0.95, rough: 0.85 };
+    }
+    if (cl.contains('tabula') || cl.contains('chapter-stack-card') || cl.contains('overview-box') || cl.contains('roadmap-box')) {
+      return { stroke: '#1c4da6', hachure: '#2a62c4', hOp: 0.11, fill: 'rgba(254,254,252,0.96)', r: 20, gap: 13, sw1: 2.3, sw2: 1.5, rough: 1.25 };
+    }
+    if (cl.contains('chapter-eq') || cl.contains('cover-eq-band') || cl.contains('guide-analogy')) {
+      return { stroke: '#b8750a', hachure: '#dc961a', hOp: 0.26, fill: 'rgba(255,254,248,0.95)', r: 14, gap: 9, sw1: 1.9, sw2: 1.25, rough: 1.1 };
+    }
+    if (cl.contains('chapter-prereq')) {
+      return { stroke: '#237d16', hachure: '#309e20', hOp: 0.28, fill: 'rgba(253,255,252,0.95)', r: 13, gap: 8.2, sw1: 1.9, sw2: 1.2, rough: 1.05 };
+    }
+    if (cl.contains('chapter-step') || cl.contains('cover-pillar')) {
+      const idx = Array.from(el.parentElement ? el.parentElement.children : []).indexOf(el);
+      const pals = [
+        { stroke: '#237d16', hachure: '#309e20' },
+        { stroke: '#0c70b8', hachure: '#188ad8' },
+        { stroke: '#5a32cc', hachure: '#7048e8' },
+        { stroke: '#c04b22', hachure: '#dc6236' }
+      ];
+      const p = pals[idx % 4];
+      return { stroke: p.stroke, hachure: p.hachure, hOp: 0.20, fill: 'rgba(255,255,254,0.95)', r: 13, gap: 9, sw1: 1.85, sw2: 1.2, rough: 1.05 };
+    }
+    if (cl.contains('rm-card')) {
+      const idx = Array.from(el.parentElement ? el.parentElement.children : []).indexOf(el);
+      const pals = [
+        { stroke: '#237d16', hachure: '#309e20' },
+        { stroke: '#0c70b8', hachure: '#188ad8' },
+        { stroke: '#b8750a', hachure: '#dc961a' },
+        { stroke: '#c04624', hachure: '#dc5d38' }
+      ];
+      const p = pals[idx % 4];
+      return { stroke: p.stroke, hachure: p.hachure, hOp: 0.16, fill: 'rgba(255,255,254,0.96)', r: 15, gap: 10.5, sw1: 2.0, sw2: 1.3, rough: 1.1 };
+    }
+    if (cl.contains('guide-prereq-card')) {
+      const idx = Array.from(el.parentElement ? el.parentElement.children : []).indexOf(el);
+      const p = idx % 2 === 0 ? { stroke: '#0c70b8', hachure: '#188ad8' } : { stroke: '#5a32cc', hachure: '#7048e8' };
+      return { stroke: p.stroke, hachure: p.hachure, hOp: 0.16, fill: 'rgba(255,255,254,0.96)', r: 14, gap: 10, sw1: 1.85, sw2: 1.2, rough: 1.05 };
+    }
+    if (cl.contains('guide-try')) {
+      return { stroke: '#e8b339', hachure: '#f0c451', hOp: 0.22, fill: 'rgba(15,24,72,0.95)', r: 14, gap: 9.5, sw1: 2.0, sw2: 1.3, rough: 1.1 };
+    }
+    return { stroke: '#1c4da6', hachure: '#2a62c4', hOp: 0.16, fill: 'rgba(255,255,254,0.95)', r: 13, gap: 10, sw1: 1.8, sw2: 1.15, rough: 1.0 };
+  },
+
+  _selector: [
+    '.mech-header-slab',
+    '.stone-stage',
+    '.stone-caption',
+    '.formula-card',
+    '.method-card',
+    '.method-item',
+    '.prereq-inline',
+    '.causal-card',
+    '.tabula-foot',
+    '.tile-tab',
+    '.tabula',
+    '.chapter-stack-card',
+    '.chapter-eq',
+    '.chapter-prereq',
+    '.chapter-step',
+    '.cover-eq-band',
+    '.cover-pillar',
+    '.overview-box',
+    '.roadmap-box',
+    '.rm-card',
+    '.guide-analogy',
+    '.guide-prereq-card',
+    '.guide-try'
+  ].join(', '),
+
+  renderElement(el, force = false) {
+    const w = Math.round(el.offsetWidth);
+    const h = Math.round(el.offsetHeight);
+    if (w < 16 || h < 14) return;
+    const isAct = el.classList.contains('active') ? '1' : '0';
+    const sig = `${w}x${h}|${isAct}`;
+    if (!force && el.dataset.skSig === sig && el.querySelector(':scope > svg.sketch-frame')) return;
+    el.dataset.skSig = sig;
+    el.classList.add('has-sketch');
+
+    const st = this._styleFor(el);
+    const slideId = (el.closest('.slide') && el.closest('.slide').id) || (el.closest('.modal-backdrop') && el.closest('.modal-backdrop').id) || 'g';
+    const siblingIdx = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+    const seedKey = `${slideId}:${el.className.replace(/\bactive\b/g, '')}:${siblingIdx}:${w}x${h}`;
+    const rnd1 = this._rng(this._hash(seedKey + ':p1'));
+    const rnd2 = this._rng(this._hash(seedKey + ':p2'));
+    const rndH = this._rng(this._hash(seedKey + ':h'));
+
+    const pad = 2.5;
+    const cr = Math.max(4, Math.min(st.r, (w - pad * 2) * 0.28, (h - pad * 2) * 0.42));
+    const p1 = this._roundedRectPass(w, h, cr, pad, st.rough * 1.05, rnd1);
+    const p2 = this._roundedRectPass(w, h, cr, pad, st.rough * 1.38, rnd2);
+
+    let hachureMarkup = '';
+    if (st.hachure && st.hOp > 0 && st.gap > 0) {
+      const clipId = `skc-${++this._clipSeq}`;
+      const hp = this._hachurePath(w, h, pad + 1, st.gap, st.rough * 1.15, rndH);
+      hachureMarkup = `<defs><clipPath id="${clipId}"><rect x="${pad + 0.5}" y="${pad + 0.5}" width="${Math.max(2, w - pad * 2 - 1)}" height="${Math.max(2, h - pad * 2 - 1)}" rx="${cr.toFixed(1)}" ry="${cr.toFixed(1)}"/></clipPath></defs>` +
+        `<g clip-path="url(#${clipId})"><path d="${hp}" fill="none" stroke="${st.hachure}" stroke-opacity="${Math.min(0.45, st.hOp + 0.04).toFixed(2)}" stroke-width="1.45" stroke-linecap="round"/></g>`;
+    }
+
+    let svg = el.querySelector(':scope > svg.sketch-frame');
+    if (!svg) {
+      svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'sketch-frame');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      el.insertBefore(svg, el.firstChild);
+    }
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML =
+      `<rect x="${pad}" y="${pad}" width="${Math.max(2, w - pad * 2)}" height="${Math.max(2, h - pad * 2)}" rx="${cr.toFixed(1)}" ry="${cr.toFixed(1)}" fill="${st.fill}"/>` +
+      hachureMarkup +
+      `<path d="${p1}" fill="none" stroke="${st.stroke}" stroke-width="${st.sw1}" stroke-opacity="0.95" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="${p2}" fill="none" stroke="${st.stroke}" stroke-width="${st.sw2}" stroke-opacity="0.80" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+    if (typeof ResizeObserver !== 'undefined' && !el._skObs) {
+      if (!this._ro) {
+        this._ro = new ResizeObserver((entries) => {
+          for (const ent of entries) {
+            const t = ent.target;
+            if (t.offsetWidth >= 16 && t.offsetHeight >= 14) this.renderElement(t, false);
+          }
+        });
+      }
+      this._ro.observe(el);
+      el._skObs = true;
+    }
+  },
+
+  renderScope(root, force = false) {
+    if (!root) return;
+    const targets = [];
+    if (root.matches && root.matches(this._selector)) targets.push(root);
+    root.querySelectorAll(this._selector).forEach(el => targets.push(el));
+    targets.forEach(el => this.renderElement(el, force));
+  },
+
+  renderActive(force = false) {
+    const act = MosaicDeck.slides && MosaicDeck.slides[MosaicDeck.cur];
+    if (act) this.renderScope(act, force);
+    document.querySelectorAll('.modal-backdrop.open').forEach(m => this.renderScope(m, force));
+  }
+};
+window.RoughSketch = RoughSketch;
 
 /* Helper: place animated glowing data packet along polyline/segment */
 function moveAlong(el, pts, u) {
@@ -7439,6 +7825,7 @@ const MosaicDeck = {
     }
     fitDisplayFormulas(activeSlide);
     ContentClock.resetPhase();
+    RoughSketch.renderScope(activeSlide, false);
     if (window.location.protocol !== 'file:' && window.history && typeof window.history.replaceState === 'function') {
       const hash = `#s${target + 1}`;
       if (window.location.hash !== hash) {
@@ -7519,6 +7906,7 @@ function openCitationModal(refKey) {
   };
   closeAllModals();
   bd.classList.add('open');
+  RoughSketch.renderScope(bd, true);
 }
 
 function toggleOverviewModal() {
@@ -7526,7 +7914,7 @@ function toggleOverviewModal() {
   if (!bd) return;
   const willOpen = !bd.classList.contains('open');
   closeAllModals();
-  if (willOpen) bd.classList.add('open');
+  if (willOpen) { bd.classList.add('open'); RoughSketch.renderScope(bd, true); }
 }
 
 function openGuideModal(sid) {
@@ -7551,6 +7939,7 @@ function openGuideModal(sid) {
   }
   closeAllModals();
   bd.classList.add('open');
+  RoughSketch.renderScope(bd, true);
 }
 
 function toggleRoadmapModal() {
@@ -7558,7 +7947,7 @@ function toggleRoadmapModal() {
   if (!bd) return;
   const willOpen = !bd.classList.contains('open');
   closeAllModals();
-  if (willOpen) bd.classList.add('open');
+  if (willOpen) { bd.classList.add('open'); RoughSketch.renderScope(bd, true); }
 }
 
 function initRoadmapModal() {
@@ -7624,7 +8013,15 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => {
     const act = MosaicDeck.slides[MosaicDeck.cur];
     if (act) fitDisplayFormulas(act);
+    RoughSketch.renderActive(true);
   });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const act = MosaicDeck.slides[MosaicDeck.cur];
+      if (act) fitDisplayFormulas(act);
+      RoughSketch.renderActive(true);
+    });
+  }
 
   window.MosaicDeck = MosaicDeck;
   window.TesseraWall = TesseraWall;
