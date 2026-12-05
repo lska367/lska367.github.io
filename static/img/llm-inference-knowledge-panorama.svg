@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="LLM 高效推理知识全景架构图">
+  <defs>
+    <linearGradient id="marbleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfaf5"/>
+      <stop offset="55%" stop-color="#f5f2e9"/>
+      <stop offset="100%" stop-color="#ece8dd"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14234a"/>
+      <stop offset="100%" stop-color="#0d1834"/>
+    </linearGradient>
+    <linearGradient id="cardSurf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f7f5ee"/>
+    </linearGradient>
+    <linearGradient id="triRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c3e94"/>
+      <stop offset="50%" stop-color="#d19a22"/>
+      <stop offset="100%" stop-color="#bf4426"/>
+    </linearGradient>
+    <filter id="softDrop" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#121e3d" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#206b5c"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1c3e94"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c68d17"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#bf4426"/>
+    </marker>
+    <marker id="arrSpine" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#8b95b0"/>
+    </marker>
+  </defs>
+
+  <style>
+    .f-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; }
+    .f-mono { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace; }
+  </style>
+
+  <!-- Outer Carrara Marble Frame (crisp on both dark & light themes) -->
+  <rect x="8" y="8" width="1104" height="564" rx="14" fill="url(#marbleBg)" stroke="#d6d0c0" stroke-width="1.5"/>
+  <rect x="20" y="8" width="1080" height="4" rx="2" fill="url(#triRule)"/>
+
+  <!-- Subtle drafting grid -->
+  <g stroke="#1c3e94" stroke-opacity="0.04" stroke-width="1">
+    <line x1="426" y1="96" x2="426" y2="508"/>
+    <line x1="548" y1="96" x2="548" y2="508"/>
+  </g>
+
+  <!-- Header -->
+  <text x="36" y="47" class="f-sans" font-size="21" font-weight="800" fill="#121e3d">LLM 高效推理知识全景 · KNOWLEDGE PANORAMA</text>
+  <text x="36" y="70" class="f-sans" font-size="13" fill="#4f5870">4 阶段英文底层先修课程  →  5 层全栈推理优化因果链路</text>
+
+  <!-- Roofline Governing Pill -->
+  <rect x="692" y="28" width="392" height="44" rx="8" fill="url(#navyGrad)"/>
+  <text x="712" y="47" class="f-mono" font-size="10.5" font-weight="700" fill="#f2c96b" letter-spacing="0.8">ROOFLINE PHYSICAL BOUNDARY</text>
+  <text x="712" y="64" class="f-mono" font-size="12.5" font-weight="600" fill="#eef2fa">I = FLOPs / Byte  vs  I* = Peak / BW</text>
+
+  <!-- Column Headers -->
+  <text x="36" y="106" class="f-mono" font-size="11.5" font-weight="700" fill="#206b5c" letter-spacing="0.9">FOUNDATION STAGES · 基础先修路线</text>
+  <text x="487" y="106" class="f-mono" font-size="10.5" font-weight="700" fill="#6f7890" text-anchor="middle" letter-spacing="0.8">CAUSAL LINK</text>
+  <text x="568" y="106" class="f-mono" font-size="11.5" font-weight="700" fill="#1c3e94" letter-spacing="0.9">5-LAYER INFERENCE STACK · 全栈优化体系</text>
+
+  <!-- Center Curved Mapping Connectors -->
+  <g fill="none" stroke-width="2" stroke-linecap="round">
+    <!-- Stage 01 -> L1, L2, L3.1 -->
+    <path d="M 406 164 C 468 164, 496 150, 560 150" stroke="#206b5c" stroke-opacity="0.72" marker-end="url(#arrV)"/>
+    <path d="M 406 168 C 472 168, 496 226, 560 226" stroke="#206b5c" stroke-opacity="0.58" marker-end="url(#arrV)"/>
+    <path d="M 406 172 C 476 178, 494 302, 560 302" stroke="#206b5c" stroke-opacity="0.40" stroke-dasharray="4 3" marker-end="url(#arrV)"/>
+
+    <!-- Stage 02 -> L1, L2 -->
+    <path d="M 406 260 C 472 260, 498 162, 560 162" stroke="#1c3e94" stroke-opacity="0.55" marker-end="url(#arrL)"/>
+    <path d="M 406 266 C 472 266, 498 238, 560 238" stroke="#1c3e94" stroke-opacity="0.78" marker-end="url(#arrL)"/>
+
+    <!-- Stage 03 -> L3.1, L3.3 -->
+    <path d="M 406 360 C 472 360, 498 316, 560 316" stroke="#c68d17" stroke-opacity="0.80" marker-end="url(#arrG)"/>
+    <path d="M 406 368 C 476 368, 498 458, 560 458" stroke="#c68d17" stroke-opacity="0.62" marker-end="url(#arrG)"/>
+
+    <!-- Stage 04 -> L3.2, L3.3 -->
+    <path d="M 406 460 C 472 460, 498 390, 560 390" stroke="#bf4426" stroke-opacity="0.80" marker-end="url(#arrT)"/>
+    <path d="M 406 468 C 472 468, 498 470, 560 470" stroke="#bf4426" stroke-opacity="0.65" marker-end="url(#arrT)"/>
+  </g>
+
+  <!-- LEFT COLUMN: 4 Foundation Stages -->
+  <g filter="url(#softDrop)">
+    <!-- Stage 01 -->
+    <rect x="36" y="122" width="370" height="84" rx="8" fill="url(#cardSurf)" stroke="#c7d8d2" stroke-width="1.2"/>
+    <rect x="36" y="122" width="6" height="84" rx="3" fill="#206b5c"/>
+    <rect x="54" y="136" width="58" height="22" rx="4" fill="#206b5c"/>
+    <text x="83" y="151" class="f-mono" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">STAGE 01</text>
+    <text x="122" y="152" class="f-sans" font-size="15.5" font-weight="700" fill="#121e3d">数学、概率与数值基础</text>
+    <text x="54" y="182" class="f-mono" font-size="11.5" fill="#46536b">MIT 18.06 · 3Blue1Brown · MacKay · CS229</text>
+    <circle cx="406" cy="166" r="4" fill="#206b5c"/>
+
+    <!-- Stage 02 -->
+    <rect x="36" y="222" width="370" height="84" rx="8" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="36" y="222" width="6" height="84" rx="3" fill="#1c3e94"/>
+    <rect x="54" y="236" width="58" height="22" rx="4" fill="#1c3e94"/>
+    <text x="83" y="251" class="f-mono" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">STAGE 02</text>
+    <text x="122" y="252" class="f-sans" font-size="15.5" font-weight="700" fill="#121e3d">Transformer 与大模型架构</text>
+    <text x="54" y="282" class="f-mono" font-size="11.5" fill="#46536b">Stanford CS336 · Karpathy · MIT 6.5940</text>
+    <circle cx="406" cy="264" r="4" fill="#1c3e94"/>
+
+    <!-- Stage 03 -->
+    <rect x="36" y="322" width="370" height="84" rx="8" fill="url(#cardSurf)" stroke="#e4d4ad" stroke-width="1.2"/>
+    <rect x="36" y="322" width="6" height="84" rx="3" fill="#c68d17"/>
+    <rect x="54" y="336" width="58" height="22" rx="4" fill="#c68d17"/>
+    <text x="83" y="351" class="f-mono" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">STAGE 03</text>
+    <text x="122" y="352" class="f-sans" font-size="15.5" font-weight="700" fill="#121e3d">GPU 架构、内核与操作系统</text>
+    <text x="54" y="382" class="f-mono" font-size="11.5" fill="#46536b">Scaling Book · CMU 15-418 · OSTEP · GPU MODE</text>
+    <circle cx="406" cy="364" r="4" fill="#c68d17"/>
+
+    <!-- Stage 04 -->
+    <rect x="36" y="422" width="370" height="84" rx="8" fill="url(#cardSurf)" stroke="#e5c6bc" stroke-width="1.2"/>
+    <rect x="36" y="422" width="6" height="84" rx="3" fill="#bf4426"/>
+    <rect x="54" y="436" width="58" height="22" rx="4" fill="#bf4426"/>
+    <text x="83" y="451" class="f-mono" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">STAGE 04</text>
+    <text x="122" y="452" class="f-sans" font-size="15.5" font-weight="700" fill="#121e3d">分布式系统与高速互联</text>
+    <text x="54" y="482" class="f-mono" font-size="11.5" fill="#46536b">CMU 10-714 · Ultra-Scale · vLLM / SGLang</text>
+    <circle cx="406" cy="464" r="4" fill="#bf4426"/>
+  </g>
+
+  <!-- Vertical Causal Flow Spine inside Right Stack -->
+  <g stroke="#9ca4ba" stroke-width="1.8">
+    <line x1="600" y1="186" x2="600" y2="196" marker-end="url(#arrSpine)"/>
+    <line x1="600" y1="264" x2="600" y2="274" marker-end="url(#arrSpine)"/>
+    <line x1="600" y1="342" x2="600" y2="352" marker-end="url(#arrSpine)"/>
+    <line x1="600" y1="420" x2="600" y2="430" marker-end="url(#arrSpine)"/>
+  </g>
+
+  <!-- RIGHT COLUMN: 5 Inference Optimization Layers -->
+  <g filter="url(#softDrop)">
+    <!-- Layer 01 -->
+    <rect x="568" y="122" width="516" height="64" rx="8" fill="url(#cardSurf)" stroke="#c7d8d2" stroke-width="1.2"/>
+    <rect x="568" y="122" width="64" height="64" rx="7" fill="#206b5c"/>
+    <text x="600" y="151" class="f-mono" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">01</text>
+    <text x="600" y="169" class="f-sans" font-size="11" font-weight="600" fill="#d9f0ea" text-anchor="middle">数据级</text>
+    <text x="646" y="148" class="f-sans" font-size="15" font-weight="700" fill="#121e3d">输入剪枝 · 结构检索 · 思考预算</text>
+    <text x="646" y="170" class="f-mono" font-size="10.2" fill="#5b647c">Prompt Pruning · Graph RAG · CoT Budget</text>
+    <rect x="962" y="140" width="110" height="28" rx="5" fill="#e9f4f0" stroke="#206b5c" stroke-opacity="0.35"/>
+    <text x="1017" y="158" class="f-mono" font-size="11.2" font-weight="700" fill="#206b5c" text-anchor="middle">长度 L ↓</text>
+
+    <!-- Layer 02 -->
+    <rect x="568" y="200" width="516" height="64" rx="8" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="568" y="200" width="64" height="64" rx="7" fill="#1c3e94"/>
+    <text x="600" y="229" class="f-mono" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">02</text>
+    <text x="600" y="247" class="f-sans" font-size="11" font-weight="600" fill="#d8e3ff" text-anchor="middle">模型级</text>
+    <text x="646" y="226" class="f-sans" font-size="15" font-weight="700" fill="#121e3d">MoE · MLA / SSM · 量化 · 稀疏</text>
+    <text x="646" y="248" class="f-mono" font-size="10.2" fill="#5b647c">Sparse Routing · Low-Rank KV · FP4/INT4 · 2:4</text>
+    <rect x="962" y="218" width="110" height="28" rx="5" fill="#ebf0fb" stroke="#1c3e94" stroke-opacity="0.35"/>
+    <text x="1017" y="236" class="f-mono" font-size="11.2" font-weight="700" fill="#1c3e94" text-anchor="middle">P, M, b ↓</text>
+
+    <!-- Layer 3.1 -->
+    <rect x="568" y="278" width="516" height="64" rx="8" fill="url(#cardSurf)" stroke="#e4d4ad" stroke-width="1.2"/>
+    <rect x="568" y="278" width="64" height="64" rx="7" fill="#c68d17"/>
+    <text x="600" y="307" class="f-mono" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">3.1</text>
+    <text x="600" y="325" class="f-sans" font-size="11" font-weight="600" fill="#fff3d6" text-anchor="middle">单机引擎</text>
+    <text x="646" y="304" class="f-sans" font-size="15" font-weight="700" fill="#121e3d">FlashAttention · 融合核 · 投机解码</text>
+    <text x="646" y="326" class="f-mono" font-size="10.2" fill="#5b647c">SRAM Tiling · Kernel Fusion · Speculative Tree</text>
+    <rect x="962" y="296" width="110" height="28" rx="5" fill="#fbf4e2" stroke="#c68d17" stroke-opacity="0.4"/>
+    <text x="1017" y="314" class="f-mono" font-size="11.2" font-weight="700" fill="#9b6d0d" text-anchor="middle">η_SRAM↑ τ↑</text>
+
+    <!-- Layer 3.2 -->
+    <rect x="568" y="356" width="516" height="64" rx="8" fill="url(#cardSurf)" stroke="#bdd4e0" stroke-width="1.2"/>
+    <rect x="568" y="356" width="64" height="64" rx="7" fill="#1f5c7a"/>
+    <text x="600" y="385" class="f-mono" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">3.2</text>
+    <text x="600" y="403" class="f-sans" font-size="11" font-weight="600" fill="#d7edf7" text-anchor="middle">分布式服务</text>
+    <text x="646" y="382" class="f-sans" font-size="15" font-weight="700" fill="#121e3d">分页显存 · 分块混批 · PD 解耦</text>
+    <text x="646" y="404" class="f-mono" font-size="10.2" fill="#5b647c">Paged/Radix KV · Chunked · TP/EP · RDMA</text>
+    <rect x="962" y="374" width="110" height="28" rx="5" fill="#e9f3f8" stroke="#1f5c7a" stroke-opacity="0.35"/>
+    <text x="1017" y="392" class="f-mono" font-size="11.2" font-weight="700" fill="#1f5c7a" text-anchor="middle">Goodput ↑</text>
+
+    <!-- Layer 3.3 -->
+    <rect x="568" y="434" width="516" height="64" rx="8" fill="url(#cardSurf)" stroke="#e5c6bc" stroke-width="1.2"/>
+    <rect x="568" y="434" width="64" height="64" rx="7" fill="#bf4426"/>
+    <text x="600" y="463" class="f-mono" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">3.3</text>
+    <text x="600" y="481" class="f-sans" font-size="11" font-weight="600" fill="#fce1d9" text-anchor="middle">硬件协同</text>
+    <text x="646" y="460" class="f-sans" font-size="15" font-weight="700" fill="#121e3d">异构卸载 · 近存计算 HBM-PIM</text>
+    <text x="646" y="482" class="f-mono" font-size="10.2" fill="#5b647c">Flash/DRAM Offload · HBM-PIM · Co-Design</text>
+    <rect x="962" y="452" width="110" height="28" rx="5" fill="#fbede9" stroke="#bf4426" stroke-opacity="0.35"/>
+    <text x="1017" y="470" class="f-mono" font-size="11.2" font-weight="700" fill="#bf4426" text-anchor="middle">BW_eff ↑</text>
+  </g>
+
+  <!-- Bottom Synergy Formula Strip -->
+  <rect x="36" y="520" width="1048" height="36" rx="8" fill="url(#navyGrad)"/>
+  <text x="560" y="543" class="f-mono" font-size="13" font-weight="600" fill="#eef2fa" text-anchor="middle">
+    <tspan fill="#f2c96b" font-weight="700">FULL-STACK SYNERGY  ·  </tspan>S_total ≈ S_data(L) × S_model(P, M, b) × S_engine(η, τ) × S_serve × S_hw(BW)
+  </text>
+</svg>

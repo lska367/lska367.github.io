@@ -2,6 +2,8 @@
   "title": "高效大模型推理：从物理瓶颈到全栈协同",
   "total_slides": 26,
   "web_url": "https://lska367.github.io/slides/llm-inference/",
+  "roadmap_blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/",
+  "panorama_svg_url": "https://lska367.github.io/img/llm-inference-knowledge-panorama.svg",
   "deep_link_pattern": "https://lska367.github.io/slides/llm-inference/#s{1..26}",
   "query_param_pattern": "https://lska367.github.io/slides/llm-inference/?slide={1..26}",
   "interactive_sliders": [
@@ -271,6 +273,9 @@
     {
       "stage": "STAGE 01 · 数学与机器学习根基",
       "col": "#1b6b63",
+      "anchor": "#stage-01",
+      "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-01",
+      "courses": "MIT 18.06 · 3Blue1Brown · MacKay ITILA · Stanford CS229",
       "goal": "看懂本报告全部核心公式的符号推导与压缩边界",
       "topics": [
         [
@@ -298,6 +303,9 @@
     {
       "stage": "STAGE 02 · Transformer 与大模型架构",
       "col": "#2346ae",
+      "anchor": "#stage-02",
+      "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-02",
+      "courses": "Stanford CS336 · Karpathy Zero to Hero · MIT 6.5940",
       "goal": "理解 Prefill/Decode 过程、KV-Cache 膨胀与原生高效架构",
       "topics": [
         [
@@ -325,6 +333,9 @@
     {
       "stage": "STAGE 03 · 体系结构、GPU 与操作系统",
       "col": "#a87110",
+      "anchor": "#stage-03",
+      "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-03",
+      "courses": "DeepMind Scaling Book · CMU 15-418 · OSTEP · GPU MODE",
       "goal": "理解「理论算量降了为什么实际不一定快」及底层软硬兑现机制",
       "topics": [
         [
@@ -352,6 +363,9 @@
     {
       "stage": "STAGE 04 · 分布式系统与高并发网络",
       "col": "#c4532f",
+      "anchor": "#stage-04",
+      "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-04",
+      "courses": "CMU 10-714 · HF Ultra-Scale Playbook · vLLM / SGLang Docs",
       "goal": "掌握工业级多卡、多机在线推理集群的调度与解耦设计",
       "topics": [
         [
