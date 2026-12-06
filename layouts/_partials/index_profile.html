@@ -89,6 +89,44 @@
     </div>
   </section>
 
+  <section class="ob-section" aria-label="PPT 分章精读系列">
+    <div class="ob-section-head">
+      <h2 class="ob-section-title">
+        <span class="ob-kicker">CHAPTER SERIES</span>
+        <span>PPT 分章精读 · 5 篇深度解读</span>
+      </h2>
+      <a class="ob-section-more" href="{{ "/posts/llm-inference-interactive-slides/" | relURL }}">演示总览 ↗</a>
+    </div>
+
+    <div class="ob-series-grid">
+      <a class="ob-series-card ob-series-card--lapis" href="{{ "/posts/llm-inference-ch00-roofline-physics/" | relURL }}">
+        <span class="ob-badge ob-badge--lapis">CH 00 · P01–P03</span>
+        <h3 class="ob-series-title">物理瓶颈与 Roofline</h3>
+        <p class="ob-series-desc">端到端延迟拆解、I vs I* 算术强度拐点与 70B 数值算例。</p>
+      </a>
+      <a class="ob-series-card ob-series-card--emerald" href="{{ "/posts/llm-inference-ch01-data-level/" | relURL }}">
+        <span class="ob-badge ob-badge--emerald">CH 01 · P04–P07</span>
+        <h3 class="ob-series-title">数据级序列控制</h3>
+        <p class="ob-series-desc">信息熵剪枝、软提示折叠、结构化检索与思考预算帕累托前沿。</p>
+      </a>
+      <a class="ob-series-card ob-series-card--gold" href="{{ "/posts/llm-inference-ch02-model-level/" | relURL }}">
+        <span class="ob-badge ob-badge--gold">CH 02 · P08–P14</span>
+        <h3 class="ob-series-title">模型级架构与压缩</h3>
+        <p class="ob-series-desc">MoE 偏置均衡、MLA 矩阵吸收、DeltaNet 递推与正交旋转量化。</p>
+      </a>
+      <a class="ob-series-card ob-series-card--clay" href="{{ "/posts/llm-inference-ch03a-inference-engine/" | relURL }}">
+        <span class="ob-badge ob-badge--clay">CH 3.1 · P15–P19</span>
+        <h3 class="ob-series-title">单机引擎与内核</h3>
+        <p class="ob-series-desc">Online Softmax、寄存器融合反量化、投机树推导与异步卸载。</p>
+      </a>
+      <a class="ob-series-card ob-series-card--lapis" href="{{ "/posts/llm-inference-ch03b-serving-and-hardware/" | relURL }}">
+        <span class="ob-badge ob-badge--lapis">CH 3.2 · P20–P26</span>
+        <h3 class="ob-series-title">分布式服务与硬件</h3>
+        <p class="ob-series-desc">分页虚拟显存、连续/分块调度、PD 解耦、EP 重叠与 HBM-PIM。</p>
+      </a>
+    </div>
+  </section>
+
   {{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
   {{- if $pages }}
   <section class="ob-section" aria-label="最新文章">

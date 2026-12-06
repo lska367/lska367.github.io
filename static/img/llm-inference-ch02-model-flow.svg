@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="第 02 章：模型级原生重构与存量压缩双轨架构图">
+  <defs>
+    <linearGradient id="marbleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfaf5"/>
+      <stop offset="55%" stop-color="#f5f2e9"/>
+      <stop offset="100%" stop-color="#ece8dd"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14234a"/>
+      <stop offset="100%" stop-color="#0d1834"/>
+    </linearGradient>
+    <linearGradient id="cardSurf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f7f5ee"/>
+    </linearGradient>
+    <linearGradient id="triRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c3e94"/>
+      <stop offset="50%" stop-color="#d19a22"/>
+      <stop offset="100%" stop-color="#bf4426"/>
+    </linearGradient>
+    <filter id="softDrop" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#121e3d" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#206b5c"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1c3e94"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c68d17"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#bf4426"/>
+    </marker>
+    <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#5e6985"/>
+    </marker>
+  </defs>
+  <style>
+    .f-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; }
+    .f-mono { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace; }
+  </style>
+  <rect x="8" y="8" width="1104" height="424" rx="14" fill="url(#marbleBg)" stroke="#d6d0c0" stroke-width="1.5"/>
+  <rect x="20" y="8" width="1080" height="4" rx="2" fill="url(#triRule)"/>
+
+  <text x="36" y="45" class="f-sans" font-size="20" font-weight="800" fill="#121e3d">CH 02 · 模型级重构与压缩（P08–P14）</text>
+  <text x="36" y="67" class="f-sans" font-size="13" fill="#4f5870">围绕单步访存方程 Bytes_step ≈ b_W·P_act + 2·L_ctx·N·H_kv·d_h·b_KV，沿原生重构与后训练压缩双轨推进</text>
+
+  <rect x="724" y="24" width="360" height="46" rx="8" fill="url(#navyGrad)"/>
+  <text x="742" y="43" class="f-mono" font-size="10.5" font-weight="700" fill="#f2c96b" letter-spacing="0.7">STEP BYTE LEDGER (B=1)</text>
+  <text x="742" y="60" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa">Bytes_step ≈ b_W·P_act + M_kv(L_ctx)</text>
+
+  
+  <!-- Track A: Native Architecture -->
+  <text x="36" y="96" class="f-mono" font-size="11.5" font-weight="700" fill="#1c3e94" letter-spacing="0.8">TRACK A · 原生架构重构 (PRETRAIN REDESIGN)</text>
+  <g filter="url(#softDrop)">
+    <rect x="36" y="108" width="320" height="110" rx="9" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="36" y="108" width="7" height="110" rx="3" fill="#1c3e94"/>
+    <text x="56" y="133" class="f-sans" font-size="14.5" font-weight="700" fill="#121e3d">2.1.1 稀疏 MoE 与偏置均衡 (P09)</text>
+    <text x="56" y="154" class="f-mono" font-size="11.2" fill="#1c3e94">P_act ≪ P_total  (5%–15% 激活)</text>
+    <text x="56" y="176" class="f-sans" font-size="11.5" fill="#4f5870">共享专家 + 动态偏置 b_i 无梯度惩罚均衡</text>
+    <text x="56" y="198" class="f-mono" font-size="10.5" fill="#5b647c">DeepSeek-V3 · Mixtral · OLMoE</text>
+
+    <rect x="400" y="108" width="320" height="110" rx="9" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="400" y="108" width="7" height="110" rx="3" fill="#1c3e94"/>
+    <text x="420" y="133" class="f-sans" font-size="14.5" font-weight="700" fill="#121e3d">2.1.2 高效注意力与 MLA (P10)</text>
+    <text x="420" y="154" class="f-mono" font-size="11.2" fill="#1c3e94">M_kv ↓ (&gt;93% 压缩) &amp; 硬件块稀疏</text>
+    <text x="420" y="176" class="f-sans" font-size="11.5" fill="#4f5870">W^UK 并入 W^Q 吸收 + 解耦 RoPE + NSA/MoBA</text>
+    <text x="420" y="198" class="f-mono" font-size="10.5" fill="#5b647c">GQA · DeepSeek-V2 · YOCO · NSA</text>
+
+    <rect x="764" y="108" width="320" height="110" rx="9" fill="url(#cardSurf)" stroke="#c7d8d2" stroke-width="1.2"/>
+    <rect x="764" y="108" width="7" height="110" rx="3" fill="#206b5c"/>
+    <text x="784" y="133" class="f-sans" font-size="14.5" font-weight="700" fill="#121e3d">2.1.3 亚二次状态与混合 (P11)</text>
+    <text x="784" y="154" class="f-mono" font-size="11.2" fill="#206b5c">纯递推状态 O(L) → O(1)</text>
+    <text x="784" y="176" class="f-sans" font-size="11.5" fill="#4f5870">Delta 擦写更新 + 7:1 夹入全注意力保精确召回</text>
+    <text x="784" y="198" class="f-mono" font-size="10.5" fill="#5b647c">Mamba-2/3 · Gated DeltaNet · Jamba</text>
+  </g>
+  <path d="M 356 163 L 392 163" fill="none" stroke="#1c3e94" stroke-width="2" marker-end="url(#arrL)"/>
+  <path d="M 720 163 L 756 163" fill="none" stroke="#1c3e94" stroke-width="2" marker-end="url(#arrL)"/>
+
+  <!-- Track B: Post-Training Compression -->
+  <text x="36" y="246" class="f-mono" font-size="11.5" font-weight="700" fill="#c68d17" letter-spacing="0.8">TRACK B · 存量模型后训练压缩 (POST-TRAINING &amp; ADAPTIVE)</text>
+  <g filter="url(#softDrop)">
+    <rect x="36" y="258" width="320" height="110" rx="9" fill="url(#cardSurf)" stroke="#e4d4ad" stroke-width="1.2"/>
+    <rect x="36" y="258" width="7" height="110" rx="3" fill="#c68d17"/>
+    <text x="56" y="283" class="f-sans" font-size="14.5" font-weight="700" fill="#121e3d">2.2.1 位宽量化与旋转 (P12)</text>
+    <text x="56" y="304" class="f-mono" font-size="11.2" fill="#9b6d0d">b_W, b_A, b_KV ↓ (FP8 / W4A4 / FP4)</text>
+    <text x="56" y="326" class="f-sans" font-size="11.5" fill="#4f5870">缩放迁移 + 正交矩阵 (XQ)(QᵀW) 摊平异常峰</text>
+    <text x="56" y="348" class="f-mono" font-size="10.5" fill="#5b647c">AWQ · SmoothQuant · QuaRot · KIVI · BitNet</text>
+
+    <rect x="400" y="258" width="320" height="110" rx="9" fill="url(#cardSurf)" stroke="#e5c6bc" stroke-width="1.2"/>
+    <rect x="400" y="258" width="7" height="110" rx="3" fill="#bf4426"/>
+    <text x="420" y="283" class="f-sans" font-size="14.5" font-weight="700" fill="#121e3d">2.2.2 结构与动态稀疏 (P13)</text>
+    <text x="420" y="304" class="f-mono" font-size="11.2" fill="#bf4426">静态 2:4 核对齐 + 运行时热区筛选</text>
+    <text x="420" y="326" class="f-sans" font-size="11.5" fill="#4f5870">Prefill 块稀疏 + Decode 检索头/流式头分工</text>
+    <text x="420" y="348" class="f-mono" font-size="10.5" fill="#5b647c">Wanda · MInference · SnapKV · DuoAttention</text>
+
+    <rect x="764" y="258" width="320" height="110" rx="9" fill="url(#cardSurf)" stroke="#bdd4e0" stroke-width="1.2"/>
+    <rect x="764" y="258" width="7" height="110" rx="3" fill="#1f5c7a"/>
+    <text x="784" y="283" class="f-sans" font-size="14.5" font-weight="700" fill="#121e3d">2.2.3–5 低秩、蒸馏与深度 (P14)</text>
+    <text x="784" y="304" class="f-mono" font-size="11.2" fill="#1f5c7a">矩阵秩 r · 策略对齐 · 动态深度 D(x)</text>
+    <text x="784" y="326" class="f-sans" font-size="11.5" fill="#4f5870">白化 SVD + 自采样反向 KL + 浅层早退/跳层</text>
+    <text x="784" y="348" class="f-mono" font-size="10.5" fill="#5b647c">SVD-LLM · Palu · GKD · LayerSkip · MoD</text>
+  </g>
+  <path d="M 356 313 L 392 313" fill="none" stroke="#c68d17" stroke-width="2" marker-end="url(#arrG)"/>
+  <path d="M 720 313 L 756 313" fill="none" stroke="#bf4426" stroke-width="2" marker-end="url(#arrT)"/>
+
+
+  <rect x="36" y="384" width="1048" height="34" rx="8" fill="url(#navyGrad)"/>
+  <text x="560" y="405" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa" text-anchor="middle">EXECUTION GAP · 理论位宽与算量下降并不自动等同于端到端提速——必须由第三层单机内核与并行机制兑现</text>
+</svg>

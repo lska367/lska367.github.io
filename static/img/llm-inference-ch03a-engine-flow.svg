@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="第 3.1 章：单机推理引擎执行栈架构图">
+  <defs>
+    <linearGradient id="marbleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfaf5"/>
+      <stop offset="55%" stop-color="#f5f2e9"/>
+      <stop offset="100%" stop-color="#ece8dd"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14234a"/>
+      <stop offset="100%" stop-color="#0d1834"/>
+    </linearGradient>
+    <linearGradient id="cardSurf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f7f5ee"/>
+    </linearGradient>
+    <linearGradient id="triRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c3e94"/>
+      <stop offset="50%" stop-color="#d19a22"/>
+      <stop offset="100%" stop-color="#bf4426"/>
+    </linearGradient>
+    <filter id="softDrop" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#121e3d" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#206b5c"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1c3e94"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c68d17"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#bf4426"/>
+    </marker>
+    <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#5e6985"/>
+    </marker>
+  </defs>
+  <style>
+    .f-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; }
+    .f-mono { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace; }
+  </style>
+  <rect x="8" y="8" width="1104" height="424" rx="14" fill="url(#marbleBg)" stroke="#d6d0c0" stroke-width="1.5"/>
+  <rect x="20" y="8" width="1080" height="4" rx="2" fill="url(#triRule)"/>
+
+  <text x="36" y="45" class="f-sans" font-size="20" font-weight="800" fill="#121e3d">CH 3.1 · 单机推理引擎（P15–P19）</text>
+  <text x="36" y="67" class="f-sans" font-size="13" fill="#4f5870">弥合算法压缩率与芯片实测延迟之间的三道落差：SRAM 分块、寄存器融合、投机并行与跨层异步卸载</text>
+
+  <rect x="724" y="24" width="360" height="46" rx="8" fill="url(#navyGrad)"/>
+  <text x="742" y="43" class="f-mono" font-size="10.5" font-weight="700" fill="#f2c96b" letter-spacing="0.7">ENGINE LOWER BOUND</text>
+  <text x="742" y="60" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa">T_tok ≥ (1/τ)·max(F/(η_c·Peak), D/(η_m·BW))</text>
+
+  
+  <g filter="url(#softDrop)">
+    <!-- 3.1.1.1 FlashAttention -->
+    <rect x="36" y="98" width="242" height="262" rx="10" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="36" y="98" width="242" height="36" rx="10" fill="#1c3e94"/>
+    <text x="52" y="121" class="f-mono" font-size="11.5" font-weight="700" fill="#ffffff">1. IO 感知注意力 (P16)</text>
+    <rect x="52" y="148" width="210" height="58" rx="7" fill="#ebf0fb" stroke="#85a1de"/>
+    <text x="64" y="168" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">SRAM 分块 + Online Softmax</text>
+    <text x="64" y="189" class="f-mono" font-size="10.2" fill="#1c3e94">消除 N×N 中间矩阵写回 HBM</text>
+    <rect x="52" y="218" width="210" height="58" rx="7" fill="#f5f7fd" stroke="#c5cfe8"/>
+    <text x="64" y="238" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">异步三轨流水重叠</text>
+    <text x="64" y="259" class="f-mono" font-size="10.2" fill="#46536b">TMA 搬运 · WGMMA · Softmax</text>
+    <text x="52" y="304" class="f-mono" font-size="10.5" fill="#1c3e94">IO: Θ(N²) → Θ(N²d²/M)</text>
+    <text x="52" y="324" class="f-sans" font-size="11" fill="#4f5870">FlashAttn-1..4 · FlashInfer</text>
+    <text x="52" y="342" class="f-sans" font-size="11" fill="#4f5870">SageAttention · FlexAttention</text>
+
+    <!-- 3.1.1.2 Compressed Kernels -->
+    <rect x="302" y="98" width="242" height="262" rx="10" fill="url(#cardSurf)" stroke="#c7d8d2" stroke-width="1.2"/>
+    <rect x="302" y="98" width="242" height="36" rx="10" fill="#206b5c"/>
+    <text x="318" y="121" class="f-mono" font-size="11.5" font-weight="700" fill="#ffffff">2. 压缩融合内核 (P17)</text>
+    <rect x="318" y="148" width="210" height="58" rx="7" fill="#eaf5f1" stroke="#7fb9a7"/>
+    <text x="330" y="168" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">寄存器级即时反量化</text>
+    <text x="330" y="189" class="f-mono" font-size="10.2" fill="#206b5c">W_INT4 → Reg LUT → MMA</text>
+    <rect x="318" y="218" width="210" height="58" rx="7" fill="#f5f8f7" stroke="#c7d8d2"/>
+    <text x="330" y="238" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">稀疏加载 · 稠密计算</text>
+    <text x="330" y="259" class="f-mono" font-size="10.2" fill="#46536b">片上还原规则块喂 Tensor Core</text>
+    <text x="318" y="304" class="f-mono" font-size="10.5" fill="#206b5c">转化率: MARLIN ~3.85× 实测</text>
+    <text x="318" y="324" class="f-sans" font-size="11" fill="#4f5870">BitDecoding · Flash-LLM</text>
+    <text x="318" y="342" class="f-sans" font-size="11" fill="#4f5870">Triton · ThunderKittens · TileLang</text>
+
+    <!-- 3.1.2 Speculative Decoding -->
+    <rect x="568" y="98" width="242" height="262" rx="10" fill="url(#cardSurf)" stroke="#e4d4ad" stroke-width="1.2"/>
+    <rect x="568" y="98" width="242" height="36" rx="10" fill="#c68d17"/>
+    <text x="584" y="121" class="f-mono" font-size="11.5" font-weight="700" fill="#ffffff">3. 投机并行解码 (P18)</text>
+    <rect x="584" y="148" width="210" height="58" rx="7" fill="#fbf4e2" stroke="#d8b664"/>
+    <text x="596" y="168" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">草稿树提出 + 并行验收</text>
+    <text x="596" y="189" class="f-mono" font-size="10.2" fill="#9b6d0d">p_acc = min(1, p / q) 无损</text>
+    <rect x="584" y="218" width="210" height="58" rx="7" fill="#fcf8ee" stroke="#e4d4ad"/>
+    <text x="596" y="238" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">特征树 / 原生 MTP / 扩散</text>
+    <text x="596" y="259" class="f-mono" font-size="10.2" fill="#46536b">EAGLE-1..3 · Fast-dLLM · TiDAR</text>
+    <text x="584" y="304" class="f-mono" font-size="10.5" fill="#9b6d0d">期望产出: (1-α^(k+1))/(1-α)</text>
+    <text x="584" y="324" class="f-sans" font-size="11" fill="#4f5870">闲置算力换显存带宽时间</text>
+    <text x="584" y="342" class="f-sans" font-size="11" fill="#4f5870">高批算力受限区收益递减</text>
+
+    <!-- 3.1.3 Offloading & Edge -->
+    <rect x="834" y="98" width="250" height="262" rx="10" fill="url(#cardSurf)" stroke="#e5c6bc" stroke-width="1.2"/>
+    <rect x="834" y="98" width="250" height="36" rx="10" fill="#bf4426"/>
+    <text x="850" y="121" class="f-mono" font-size="11.5" font-weight="700" fill="#ffffff">4. 分级卸载与端侧 (P19)</text>
+    <rect x="850" y="148" width="218" height="58" rx="7" fill="#fbede9" stroke="#d8866b"/>
+    <text x="862" y="168" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">热冷分层 + 跨层异步预取</text>
+    <text x="862" y="189" class="f-mono" font-size="10.2" fill="#bf4426">计算窗掩盖 PCIe / NVMe 搬运</text>
+    <rect x="850" y="218" width="218" height="58" rx="7" fill="#fdf6f4" stroke="#e5c6bc"/>
+    <text x="862" y="238" class="f-sans" font-size="12.5" font-weight="700" fill="#121e3d">端侧 LUT 查表与闪存流水</text>
+    <text x="862" y="259" class="f-mono" font-size="10.2" fill="#46536b">T-MAC · PowerInfer-2 · NPU</text>
+    <text x="850" y="304" class="f-mono" font-size="10.5" fill="#bf4426">T_layer ≈ max(T_comp, T_bus)</text>
+    <text x="850" y="324" class="f-sans" font-size="11" fill="#4f5870">FlexGen · InfiniGen · NEO</text>
+    <text x="850" y="342" class="f-sans" font-size="11" fill="#4f5870">ECHO · SolidAttention</text>
+  </g>
+
+  <path d="M 278 228 L 296 228" fill="none" stroke="#1c3e94" stroke-width="2" marker-end="url(#arrL)"/>
+  <path d="M 544 228 L 562 228" fill="none" stroke="#206b5c" stroke-width="2" marker-end="url(#arrV)"/>
+  <path d="M 810 228 L 828 228" fill="none" stroke="#c68d17" stroke-width="2" marker-end="url(#arrG)"/>
+
+
+  <rect x="36" y="384" width="1048" height="34" rx="8" fill="url(#navyGrad)"/>
+  <text x="560" y="405" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa" text-anchor="middle">CLUSTER HANDOFF · 单卡内核接近物理极限后，多租户在线并发中的碎片、干扰与跨机通信推动进入 3.2/3.3 集群与硬件协同</text>
+</svg>

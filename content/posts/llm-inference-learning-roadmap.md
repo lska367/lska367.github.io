@@ -23,13 +23,13 @@ tags: ["LLM推理", "学习路线", "知识全景", "英文课程", "系统优�
 
 围绕这一物理边界，数据级（控长度）、模型级（降单步权重与 KV）、系统级（引擎·服务·硬件提效）按同一指标形成顺序增量协同（`S_total = T_0 / T_n = S_data^inc · S_model^inc · S_sys^inc`，受瓶颈转移与 Amdahl 约束，不可直接拿同基线单点加速比硬乘）：
 
-| 优化层级 | 核心优化变量 | 解决的物理/系统瓶颈 | 对应交互演示直达 |
-| :--- | :--- | :--- | :--- |
-| **01 · 数据级优化** | 有效序列长度 `L_in, L_hist, L_out` | 从源头削减 `O(L²)` 预填充算量、KV 体积与串行步数 | [第 04 页章节](/slides/llm-inference/#s4) · [第 05 页熵剪枝滑块](/slides/llm-inference/#s5) · [第 07 页预算滑块](/slides/llm-inference/#s7) |
-| **02 · 模型级重构** | 激活参数 `P_act`、KV 体积 `M_kv`、位宽 `b` | 压低单步前向计算的权重量、KV 存储维度与字节位宽 | [第 08 页章节](/slides/llm-inference/#s8) · [第 10 页 MLA](/slides/llm-inference/#s10) · [第 12 页量化旋转滑块](/slides/llm-inference/#s12) |
-| **3.1 · 单机推理引擎** | 片上效率 `η_SRAM`、单步产出 `τ` | 用分块融合算子消除片外 HBM 往返，用投机解码突破串行锁死 | [第 15 页章节](/slides/llm-inference/#s15) · [第 16 页 FlashAttention](/slides/llm-inference/#s16) · [第 18 页投机树滑块](/slides/llm-inference/#s18) |
-| **3.2 · 分布式服务** | 集群有效吞吐 `Goodput` | 治理显存碎片、Prefill/Decode 抢占干扰与多卡通信开销 | [第 20 页章节](/slides/llm-inference/#s20) · [第 22 页调度甘特图](/slides/llm-inference/#s22) · [第 23 页 PD 解耦](/slides/llm-inference/#s23) |
-| **3.3 · 硬件协同设计** | 近存有效带宽 `BW_eff` | 借异构分级卸载与近存计算（HBM-PIM）突破片外引脚带宽上限 | [第 19 页分级卸载](/slides/llm-inference/#s19) · [第 25 页 HBM-PIM](/slides/llm-inference/#s25) · [第 26 页全栈闭环](/slides/llm-inference/#s26) |
+| 优化层级 | 核心优化变量 | 解决的物理/系统瓶颈 | 对应交互演示直达 | 分章深度精读 |
+| :--- | :--- | :--- | :--- | :--- |
+| **00 · 物理瓶颈与全景** | 算术强度拐点 `I* = Peak / BW` | 定位 Prefill 算力墙与 Decode 带宽墙的非对称约束 | [第 02 页全景](/slides/llm-inference/#s2) · [第 03 页 Roofline](/slides/llm-inference/#s3) | [精读（一）P01–P03](/posts/llm-inference-ch00-roofline-physics/) |
+| **01 · 数据级优化** | 有效序列长度 `L_in, L_hist, L_out` | 从源头削减 `O(L²)` 预填充算量、KV 体积与串行步数 | [第 04 页章节](/slides/llm-inference/#s4) · [第 05 页熵剪枝](/slides/llm-inference/#s5) · [第 07 页预算](/slides/llm-inference/#s7) | [精读（二）P04–P07](/posts/llm-inference-ch01-data-level/) |
+| **02 · 模型级重构** | 激活参数 `P_act`、KV 体积 `M_kv`、位宽 `b` | 压低单步前向计算的权重量、KV 存储维度与字节位宽 | [第 08 页章节](/slides/llm-inference/#s8) · [第 10 页 MLA](/slides/llm-inference/#s10) · [第 12 页旋转量化](/slides/llm-inference/#s12) | [精读（三）P08–P14](/posts/llm-inference-ch02-model-level/) |
+| **3.1 · 单机推理引擎** | 片上效率 `η_SRAM`、单步产出 `τ` | 用分块融合算子消除片外 HBM 往返，用投机解码突破串行锁死 | [第 15 页章节](/slides/llm-inference/#s15) · [第 16 页 FlashAttn](/slides/llm-inference/#s16) · [第 18 页投机树](/slides/llm-inference/#s18) | [精读（四）P15–P19](/posts/llm-inference-ch03a-inference-engine/) |
+| **3.2 & 3.3 · 服务与硬件** | 集群有效吞吐 `Goodput`、近存带宽 `BW_eff` | 治理显存碎片、PD 抢占干扰、多卡通信及片外引脚带宽上限 | [第 20 页章节](/slides/llm-inference/#s20) · [第 22 页调度](/slides/llm-inference/#s22) · [第 25 页 HBM-PIM](/slides/llm-inference/#s25) | [精读（五）P20–P26](/posts/llm-inference-ch03b-serving-and-hardware/) |
 
 ---
 
@@ -166,3 +166,4 @@ tags: ["LLM推理", "学习路线", "知识全景", "英文课程", "系统优�
 
 - **打开全屏交互式演示文稿**：[高效大模型推理：从物理瓶颈到全栈协同（26 页）](/slides/llm-inference/)
 - **查看演示文稿导航说明与 JSON 目录接口**：[交互式演示文稿总览页](/posts/llm-inference-interactive-slides/)
+- **PPT 分章深度解读系列**：[一·物理瓶颈与 Roofline](/posts/llm-inference-ch00-roofline-physics/) · [二·数据级优化](/posts/llm-inference-ch01-data-level/) · [三·模型级重构与压缩](/posts/llm-inference-ch02-model-level/) · [四·单机推理引擎](/posts/llm-inference-ch03a-inference-engine/) · [五·分布式服务与硬件协同](/posts/llm-inference-ch03b-serving-and-hardware/)

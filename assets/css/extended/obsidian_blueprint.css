@@ -482,6 +482,64 @@ body {
   border: 1px solid rgba(62, 214, 168, 0.34);
 }
 
+.ob-badge--gold {
+  background: rgba(244, 191, 68, 0.14);
+  color: var(--ob-gold);
+  border: 1px solid rgba(244, 191, 68, 0.38);
+}
+
+.ob-badge--clay {
+  background: rgba(242, 123, 85, 0.14);
+  color: var(--ob-clay);
+  border: 1px solid rgba(242, 123, 85, 0.38);
+}
+
+/* Chapter Deep-Dive 5-Card Series Grid */
+.ob-series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.ob-series-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  box-shadow: var(--ob-shadow);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.ob-series-card--lapis { border-top: 3px solid var(--ob-lapis); }
+.ob-series-card--emerald { border-top: 3px solid var(--ob-emerald); }
+.ob-series-card--gold { border-top: 3px solid var(--ob-gold); }
+.ob-series-card--clay { border-top: 3px solid var(--ob-clay); }
+
+.ob-series-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ob-gold);
+}
+
+.ob-series-title {
+  margin: 2px 0 0;
+  font-family: var(--font-head);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--primary);
+}
+
+.ob-series-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.52;
+  color: var(--secondary);
+}
+
 .ob-feature-ico {
   width: 24px;
   height: 24px;
@@ -729,6 +787,20 @@ body {
   border: 1px solid var(--border);
 }
 
+.post-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px 16px;
+  margin: 1.15rem 0;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.post-content .katex {
+  font-size: 1.02em;
+}
+
 .post-tags a {
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -778,7 +850,8 @@ body {
     padding-top: 4px;
   }
   .ob-featured-grid,
-  .ob-latest-grid {
+  .ob-latest-grid,
+  .ob-series-grid {
     grid-template-columns: 1fr;
   }
   .ob-section-head {

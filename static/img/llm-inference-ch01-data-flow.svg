@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="第 01 章：数据级优化架构漏斗图">
+  <defs>
+    <linearGradient id="marbleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfaf5"/>
+      <stop offset="55%" stop-color="#f5f2e9"/>
+      <stop offset="100%" stop-color="#ece8dd"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14234a"/>
+      <stop offset="100%" stop-color="#0d1834"/>
+    </linearGradient>
+    <linearGradient id="cardSurf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f7f5ee"/>
+    </linearGradient>
+    <linearGradient id="triRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c3e94"/>
+      <stop offset="50%" stop-color="#d19a22"/>
+      <stop offset="100%" stop-color="#bf4426"/>
+    </linearGradient>
+    <filter id="softDrop" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#121e3d" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#206b5c"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1c3e94"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c68d17"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#bf4426"/>
+    </marker>
+    <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#5e6985"/>
+    </marker>
+  </defs>
+  <style>
+    .f-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; }
+    .f-mono { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace; }
+  </style>
+  <rect x="8" y="8" width="1104" height="424" rx="14" fill="url(#marbleBg)" stroke="#d6d0c0" stroke-width="1.5"/>
+  <rect x="20" y="8" width="1080" height="4" rx="2" fill="url(#triRule)"/>
+
+  <text x="36" y="45" class="f-sans" font-size="20" font-weight="800" fill="#121e3d">CH 01 · 数据级优化（P04–P07）</text>
+  <text x="36" y="67" class="f-sans" font-size="13" fill="#4f5870">不修改模型参数，沿着「输入 L_in → 历史 L_hist → 输出 L_out」三段漏斗削减有效词元</text>
+
+  <rect x="724" y="24" width="360" height="46" rx="8" fill="url(#navyGrad)"/>
+  <text x="742" y="43" class="f-mono" font-size="10.5" font-weight="700" fill="#f2c96b" letter-spacing="0.7">CONSTRAINED OBJECTIVE</text>
+  <text x="742" y="60" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa">min E[C(x_π, y_π)]   s.t.  E[Q] ≥ Q_min</text>
+
+  
+  <g filter="url(#softDrop)">
+    <!-- Stage 1.1: L_in -->
+    <rect x="36" y="96" width="320" height="264" rx="10" fill="url(#cardSurf)" stroke="#c7d8d2" stroke-width="1.2"/>
+    <rect x="36" y="96" width="320" height="36" rx="10" fill="#206b5c"/>
+    <text x="54" y="119" class="f-mono" font-size="12" font-weight="700" fill="#ffffff">1.1 输入压缩 · L_in ↓ (P05)</text>
+
+    <rect x="54" y="148" width="284" height="58" rx="7" fill="#eaf5f1" stroke="#7fb9a7"/>
+    <text x="68" y="168" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">离散条件自信息剪枝</text>
+    <text x="68" y="188" class="f-mono" font-size="10.8" fill="#206b5c">LLMLingua / LongLLMLingua · 保留黑盒兼容</text>
+
+    <rect x="54" y="218" width="284" height="58" rx="7" fill="#f5f8f7" stroke="#b9d0c8"/>
+    <text x="68" y="238" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">生成式摘要重写</text>
+    <text x="68" y="258" class="f-mono" font-size="10.8" fill="#46536b">RECOMP / SCOPE · 句法完整但依赖摘要器</text>
+
+    <rect x="54" y="288" width="284" height="58" rx="7" fill="#f5f8f7" stroke="#b9d0c8"/>
+    <text x="68" y="308" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">连续软提示 / KV 折叠</text>
+    <text x="68" y="328" class="f-mono" font-size="10.8" fill="#46536b">Gist / ICAE / xRAG / 500xCompressor</text>
+  </g>
+
+  <path d="M 356 228 L 392 228" fill="none" stroke="#206b5c" stroke-width="2.2" marker-end="url(#arrV)"/>
+
+  <g filter="url(#softDrop)">
+    <!-- Stage 1.2: L_hist -->
+    <rect x="400" y="96" width="320" height="264" rx="10" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="400" y="96" width="320" height="36" rx="10" fill="#1c3e94"/>
+    <text x="418" y="119" class="f-mono" font-size="12" font-weight="700" fill="#ffffff">1.2 检索与记忆 · L_hist ↓ (P06)</text>
+
+    <rect x="418" y="148" width="284" height="58" rx="7" fill="#ebf0fb" stroke="#7f99d8"/>
+    <text x="432" y="168" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">反思与结构化文档检索</text>
+    <text x="432" y="188" class="f-mono" font-size="10.8" fill="#1c3e94">Self-RAG / BookRAG · 按目录树路由召回</text>
+
+    <rect x="418" y="218" width="284" height="58" rx="7" fill="#f4f6fc" stroke="#b9c6e6"/>
+    <text x="432" y="238" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">图结构关联与多跳召回</text>
+    <text x="432" y="258" class="f-mono" font-size="10.2" fill="#46536b">HippoRAG / QA-GraphRAG · O((L_q+kL_c)²)</text>
+
+    <rect x="418" y="288" width="284" height="58" rx="7" fill="#f4f6fc" stroke="#b9c6e6"/>
+    <text x="432" y="308" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">OS 分层与演化图谱记忆</text>
+    <text x="432" y="328" class="f-mono" font-size="10.8" fill="#46536b">MemGPT / A-MEM / Zep / Mem0 / SimpleMem</text>
+  </g>
+
+  <path d="M 720 228 L 756 228" fill="none" stroke="#1c3e94" stroke-width="2.2" marker-end="url(#arrL)"/>
+
+  <g filter="url(#softDrop)">
+    <!-- Stage 1.3: L_out -->
+    <rect x="764" y="96" width="320" height="264" rx="10" fill="url(#cardSurf)" stroke="#e4d4ad" stroke-width="1.2"/>
+    <rect x="764" y="96" width="320" height="36" rx="10" fill="#c68d17"/>
+    <text x="782" y="119" class="f-mono" font-size="12" font-weight="700" fill="#ffffff">1.3 输出与推理 · L_out ↓ (P07)</text>
+
+    <rect x="782" y="148" width="284" height="58" rx="7" fill="#fbf4e2" stroke="#d8b664"/>
+    <text x="796" y="168" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">骨架并行与文法状态机</text>
+    <text x="796" y="188" class="f-mono" font-size="10.8" fill="#9b6d0d">SoT / APAR / Hogwild! / XGrammar</text>
+
+    <rect x="782" y="218" width="284" height="58" rx="7" fill="#fcf8ee" stroke="#e4d4ad"/>
+    <text x="796" y="238" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">测试时思考预算与精简草稿</text>
+    <text x="796" y="258" class="f-mono" font-size="10.8" fill="#46536b">s1 / L1 / Chain of Draft / TokenSkip</text>
+
+    <rect x="782" y="288" width="284" height="58" rx="7" fill="#fcf8ee" stroke="#e4d4ad"/>
+    <text x="796" y="308" class="f-sans" font-size="13" font-weight="700" fill="#121e3d">连续潜空间非文字推理</text>
+    <text x="796" y="328" class="f-mono" font-size="10.8" fill="#46536b">Latent Reasoning / CODI · 折算步数 ↓</text>
+  </g>
+
+
+  <rect x="36" y="384" width="1048" height="34" rx="8" fill="url(#navyGrad)"/>
+  <text x="560" y="405" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa" text-anchor="middle">BOUNDARY HANDOFF · 数据压缩存在任务信息论下界：不可继续删减的核心词元仍须逐层前向，驱动第二层模型重构</text>
+</svg>

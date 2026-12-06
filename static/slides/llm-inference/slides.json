@@ -388,5 +388,83 @@
         26
       ]
     }
+  ],
+  "chapter_articles": [
+    {
+      "id": "ch00",
+      "chapter": "00",
+      "title": "LLM 高效推理精读（一）：物理瓶颈、Roofline 模型与全栈因果链（P01–P03）",
+      "slide_range": "P01–P03",
+      "slides": [
+        2,
+        3
+      ],
+      "url": "https://lska367.github.io/posts/llm-inference-ch00-roofline-physics/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch00-roofline-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s1"
+    },
+    {
+      "id": "ch01",
+      "chapter": "01",
+      "title": "LLM 高效推理精读（二）：数据级优化——输入压缩、结构检索与可控思考预算（P04–P07）",
+      "slide_range": "P04–P07",
+      "slides": [
+        5,
+        6,
+        7
+      ],
+      "url": "https://lska367.github.io/posts/llm-inference-ch01-data-level/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch01-data-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s4"
+    },
+    {
+      "id": "ch02",
+      "chapter": "02",
+      "title": "LLM 高效推理精读（三）：模型级重构与压缩——MoE、MLA、SSM、量化与稀疏（P08–P14）",
+      "slide_range": "P08–P14",
+      "slides": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "url": "https://lska367.github.io/posts/llm-inference-ch02-model-level/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch02-model-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s8"
+    },
+    {
+      "id": "ch03a",
+      "chapter": "3.1",
+      "title": "LLM 高效推理精读（四）：单机推理引擎——FlashAttention、融合核、投机解码与异构卸载（P15–P19）",
+      "slide_range": "P15–P19",
+      "slides": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "url": "https://lska367.github.io/posts/llm-inference-ch03a-inference-engine/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch03a-engine-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s15"
+    },
+    {
+      "id": "ch03b",
+      "chapter": "3.2–3.3",
+      "title": "LLM 高效推理精读（五）：分布式推理服务、硬件协同与全栈正交闭环（P20–P26）",
+      "slide_range": "P20–P26",
+      "slides": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "url": "https://lska367.github.io/posts/llm-inference-ch03b-serving-and-hardware/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch03b-serving-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s20"
+    }
   ]
 }

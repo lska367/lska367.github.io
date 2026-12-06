@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="第 3.2 与 3.3 章：分布式推理服务、硬件协同与全栈协同闭环图">
+  <defs>
+    <linearGradient id="marbleBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbfaf5"/>
+      <stop offset="55%" stop-color="#f5f2e9"/>
+      <stop offset="100%" stop-color="#ece8dd"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14234a"/>
+      <stop offset="100%" stop-color="#0d1834"/>
+    </linearGradient>
+    <linearGradient id="cardSurf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f7f5ee"/>
+    </linearGradient>
+    <linearGradient id="triRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c3e94"/>
+      <stop offset="50%" stop-color="#d19a22"/>
+      <stop offset="100%" stop-color="#bf4426"/>
+    </linearGradient>
+    <filter id="softDrop" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#121e3d" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#206b5c"/>
+    </marker>
+    <marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#1c3e94"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#c68d17"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#bf4426"/>
+    </marker>
+    <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#5e6985"/>
+    </marker>
+  </defs>
+  <style>
+    .f-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif; }
+    .f-mono { font-family: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace; }
+  </style>
+  <rect x="8" y="8" width="1104" height="424" rx="14" fill="url(#marbleBg)" stroke="#d6d0c0" stroke-width="1.5"/>
+  <rect x="20" y="8" width="1080" height="4" rx="2" fill="url(#triRule)"/>
+
+  <text x="36" y="45" class="f-sans" font-size="20" font-weight="800" fill="#121e3d">CH 3.2 &amp; 3.3 · 分布式服务、硬件协同与全栈闭环（P20–P26）</text>
+  <text x="36" y="67" class="f-sans" font-size="13" fill="#4f5870">以双 SLO 约束下的 Goodput 为纲，贯通虚拟显存、调度解耦、MoE 通信重叠、应用 DAG 与 HBM-PIM</text>
+
+  <rect x="724" y="24" width="360" height="46" rx="8" fill="url(#navyGrad)"/>
+  <text x="742" y="43" class="f-mono" font-size="10.5" font-weight="700" fill="#f2c96b" letter-spacing="0.7">CLUSTER GOODPUT OBJECTIVE</text>
+  <text x="742" y="60" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa">max Goodput  s.t.  TTFT ≤ δ_1, TPOT ≤ δ_2</text>
+
+  
+  <!-- Top Row: 3.2.1 Memory & Scheduling -->
+  <g filter="url(#softDrop)">
+    <rect x="36" y="96" width="320" height="122" rx="9" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="36" y="96" width="7" height="122" rx="3" fill="#1c3e94"/>
+    <text x="56" y="121" class="f-sans" font-size="14" font-weight="700" fill="#121e3d">1. 虚拟显存与前缀共享 (P21)</text>
+    <text x="56" y="143" class="f-mono" font-size="11" fill="#1c3e94">尾块浪费 &lt; B_block · 跨轮零拷贝复用</text>
+    <text x="56" y="166" class="f-sans" font-size="11.5" fill="#4f5870">PagedAttention / vAttention 分页映射</text>
+    <text x="56" y="187" class="f-sans" font-size="11.5" fill="#4f5870">RadixAttention / LMCache / Strata 多级池</text>
+    <text x="56" y="206" class="f-mono" font-size="10.2" fill="#5b647c">ConServe · Prism · Marconi</text>
+
+    <rect x="400" y="96" width="320" height="122" rx="9" fill="url(#cardSurf)" stroke="#c7d8d2" stroke-width="1.2"/>
+    <rect x="400" y="96" width="7" height="122" rx="3" fill="#206b5c"/>
+    <text x="420" y="121" class="f-sans" font-size="14" font-weight="700" fill="#121e3d">2. 迭代级与微批调度 (P22)</text>
+    <text x="420" y="143" class="f-mono" font-size="11" fill="#206b5c">ITL ≈ T_dec + T_prefill(C_chunk) ≤ SLO</text>
+    <text x="420" y="166" class="f-sans" font-size="11.5" fill="#4f5870">连续批 (Orca) → 分块混批 (Sarathi)</text>
+    <text x="420" y="187" class="f-sans" font-size="11.5" fill="#4f5870">单卡计算/访存/通信三引擎微批重叠</text>
+    <text x="420" y="206" class="f-mono" font-size="10.2" fill="#5b647c">NanoFlow · FastServe · PASCAL</text>
+
+    <rect x="764" y="96" width="320" height="122" rx="9" fill="url(#cardSurf)" stroke="#e4d4ad" stroke-width="1.2"/>
+    <rect x="764" y="96" width="7" height="122" rx="3" fill="#c68d17"/>
+    <text x="784" y="121" class="f-sans" font-size="14" font-weight="700" fill="#121e3d">3. PD 解耦与双路径 RDMA (P23)</text>
+    <text x="784" y="143" class="f-mono" font-size="11" fill="#9b6d0d">(TP_P, PP_P) ⊥ (TP_D, PP_D)</text>
+    <text x="784" y="166" class="f-sans" font-size="11.5" fill="#4f5870">Prefill 与 Decode 池按算力/带宽解耦</text>
+    <text x="784" y="187" class="f-sans" font-size="11.5" fill="#4f5870">DualPath 借空闲 D 网卡破存储 I/O 拥塞</text>
+    <text x="784" y="206" class="f-mono" font-size="10.2" fill="#5b647c">DistServe · Mooncake · Llumnix · DualPath</text>
+  </g>
+  <path d="M 356 157 L 392 157" fill="none" stroke="#1c3e94" stroke-width="2" marker-end="url(#arrL)"/>
+  <path d="M 720 157 L 756 157" fill="none" stroke="#206b5c" stroke-width="2" marker-end="url(#arrV)"/>
+
+  <!-- Vertical flow from top row to bottom row -->
+  <path d="M 924 218 L 924 236 L 196 236 L 196 244" fill="none" stroke="#c68d17" stroke-width="1.8" marker-end="url(#arrG)"/>
+
+  <!-- Bottom Row: MoE EP, App+PIM, Full-Stack Synergy -->
+  <g filter="url(#softDrop)">
+    <rect x="36" y="250" width="320" height="118" rx="9" fill="url(#cardSurf)" stroke="#bdd4e0" stroke-width="1.2"/>
+    <rect x="36" y="250" width="7" height="118" rx="3" fill="#1f5c7a"/>
+    <text x="56" y="275" class="f-sans" font-size="14" font-weight="700" fill="#121e3d">4. MoE 服务与通信重叠 (P24)</text>
+    <text x="56" y="297" class="f-mono" font-size="11" fill="#1f5c7a">T_MoE ≈ max(T_comp, T_A2A)</text>
+    <text x="56" y="320" class="f-sans" font-size="11.5" fill="#4f5870">Attention-FFN 解耦 + 双微批乒乓流水</text>
+    <text x="56" y="341" class="f-sans" font-size="11.5" fill="#4f5870">热点专家动态复制 + CPU/GPU 混合冷专家</text>
+    <text x="56" y="358" class="f-mono" font-size="10.2" fill="#5b647c">MegaScale-Infer · COMET · StreamEP · CRAFT</text>
+
+    <rect x="400" y="250" width="320" height="118" rx="9" fill="url(#cardSurf)" stroke="#e5c6bc" stroke-width="1.2"/>
+    <rect x="400" y="250" width="7" height="118" rx="3" fill="#bf4426"/>
+    <text x="420" y="275" class="f-sans" font-size="14" font-weight="700" fill="#121e3d">5. 应用 DAG 与 HBM-PIM (P25)</text>
+    <text x="420" y="297" class="f-mono" font-size="11" fill="#bf4426">BW_PIM^peak = N_bank·BW_int ≫ BW_pin</text>
+    <text x="420" y="320" class="f-sans" font-size="11.5" fill="#4f5870">非前缀 RAG 重算 (~15%) 与 Agent 流式接力</text>
+    <text x="420" y="341" class="f-sans" font-size="11.5" fill="#4f5870">Decode 注意力下沉存储体库内近存计算</text>
+    <text x="420" y="358" class="f-mono" font-size="10.2" fill="#5b647c">CacheBlend · FlashAgents · AttAcc! · NeuPIMs</text>
+
+    <rect x="764" y="250" width="320" height="118" rx="9" fill="url(#cardSurf)" stroke="#c5cfe8" stroke-width="1.2"/>
+    <rect x="764" y="250" width="7" height="118" rx="3" fill="#14234a"/>
+    <text x="784" y="275" class="f-sans" font-size="14" font-weight="700" fill="#121e3d">6. 全栈正交协同路径 (P26)</text>
+    <text x="784" y="297" class="f-mono" font-size="9.8" fill="#14234a">S_total = S_data^inc · S_model^inc · S_sys^inc</text>
+    <text x="784" y="320" class="f-sans" font-size="11.5" fill="#4f5870">按长文 RAG / 深度 CoT / 多 Agent / 端侧选型</text>
+    <text x="784" y="341" class="f-sans" font-size="11.5" fill="#4f5870">同指标顺序增量叠加 · 严禁独立基线盲乘</text>
+    <text x="784" y="358" class="f-mono" font-size="10.2" fill="#5b647c">DeepSeek-V3 · LLM-42 · Private HE</text>
+  </g>
+  <path d="M 356 309 L 392 309" fill="none" stroke="#1f5c7a" stroke-width="2" marker-end="url(#arrS)"/>
+  <path d="M 720 309 L 756 309" fill="none" stroke="#bf4426" stroke-width="2" marker-end="url(#arrT)"/>
+
+
+  <rect x="36" y="384" width="1048" height="34" rx="8" fill="url(#navyGrad)"/>
+  <text x="560" y="405" class="f-mono" font-size="12" font-weight="600" fill="#eef2fa" text-anchor="middle">SYNTHESIS · 遵循「物理约束 → 方程分解 → 逐层演进 → 场景组合」方法论，在真实 SLO 下实现全栈收益兑现</text>
+</svg>
