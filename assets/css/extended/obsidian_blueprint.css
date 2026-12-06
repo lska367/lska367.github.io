@@ -1020,3 +1020,518 @@ body {
     flex-wrap: wrap;
   }
 }
+
+/* =====================================================================
+ * Zhihu Zhuanlan Content Page Aesthetic (scoped strictly to body:has(.post-single))
+ * Keeps homepage & list pages untouched in Obsidian Blueprint style.
+ * ===================================================================== */
+:root[data-theme="light"] body:has(.post-single) {
+  --zh-bg: #f6f6f6;
+  --zh-card: #ffffff;
+  --zh-ink: #191b1f;
+  --zh-ink-strong: #121212;
+  --zh-ink-sec: #646464;
+  --zh-ink-muted: #8590a6;
+  --zh-blue: #0066ff;
+  --zh-blue-hover: #005ce6;
+  --zh-blue-soft: rgba(0, 102, 255, 0.08);
+  --zh-blue-soft-hover: rgba(0, 102, 255, 0.14);
+  --zh-border: #ebebeb;
+  --zh-surface-sub: #f6f7f9;
+  --zh-code-inline-bg: #f3f4f6;
+  --zh-code-inline-fg: #1d4ed8;
+  --zh-shadow: 0 1px 3px rgba(18, 18, 18, 0.08);
+}
+
+:root[data-theme="dark"] body:has(.post-single) {
+  --zh-bg: #121212;
+  --zh-card: #1c1c1e;
+  --zh-ink: #e4e6eb;
+  --zh-ink-strong: #f5f6f7;
+  --zh-ink-sec: #a1a1aa;
+  --zh-ink-muted: #71717a;
+  --zh-blue: #3b82f6;
+  --zh-blue-hover: #60a5fa;
+  --zh-blue-soft: rgba(59, 130, 246, 0.15);
+  --zh-blue-soft-hover: rgba(59, 130, 246, 0.24);
+  --zh-border: #2c2c2e;
+  --zh-surface-sub: #252529;
+  --zh-code-inline-bg: #27272c;
+  --zh-code-inline-fg: #93c5fd;
+  --zh-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+body:has(.post-single) {
+  background-color: var(--zh-bg);
+  background-image: none;
+  color: var(--zh-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+body:has(.post-single) .header {
+  background: var(--zh-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid var(--zh-border);
+  box-shadow: 0 1px 3px rgba(18, 18, 18, 0.06);
+}
+
+body:has(.post-single) .logo a,
+body:has(.post-single) #menu a:hover,
+body:has(.post-single) #menu .active {
+  color: var(--zh-ink-strong);
+}
+
+body:has(.post-single) #menu a {
+  color: var(--zh-ink-sec);
+}
+
+body:has(.post-single) #menu .active {
+  border-bottom-color: var(--zh-blue);
+}
+
+body:has(.post-single) .reading-progress {
+  height: 2.5px;
+  background: var(--zh-blue);
+}
+
+body:has(.post-single) .main {
+  padding-top: 20px;
+  padding-bottom: 44px;
+}
+
+/* Unified White Zhihu Card Components */
+body:has(.post-single) .post-header {
+  background: var(--zh-card);
+  border: 1px solid var(--zh-border);
+  border-radius: 6px;
+  padding: 28px 36px 20px;
+  margin: 0 0 14px;
+  box-shadow: var(--zh-shadow);
+}
+
+body:has(.post-single) .breadcrumbs,
+body:has(.post-single) .breadcrumbs a {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 0.84rem;
+  color: var(--zh-ink-muted);
+}
+
+body:has(.post-single) .breadcrumbs a:hover {
+  color: var(--zh-blue);
+}
+
+body:has(.post-single) .post-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: clamp(1.65rem, 2.25vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.34;
+  letter-spacing: -0.01em;
+  color: var(--zh-ink-strong);
+  margin: 10px 0 0;
+}
+
+/* Zhihu Author Info Bar */
+.zh-author-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 18px 0 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--zh-border);
+  border-bottom: 1px solid var(--zh-border);
+}
+
+.zh-author-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.zh-author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--zh-border);
+  object-fit: cover;
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+.zh-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zh-author-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zh-author-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--zh-ink-strong);
+}
+
+.zh-author-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--zh-blue-soft);
+  color: var(--zh-blue);
+}
+
+.zh-author-bio {
+  font-size: 0.82rem;
+  color: var(--zh-ink-muted);
+  line-height: 1.4;
+}
+
+.zh-author-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.zh-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  background: var(--zh-blue);
+  color: #ffffff;
+  border: 1px solid var(--zh-blue);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.zh-action-btn:hover {
+  background: var(--zh-blue-hover);
+  border-color: var(--zh-blue-hover);
+  color: #ffffff;
+}
+
+.zh-action-btn--ghost {
+  background: var(--zh-blue-soft);
+  color: var(--zh-blue);
+  border-color: transparent;
+}
+
+.zh-action-btn--ghost:hover {
+  background: var(--zh-blue-soft-hover);
+  border-color: transparent;
+  color: var(--zh-blue);
+}
+
+body:has(.post-single) .post-description {
+  margin: 12px 0 12px;
+  padding: 12px 16px;
+  background: var(--zh-surface-sub);
+  border-radius: 6px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--zh-ink-sec);
+}
+
+body:has(.post-single) .post-meta {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 0.82rem;
+  color: var(--zh-ink-muted);
+  margin-top: 6px;
+}
+
+/* Zhihu Content Card Body & Footer */
+body:has(.post-single) .post-content {
+  background: var(--zh-card);
+  border: 1px solid var(--zh-border);
+  border-radius: 6px;
+  padding: 26px 36px 34px;
+  margin: 0 0 14px;
+  box-shadow: var(--zh-shadow);
+  font-size: 16px;
+  line-height: 1.84;
+  color: var(--zh-ink);
+}
+
+body:has(.post-single) .post-content p {
+  margin-bottom: 1.25em;
+}
+
+body:has(.post-single) .post-content a {
+  color: var(--zh-blue);
+  box-shadow: none;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 102, 255, 0.25);
+}
+
+body:has(.post-single) .post-content a:hover {
+  border-bottom-color: var(--zh-blue);
+}
+
+body:has(.post-single) .post-content h2 {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--zh-ink-strong);
+  margin: 2.1rem 0 0.95rem;
+  padding: 0 0 0.55rem 12px;
+  border-left: 3.5px solid var(--zh-blue);
+  border-bottom: 1px solid var(--zh-border);
+}
+
+body:has(.post-single) .post-content h3 {
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--zh-ink-strong);
+  margin: 1.65rem 0 0.7rem;
+}
+
+body:has(.post-single) .post-content blockquote {
+  margin: 1.25rem 0;
+  padding: 10px 16px;
+  background: var(--zh-surface-sub);
+  border: 1px solid var(--zh-border);
+  border-left: 3px solid #d3d3d3;
+  border-radius: 0 6px 6px 0;
+  color: var(--zh-ink-sec);
+  font-size: 0.95rem;
+}
+
+:root[data-theme="dark"] body:has(.post-single) .post-content blockquote {
+  border-left-color: #4b5563;
+}
+
+body:has(.post-single) .post-content hr {
+  background: var(--zh-border);
+  height: 1px;
+  margin: 2rem 0;
+}
+
+body:has(.post-single) .post-content img {
+  border-radius: 8px;
+  border: 1px solid var(--zh-border);
+  box-shadow: 0 2px 10px rgba(18, 18, 18, 0.05);
+}
+
+body:has(.post-single) .post-content table {
+  border: 1px solid var(--zh-border);
+  border-radius: 6px;
+  font-size: 0.93rem;
+}
+
+body:has(.post-single) .post-content th {
+  background: var(--zh-surface-sub);
+  color: var(--zh-ink-strong);
+  font-weight: 600;
+}
+
+body:has(.post-single) .post-content td,
+body:has(.post-single) .post-content th {
+  border-color: var(--zh-border);
+}
+
+body:has(.post-single) .post-content code:not(pre code) {
+  background: var(--zh-code-inline-bg);
+  color: var(--zh-code-inline-fg);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+body:has(.post-single) .post-content .katex-display {
+  background: var(--zh-surface-sub);
+  border: 1px solid var(--zh-border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 1.2rem 0;
+}
+
+body:has(.post-single) .post-footer {
+  background: var(--zh-card);
+  border: 1px solid var(--zh-border);
+  border-radius: 6px;
+  padding: 20px 36px 28px;
+  margin: 0;
+  box-shadow: var(--zh-shadow);
+}
+
+body:has(.post-single) .post-tags {
+  margin-bottom: 16px;
+}
+
+body:has(.post-single) .post-tags a {
+  background: var(--zh-blue-soft);
+  color: var(--zh-blue);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 4px 13px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+body:has(.post-single) .post-tags a:hover {
+  background: var(--zh-blue-soft-hover);
+  border-color: transparent;
+}
+
+body:has(.post-single) .paginav {
+  background: var(--zh-surface-sub);
+  border: 1px solid var(--zh-border);
+  border-radius: 6px;
+}
+
+body:has(.post-single) .paginav a:hover {
+  background: var(--zh-blue-soft);
+}
+
+body:has(.post-single) .footer {
+  border-top: 1px solid var(--zh-border);
+  color: var(--zh-ink-muted);
+}
+
+/* Zhihu Left Collapsible Sticky TOC Card */
+body:has(.post-single) .toc {
+  background: var(--zh-card);
+  border: 1px solid var(--zh-border);
+  border-left: 1px solid var(--zh-border);
+  border-radius: 6px;
+  box-shadow: var(--zh-shadow);
+}
+
+body:has(.post-single) .toc summary {
+  color: var(--zh-ink-strong);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+
+body:has(.post-single) .toc .ob-toc-ico {
+  color: var(--zh-blue);
+}
+
+body:has(.post-single) .toc .ob-toc-toggle-pill {
+  background: var(--zh-surface-sub);
+  border-color: var(--zh-border);
+  color: var(--zh-ink-sec);
+}
+
+body:has(.post-single) .toc summary:hover .ob-toc-toggle-pill {
+  border-color: var(--zh-blue);
+  color: var(--zh-blue);
+}
+
+body:has(.post-single) .toc .inner a {
+  color: var(--zh-ink-sec);
+  padding-left: 8px;
+  border-left: 2px solid transparent;
+  display: inline-block;
+  text-decoration: none;
+}
+
+body:has(.post-single) .toc .inner a:hover {
+  color: var(--zh-blue);
+  text-decoration: none;
+}
+
+body:has(.post-single) .toc .inner a.ob-toc-active {
+  color: var(--zh-blue);
+  font-weight: 600;
+  border-left-color: var(--zh-blue);
+}
+
+/* Desktop >= 1120px: Seamless Unified Zhihu Paper Card in Col 2 + Sticky Left TOC in Col 1 */
+@media (min-width: 1120px) {
+  body:has(.post-single) .post-single:has(> .toc) {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    column-gap: 24px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  body:has(.post-single) .post-single:has(> .toc:not([open])) {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  body:has(.post-single) .post-single:has(> .toc) > .toc {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: 76px;
+    max-height: calc(100vh - 98px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 14px 16px;
+  }
+
+  body:has(.post-single) .post-single:has(> .toc:not([open])) > .toc {
+    width: 44px;
+    padding: 14px 6px;
+    overflow: hidden;
+  }
+
+  body:has(.post-single) .post-single:has(> .toc:not([open])) > .toc:hover {
+    border-color: var(--zh-blue);
+  }
+
+  body:has(.post-single) .post-single:has(> .toc) > .post-header {
+    grid-column: 2;
+    grid-row: 1;
+    border-radius: 6px 6px 0 0;
+    margin: 0;
+    padding: 34px 48px 18px;
+    box-shadow: none;
+  }
+
+  body:has(.post-single) .post-single:has(> .toc) > .post-content {
+    grid-column: 2;
+    grid-row: 2;
+    border-top: none;
+    border-bottom: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 18px 48px 34px;
+    box-shadow: none;
+  }
+
+  body:has(.post-single) .post-single:has(> .toc) > .post-footer {
+    grid-column: 2;
+    grid-row: 3;
+    border-radius: 0 0 6px 6px;
+    margin: 0;
+    padding: 20px 48px 32px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 768px) {
+  body:has(.post-single) .post-header {
+    padding: 20px 18px 16px;
+  }
+  body:has(.post-single) .post-content {
+    padding: 18px 18px 24px;
+    font-size: 15.5px;
+  }
+  body:has(.post-single) .post-footer {
+    padding: 16px 18px 22px;
+  }
+  .zh-author-actions {
+    width: 100%;
+  }
+}

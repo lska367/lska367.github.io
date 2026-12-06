@@ -15,6 +15,37 @@
     window.addEventListener('resize', update, { passive: true });
   }
 
+  {{- if eq .Section "posts" }}
+  const postHeader = document.querySelector('.post-single > .post-header');
+  const postTitle = postHeader && postHeader.querySelector('.post-title');
+  if (postHeader && postTitle && !postHeader.querySelector('.zh-author-bar')) {
+    const authorBar = document.createElement('div');
+    authorBar.className = 'zh-author-bar';
+    authorBar.innerHTML =
+      '<div class="zh-author-left">' +
+        '<img class="zh-author-avatar" src="/img/avatar.svg" alt="lska367" width="40" height="40" />' +
+        '<div class="zh-author-meta">' +
+          '<div class="zh-author-name-row">' +
+            '<span class="zh-author-name">lska367</span>' +
+            '<span class="zh-author-badge">' +
+              '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+                '<circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity="0.16"/>' +
+                '<path d="M5 8.2L7.1 10.3L11.2 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '</svg>' +
+              '<span>LLM Infra 专栏</span>' +
+            '</span>' +
+          '</div>' +
+          '<div class="zh-author-bio">聚焦 LLM 高效推理、KV Cache 压缩与 GPU 推理系统架构</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="zh-author-actions">' +
+        '<a class="zh-action-btn" href="/slides/llm-inference/">交互演示 ↗</a>' +
+        '<a class="zh-action-btn zh-action-btn--ghost" href="/posts/llm-inference-learning-roadmap/">先修路线</a>' +
+      '</div>';
+    postTitle.insertAdjacentElement('afterend', authorBar);
+  }
+  {{- end }}
+
   const toc = document.querySelector('.post-single > details.toc');
   if (!toc) return;
   const summary = toc.querySelector('summary');
