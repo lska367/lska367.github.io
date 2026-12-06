@@ -190,6 +190,6 @@
   <!-- Bottom Synergy Formula Strip -->
   <rect x="36" y="520" width="1048" height="36" rx="8" fill="url(#navyGrad)"/>
   <text x="560" y="543" class="f-mono" font-size="13" font-weight="600" fill="#eef2fa" text-anchor="middle">
-    <tspan fill="#f2c96b" font-weight="700">FULL-STACK SYNERGY  ·  </tspan>S_total = T_0 / T_n = ∏ S_i^inc  (同指标顺序增量叠加 · 受瓶颈转移与 Amdahl 约束)
+    <tspan fill="#f2c96b" font-weight="700">FULL-STACK SYNERGY  ·  </tspan>S_total = T_0 / T_n = S_data^inc · S_model^inc · S_sys^inc  (同指标顺序增量叠加 · 数据/模型/系统三层协同)
   </text>
 </svg>

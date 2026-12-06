@@ -164,7 +164,7 @@
       "num": 15,
       "id": "s15",
       "title": "第三层上：单机推理引擎",
-      "subtitle": "第三层上 · 单机推理引擎 (ENGINE-LEVEL)",
+      "subtitle": "第三层（系统级 · 上）· 单机推理引擎 (ENGINE)",
       "layer": "grid",
       "url": "https://lska367.github.io/slides/llm-inference/#s15",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=15"
@@ -209,7 +209,7 @@
       "num": 20,
       "id": "s20",
       "title": "第三层中：推理服务与硬件协同",
-      "subtitle": "第三层中 · 分布式推理服务 (SERVING SYSTEMS)",
+      "subtitle": "第三层（系统级 · 中下）· 推理服务与硬件协同",
       "layer": "constellation",
       "url": "https://lska367.github.io/slides/llm-inference/#s20",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=20"
