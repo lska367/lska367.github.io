@@ -1,37 +1,36 @@
-# 个人博客配置 —— Hugo + PaperMod
-# 说明：黑色背景为主（defaultTheme: dark），中文优先
+# 个人博客配置 —— Hugo + PaperMod (Obsidian Blueprint Edition)
 baseURL: https://lska367.github.io/
+languageCode: "zh-CN"
 locale: zh-CN
 title: "lska367 的博客"
 theme: PaperMod
 enableRobotsTXT: true
-enableEmoji: true
+enableEmoji: false
 hasCJKLanguage: true
 timeZone: Asia/Shanghai
 
-# 首页文章列表来源
 params:
-  # --- 外观：深色为默认 ---
-  defaultTheme: dark          # 默认黑色背景
-  disableThemeToggle: false   # 保留右上角深浅切换开关（默认深色）
+  defaultTheme: dark
+  disableThemeToggle: false
   ShowReadingTime: true
   ShowPostNavLinks: true
   ShowCodeCopyButtons: true
   ShowShareButtons: false
   ShowWordCount: true
+  ShowToc: true
+  TocOpen: false
+  ShowBreadCrumbs: true
   comments: false
 
-  # 主页：Profile 模式（大头像 + 一句话简介，更有辨识度）
   profileMode:
     enabled: true
     title: "lska367"
-    subtitle: "记录学习与思考：KV Cache / LLM 推理优化 / 系统与存储研究笔记、论文精读、踩坑日志。"
+    subtitle: "聚焦 LLM 高效推理、KV Cache 压缩与 GPU 推理系统架构的研究笔记、交互演示与工程实践。"
     imageUrl: "/img/avatar.svg"
     imageTitle: "lska367"
-    imageWidth: 140
-    imageHeight: 140
+    imageWidth: 108
+    imageHeight: 108
 
-  # 社交图标（显示在首页头像下方）
   socialIcons:
     - name: github
       url: "https://github.com/lska367"
@@ -40,14 +39,13 @@ params:
 
   mainSections: ["posts"]
 
-  # 网站图标用 emoji，免去作图
   assets:
-    favicon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍️</text></svg>"
+    favicon: "/img/favicon.svg"
+    favicon16x16: "/img/favicon.svg"
+    favicon32x32: "/img/favicon.svg"
 
-  # KaTeX 数学公式（贴论文笔记时用得上，默认关闭，文章里加 math: true 按篇开启）
   math: false
 
-  # 搜索（本地 index，部署后无需后端）
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
@@ -57,7 +55,6 @@ params:
     minMatchCharLength: 0
     keys: ["title", "permalink", "summary", "content"]
 
-# 菜单
 menu:
   main:
     - identifier: home
@@ -89,12 +86,8 @@ menu:
       url: /tags/
       weight: 7
 
-# 代码高亮（深色风格，行号可选）
 markup:
   highlight:
     style: dracula
     lineNos: false
     noClasses: false
-
-# 自动把 merge 的 master 分支等这类特殊情况排除在发布外
-# （部署时用 GitHub Actions，这里不用额外配置）

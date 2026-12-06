@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="lska367">
+  <defs>
+    <linearGradient id="obNib" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ea8ff"/>
+      <stop offset="1" stop-color="#3ed6a8"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#0d1428" stroke="#365496" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#f4bf44" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M32 13 C37.5 13 43.5 31 45.5 41.5 C44 46.5 38.5 49 32 49 C25.5 49 20 46.5 18.5 41.5 C20.5 31 26.5 13 32 13 Z" fill="url(#obNib)"/>
+  <line x1="32" y1="49" x2="32" y2="38" stroke="#070b1a" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="54" r="2.2" fill="#f4bf44"/>
+</svg>

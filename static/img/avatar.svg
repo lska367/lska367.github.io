@@ -1,24 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="lska367">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#26282e"/>
-      <stop offset="1" stop-color="#16171b"/>
+    <linearGradient id="obCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121b36"/>
+      <stop offset="1" stop-color="#070b1a"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#818cf8"/>
+    <linearGradient id="obAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6ea8ff"/>
+      <stop offset="0.55" stop-color="#52bcf5"/>
+      <stop offset="1" stop-color="#3ed6a8"/>
     </linearGradient>
   </defs>
-  <!-- 圆角底（深色，贴合黑底主题） -->
-  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#bg)" stroke="#33353c" stroke-width="1.5"/>
-  <!-- 细光圈 -->
-  <circle cx="60" cy="60" r="44" fill="none" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="1.5"/>
-  <circle cx="60" cy="60" r="35" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
-  <!-- 钢笔笔尖（写作/博客的意象） -->
-  <path d="M60 32 C68 32 77 60 81 77 C79 85 70 89 60 89 C50 89 41 85 39 77 C43 60 52 32 60 32 Z"
-        fill="url(#accent)"/>
-  <!-- 笔尖中缝 -->
-  <line x1="60" y1="89" x2="60" y2="74" stroke="#16171b" stroke-width="3" stroke-linecap="round"/>
-  <!-- 墨点 -->
-  <circle cx="60" cy="96" r="3" fill="#38bdf8" fill-opacity="0.7"/>
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#obCard)" stroke="#2e4a87" stroke-width="1.8"/>
+  <!-- Blueprint grid hairlines -->
+  <path d="M24 14 V106 M60 10 V110 M96 14 V106 M14 24 H106 M10 60 H110 M14 96 H106" stroke="#6ea8ff" stroke-opacity="0.10" stroke-width="1"/>
+  <!-- Outer orbital ring + golden compass nodes -->
+  <circle cx="60" cy="60" r="44" fill="none" stroke="url(#obAccent)" stroke-opacity="0.38" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="35" fill="none" stroke="#edf2ff" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="91" cy="29" r="3" fill="#f4bf44"/>
+  <circle cx="29" cy="91" r="2.5" fill="#3ed6a8"/>
+  <!-- Geometric Fountain Nib -->
+  <path d="M60 28 C68.5 28 77.5 58 81.5 76 C79.5 84.5 70.5 89 60 89 C49.5 89 40.5 84.5 38.5 76 C42.5 58 51.5 28 60 28 Z" fill="url(#obAccent)"/>
+  <circle cx="60" cy="60" r="4.2" fill="#070b1a"/>
+  <line x1="60" y1="89" x2="60" y2="64" stroke="#070b1a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="96" r="3.2" fill="#f4bf44"/>
 </svg>

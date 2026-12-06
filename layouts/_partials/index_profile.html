@@ -1,0 +1,131 @@
+<div class="profile ob-home">
+  {{- with site.Params.profileMode }}
+  <section class="ob-hero" aria-label="站点导览">
+    <div class="ob-hero-grid">
+      <div class="ob-hero-avatar-wrap">
+        {{- if .imageUrl }}
+        <img class="ob-avatar" draggable="false" src="{{ .imageUrl | relURL }}" alt="{{ .imageTitle | default "profile image" }}" height="{{ .imageHeight | default 108 }}" width="{{ .imageWidth | default 108 }}" />
+        {{- end }}
+      </div>
+      <div class="ob-hero-body">
+        <div class="ob-eyebrow">
+          <span class="ob-dot" aria-hidden="true"></span>
+          <span>RESEARCH STUDIO · SYSTEMS &amp; LLM INFRA</span>
+        </div>
+        <h1 class="ob-hero-title">{{ .title | default site.Title | markdownify }}</h1>
+        <p class="ob-hero-sub">{{ .subtitle | markdownify }}</p>
+        <div class="ob-domain-chips" aria-label="研究领域">
+          <span class="ob-chip ob-chip--lapis">LLM Inference</span>
+          <span class="ob-chip ob-chip--emerald">KV Cache Compression</span>
+          <span class="ob-chip ob-chip--gold">GPU Kernels</span>
+          <span class="ob-chip ob-chip--clay">Serving Systems</span>
+        </div>
+        <div class="ob-hero-actions">
+          <a class="ob-btn ob-btn--primary" href="{{ "/slides/llm-inference/" | relURL }}">
+            <span>浏览交互演示</span>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M6 4.5H11.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="ob-btn ob-btn--secondary" href="{{ "/posts/llm-inference-learning-roadmap/" | relURL }}">
+            <span>英文先修路线</span>
+          </a>
+          <div class="ob-hero-social">
+            {{- partial "social_icons.html" -}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="ob-section" aria-label="精选专题">
+    <div class="ob-section-head">
+      <h2 class="ob-section-title">
+        <span class="ob-kicker">FEATURED</span>
+        <span>精选专题 · 交互演示与学习路线</span>
+      </h2>
+      <a class="ob-section-more" href="{{ "/slides/llm-inference/slides.json" | relURL }}">目录 JSON ↗</a>
+    </div>
+
+    <div class="ob-featured-grid">
+      <a class="ob-feature-card ob-feature-card--lapis" href="{{ "/slides/llm-inference/" | relURL }}">
+        <div class="ob-feature-top">
+          <span class="ob-badge ob-badge--lapis">26 SLIDES · INTERACTIVE</span>
+          <svg class="ob-feature-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 20H16M12 16V20" stroke="#f4bf44" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M7.5 10L10.5 7.5L13 10.5L16.5 7" stroke="#3ed6a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="ob-feature-title">高效大模型推理：从物理瓶颈到全栈协同</h3>
+        <p class="ob-feature-desc">用 21 组动态机制动画、5 组实时物理参数滑块与严格公式推导，贯通 Roofline、数据、模型、引擎、服务与 HBM-PIM。</p>
+        <div class="ob-feature-tags">
+          <span>Roofline</span>
+          <span>MLA / SSM</span>
+          <span>FlashAttention</span>
+          <span>HBM-PIM</span>
+        </div>
+      </a>
+
+      <a class="ob-feature-card ob-feature-card--emerald" href="{{ "/posts/llm-inference-learning-roadmap/" | relURL }}">
+        <div class="ob-feature-top">
+          <span class="ob-badge ob-badge--emerald">4 STAGES · ROADMAP + SVG</span>
+          <svg class="ob-feature-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="6" cy="18" r="2.5" stroke="#3ed6a8" stroke-width="1.6"/>
+            <circle cx="18" cy="6" r="2.5" stroke="#f4bf44" stroke-width="1.6"/>
+            <path d="M8 16C10.5 13.5 10.5 10.5 12 9C13.5 7.5 14.5 7 15.5 6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="ob-feature-title">LLM 高效推理知识全景与英文先修学习路线</h3>
+        <p class="ob-feature-desc">精选 4 阶段英文大学公开课与开源教材，配独立 SVG 全景架构图，并与交互式演示文稿双向锚点直达。</p>
+        <div class="ob-feature-tags">
+          <span>MIT 18.06</span>
+          <span>Stanford CS336</span>
+          <span>Scaling Book</span>
+          <span>OSTEP</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  {{- $pages := where site.RegularPages "Section" "in" site.Params.mainSections }}
+  {{- if $pages }}
+  <section class="ob-section" aria-label="最新文章">
+    <div class="ob-section-head">
+      <h2 class="ob-section-title">
+        <span class="ob-kicker">LATEST WRITING</span>
+        <span>最新笔记与研究整理</span>
+      </h2>
+      <a class="ob-section-more" href="{{ "/posts/" | relURL }}">全部文章 →</a>
+    </div>
+
+    <div class="ob-latest-grid">
+      {{- range first 4 $pages }}
+      <article class="ob-post-card">
+        <a class="ob-post-link" href="{{ .RelPermalink }}">
+          <div class="ob-post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <span>·</span>
+            <span>{{ .ReadingTime }} min read</span>
+            <span>·</span>
+            <span>{{ .WordCount }} words</span>
+          </div>
+          <h3 class="ob-post-title">{{ .Title }}</h3>
+          <p class="ob-post-summary">
+            {{- with .Description }}{{ . }}{{- else }}{{ .Summary | plainify | htmlUnescape }}{{- end -}}
+          </p>
+          {{- with .Params.tags }}
+          <div class="ob-post-tags">
+            {{- range first 3 . }}
+            <span>{{ . }}</span>
+            {{- end }}
+          </div>
+          {{- end }}
+        </a>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+</div>
