@@ -42,7 +42,7 @@ $$
 以 LLMLingua 与 LongLLMLingua 为代表，该方法利用一个参数量远小于目标大模型的轻量语言模型 $p_{\theta_s}$，按自回归顺序评估提示词中第 $i$ 个词元在给定上文条件下的**条件自信息（Conditional Surprisal）**：
 
 $$
-\mathcal{I}(x_i) = -\log p_{\theta_s}(x_i \mid x_{<i}), \qquad \tilde{x} = (x_i)_{i:\,\mathcal{I}(x_i) \ge \gamma}
+\mathcal{I}(x_i) = -\log p_{\theta_s}(x_i \mid x_{\lt i}), \qquad \tilde{x} = (x_i)_{i:\,\mathcal{I}(x_i) \ge \gamma}
 $$
 
 注意术语严谨性：$\mathcal{I}(x_i)$ 严格来说是单个样本词元的**条件自信息（surprisal）**，而非对分布取期望后的条件熵本身。该机制的直觉在于：虚词、固定客套模板和高可预测连接词的条件概率 $p_{\theta_s}$ 很高，因而自信息较低；剔除低于阈值 $\gamma$ 的词元并保持原相对顺序，即可直接把自然语言提示缩短为 $\tilde{x}$。LongLLMLingua 进一步引入问题感知的重排与对比困惑度评分，把与当前 Query 强相关的段落保留下来。

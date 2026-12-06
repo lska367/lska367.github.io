@@ -163,7 +163,7 @@ $$
 3. **在线策略知识蒸馏（GKD、Minitron、DeepSeek-R1 蒸馏、Self-Distilled Reasoner）**：传统离线蒸馏仅让小模型在静态数据集或教师输出轨迹上做交叉熵拟合，推理时一旦小模型自己生成偏离，就会出现严重的曝光偏差（Exposure Bias）。在线策略蒸馏（On-Policy Distillation, GKD）直接在**学生模型自身采样的轨迹 $y \sim p_S$** 上计算与教师分布的散度并实时纠偏：
 
 $$
-\mathcal{L}_{\mathrm{OPD}} = \mathbb{E}_{x,\; y \sim p_S}\left[\sum_t \mathrm{KL}\big(p_S(\cdot \mid x, y_{<t}) \,\Vert\, p_T(\cdot \mid x, y_{<t})\big)\right]
+\mathcal{L}_{\mathrm{OPD}} = \mathbb{E}_{x,\; y \sim p_S}\left[\sum_t \mathrm{KL}\big(p_S(\cdot \mid x, y_{\lt t}) \,\Vert\, p_T(\cdot \mid x, y_{\lt t})\big)\right]
 $$
 
 Minitron 实践证明了“结构化剪枝 + 蒸馏恢复”在中小规模强模型家族中的高性价比，而 DeepSeek-R1 则验证了高质量长思维链轨迹向轻量基座蒸馏的显著推理迁移效应。

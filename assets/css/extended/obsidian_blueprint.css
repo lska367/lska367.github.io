@@ -497,21 +497,28 @@ body {
 /* Chapter Deep-Dive 5-Card Series Grid */
 .ob-series-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .ob-series-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 18px;
+  gap: 7px;
+  padding: 14px 14px;
   border-radius: var(--radius);
   background: var(--entry);
   border: 1px solid var(--border);
   box-shadow: var(--ob-shadow);
   text-decoration: none;
   transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.ob-series-card .ob-badge {
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  white-space: nowrap;
+  align-self: flex-start;
 }
 
 .ob-series-card--lapis { border-top: 3px solid var(--ob-lapis); }
@@ -527,7 +534,7 @@ body {
 .ob-series-title {
   margin: 2px 0 0;
   font-family: var(--font-head);
-  font-size: 1.08rem;
+  font-size: 1.0rem;
   font-weight: 700;
   line-height: 1.32;
   color: var(--primary);
@@ -535,8 +542,8 @@ body {
 
 .ob-series-desc {
   margin: 0;
-  font-size: 0.87rem;
-  line-height: 1.52;
+  font-size: 0.83rem;
+  line-height: 1.5;
   color: var(--secondary);
 }
 
@@ -825,6 +832,12 @@ body {
 /* =====================================================================
  * Mobile Responsive Refinements
  * ===================================================================== */
+@media (max-width: 920px) {
+  .ob-series-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --gap: 16px;
