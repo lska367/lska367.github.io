@@ -39,7 +39,7 @@
   --ob-shadow: 0 10px 30px rgba(3, 6, 18, 0.42);
 }
 
-[data-theme="dark"] {
+:root[data-theme="dark"] {
   --theme: #070b1a;
   --entry: #0d1428;
   --primary: #edf2ff;
@@ -64,7 +64,7 @@
   --ob-shadow: 0 10px 30px rgba(3, 6, 18, 0.42);
 }
 
-[data-theme="light"] {
+:root[data-theme="light"] {
   --theme: #f6f4ee;
   --entry: #ffffff;
   --primary: #14183c;
@@ -99,6 +99,12 @@
 /* Base Canvas & Subtle Architectural Blueprint Grid */
 html {
   scroll-padding-top: 76px;
+}
+
+.list,
+:root[data-theme="dark"] .list,
+:root[data-theme="light"] .list {
+  background-color: var(--theme);
 }
 
 body {
@@ -748,8 +754,11 @@ body {
  * Mobile Responsive Refinements
  * ===================================================================== */
 @media (max-width: 768px) {
+  :root {
+    --gap: 16px;
+  }
   .ob-hero {
-    padding: 22px 20px;
+    padding: 20px 18px;
   }
   .ob-hero-grid {
     grid-template-columns: 1fr;
