@@ -1378,6 +1378,7 @@ input[type="range"].clay-slider::-moz-range-thumb {
   flex-direction: column;
   gap: 3px;
   box-shadow: 2.5px 3px 0 rgba(3, 6, 18, 0.55), 0 6px 18px rgba(3, 6, 18, 0.45);
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
 }
 
 .rail-tile {
@@ -1413,6 +1414,7 @@ input[type="range"].clay-slider::-moz-range-thumb {
   box-shadow: 0 8px 24px rgba(13, 20, 64, 0.35);
   white-space: nowrap;
   flex-wrap: nowrap;
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
 }
 
 .dock-btn {
@@ -1449,6 +1451,52 @@ input[type="range"].clay-slider::-moz-range-thumb {
   padding: 0 7px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.dock-fs-btn .fs-ico-exit { display: none; }
+body.is-fullscreen .dock-fs-btn .fs-ico-enter { display: none; }
+body.is-fullscreen .dock-fs-btn .fs-ico-exit { display: inline-block; }
+.dock-fs-btn.is-active {
+  background: rgba(244, 191, 68, 0.20);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(244, 191, 68, 0.52);
+}
+
+body.is-fullscreen.fs-hud-idle .gallery-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(14px);
+}
+body.is-fullscreen.fs-hud-idle .tile-rail {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(14px);
+}
+
+.fs-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 120;
+  pointer-events: none;
+  opacity: 0;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: rgba(14, 21, 44, 0.94);
+  border: 1.5px solid rgba(244, 191, 68, 0.48);
+  box-shadow: 0 8px 24px rgba(3, 6, 18, 0.55);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.fs-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* ===========================================
@@ -3689,8 +3737,10 @@ input[type="range"].clay-slider::-moz-range-thumb {
     <span class="dock-sep" aria-hidden="true"></span>
     <button type="button" class="dock-btn" id="dockOv">目录 (G)</button>
     <button type="button" class="dock-btn dock-roadmap-btn" id="dockRoadmap"><svg class="ui-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="12.5" r="2" fill="currentColor"/><circle cx="12.5" cy="3.5" r="2" fill="var(--gold, #f4bf44)"/><path d="M5.2 10.8C6.6 9.4 6.4 6.6 8 5.2C9.1 4.2 10.1 3.9 10.6 3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.6 2.6L12.8 3.2L11.9 6.2" fill="none" stroke="var(--gold, #f4bf44)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>补齐路线 (L)</span></button>
+    <button type="button" class="dock-btn dock-fs-btn" id="dockFullscreen" aria-pressed="false" title="切换全屏演示模式 (F)"><svg class="ui-ico fs-ico-enter" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.8V2.5H5.8M10.2 2.5H13.5V5.8M13.5 10.2V13.5H10.2M5.8 13.5H2.5V10.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.2" y="6.2" width="3.6" height="3.6" rx="0.8" fill="none" stroke="var(--gold, #f4bf44)" stroke-width="1.2"/></svg><svg class="ui-ico fs-ico-exit" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.8 2.5V5.8H2.5M13.5 5.8H10.2V2.5M10.2 13.5V10.2H13.5M2.5 10.2H5.8V13.5" fill="none" stroke="var(--gold, #f4bf44)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dock-fs-lbl">全屏 (F)</span></button>
     <button type="button" class="dock-btn accent" id="dockScatter">✦ 重排马赛克</button>
   </div>
+  <div class="fs-toast" id="fsToast" role="status" aria-live="polite"></div>
 
   <div class="modal-backdrop" id="citeBackdrop" role="dialog" aria-modal="true" aria-label="参考文献详情">
     <div class="tabula cite-tabula">
@@ -8131,7 +8181,14 @@ const MosaicDeck = {
   bindNav() {
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-      if (e.key === 'Escape') { closeAllModals(); return; }
+      if (e.key === 'Escape') {
+        if (document.querySelector('.modal-backdrop.open')) {
+          closeAllModals();
+        } else if (FullscreenMode.fallbackActive && !FullscreenMode.getNativeEl()) {
+          FullscreenMode.exit();
+        }
+        return;
+      }
       if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); this.next(); }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); this.prev(); }
@@ -8140,6 +8197,7 @@ const MosaicDeck = {
       else if (e.key === 'g' || e.key === 'G') { e.preventDefault(); toggleOverviewModal(); }
       else if (e.key === 'l' || e.key === 'L') { e.preventDefault(); toggleRoadmapModal(); }
       else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); ContentClock.toggle(); }
+      else if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); FullscreenMode.toggle(); }
     });
 
     window.addEventListener('wheel', (e) => {
@@ -8164,6 +8222,168 @@ const MosaicDeck = {
         if (dx < 0) this.next(); else this.prev();
       }
     }, { passive: true });
+  }
+};
+
+/* =====================================================================
+ * 4B. FULLSCREEN PRESENTATION MODE (Native API + Seamless Fallback + HUD Auto-Hide)
+ * ===================================================================== */
+const FullscreenMode = {
+  fallbackActive: false,
+  _prevActive: false,
+  hudIdleTimer: null,
+  toastTimer: null,
+  HUD_IDLE_MS: 2400,
+
+  getNativeEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+  },
+
+  isActive() {
+    return Boolean(this.getNativeEl()) || this.fallbackActive;
+  },
+
+  async enter() {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (typeof req === 'function') {
+      try {
+        const ret = req.call(el);
+        if (ret && typeof ret.then === 'function') await ret;
+        if (!this.getNativeEl()) this.fallbackActive = true;
+      } catch (_) {
+        this.fallbackActive = true;
+      }
+    } else {
+      this.fallbackActive = true;
+    }
+    this.syncUI();
+  },
+
+  async exit() {
+    if (this.getNativeEl()) {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (typeof ex === 'function') {
+        try {
+          const ret = ex.call(document);
+          if (ret && typeof ret.then === 'function') await ret;
+        } catch (_) {}
+      }
+    }
+    this.fallbackActive = false;
+    this.syncUI();
+  },
+
+  toggle() {
+    return this.isActive() ? this.exit() : this.enter();
+  },
+
+  showToast(msg) {
+    const toast = document.getElementById('fsToast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      this.toastTimer = null;
+    }, 2200);
+  },
+
+  hideToast() {
+    const toast = document.getElementById('fsToast');
+    if (toast) toast.classList.remove('show');
+    if (this.toastTimer) {
+      clearTimeout(this.toastTimer);
+      this.toastTimer = null;
+    }
+  },
+
+  wakeHud() {
+    document.body.classList.remove('fs-hud-idle');
+    if (this.hudIdleTimer) {
+      clearTimeout(this.hudIdleTimer);
+      this.hudIdleTimer = null;
+    }
+    if (!this.isActive()) return;
+    this.hudIdleTimer = setTimeout(() => {
+      if (!this.isActive()) return;
+      if (document.querySelector('.modal-backdrop.open')) {
+        this.wakeHud();
+        return;
+      }
+      const dock = document.querySelector('.gallery-dock');
+      const rail = document.querySelector('.tile-rail');
+      if ((dock && (dock.matches(':hover') || dock.matches(':focus-within'))) ||
+          (rail && (rail.matches(':hover') || rail.matches(':focus-within')))) {
+        this.wakeHud();
+        return;
+      }
+      document.body.classList.add('fs-hud-idle');
+    }, this.HUD_IDLE_MS);
+  },
+
+  refreshLayout() {
+    if (window.TesseraWall && TesseraWall.cv) {
+      TesseraWall.resize();
+      TesseraWall.applyMotif(TesseraWall.motif, true);
+    }
+    const act = MosaicDeck.slides && MosaicDeck.slides[MosaicDeck.cur];
+    if (act) fitDisplayFormulas(act);
+    if (window.RoughSketch) RoughSketch.renderActive(true);
+  },
+
+  syncUI() {
+    const nativeActive = Boolean(this.getNativeEl());
+    if (nativeActive) this.fallbackActive = false;
+    const active = nativeActive || this.fallbackActive;
+    const wasActive = this._prevActive;
+
+    document.body.classList.toggle('is-fullscreen', active);
+    const btn = document.getElementById('dockFullscreen');
+    if (btn) {
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.title = active ? '退出全屏演示模式 (F / Esc)' : '切换全屏演示模式 (F)';
+      const lbl = btn.querySelector('.dock-fs-lbl');
+      if (lbl) lbl.textContent = active ? '退出全屏 (F)' : '全屏 (F)';
+    }
+
+    if (active) {
+      if (!wasActive) {
+        this.showToast(nativeActive ? '已进入全屏演示模式 · 按 F 或 Esc 退出' : '已进入沉浸全屏模式 · 按 F 或 Esc 退出');
+      }
+      this.wakeHud();
+    } else {
+      if (this.hudIdleTimer) {
+        clearTimeout(this.hudIdleTimer);
+        this.hudIdleTimer = null;
+      }
+      document.body.classList.remove('fs-hud-idle');
+      this.hideToast();
+    }
+
+    if (active !== wasActive) {
+      this._prevActive = active;
+      requestAnimationFrame(() => this.refreshLayout());
+      setTimeout(() => this.refreshLayout(), 140);
+    }
+  },
+
+  init() {
+    const onFsChange = () => this.syncUI();
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    document.addEventListener('msfullscreenchange', onFsChange);
+
+    const onActivity = () => { if (this.isActive()) this.wakeHud(); };
+    window.addEventListener('pointermove', onActivity, { passive: true });
+    window.addEventListener('pointerdown', onActivity, { passive: true });
+    document.addEventListener('keydown', onActivity, { passive: true });
+    document.querySelector('.gallery-dock')?.addEventListener('focusin', onActivity);
+    document.querySelector('.tile-rail')?.addEventListener('focusin', onActivity);
+
+    this.syncUI();
   }
 };
 
@@ -8298,6 +8518,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   MosaicDeck.init();
+  FullscreenMode.init();
   initOverviewGrid();
   initRoadmapModal();
   ContentClock.init();
@@ -8315,6 +8536,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.MosaicDeck = MosaicDeck;
+  window.FullscreenMode = FullscreenMode;
   window.TesseraWall = TesseraWall;
   window.ContentClock = ContentClock;
   window.ANIM_CONTROLLERS = ANIM_CONTROLLERS;
@@ -8417,6 +8639,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('dockNext')?.addEventListener('click', () => MosaicDeck.next());
   document.getElementById('dockOv')?.addEventListener('click', () => toggleOverviewModal());
   document.getElementById('dockRoadmap')?.addEventListener('click', () => toggleRoadmapModal());
+  document.getElementById('dockFullscreen')?.addEventListener('click', () => FullscreenMode.toggle());
   document.getElementById('dockScatter')?.addEventListener('click', () => TesseraWall.ripple(26));
   document.getElementById('cm-close')?.addEventListener('click', closeAllModals);
   document.getElementById('ov-close')?.addEventListener('click', closeAllModals);
