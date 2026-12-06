@@ -18,7 +18,7 @@ params:
   ShowShareButtons: false
   ShowWordCount: true
   ShowToc: true
-  TocOpen: false
+  TocOpen: true
   ShowBreadCrumbs: true
   comments: false
 
