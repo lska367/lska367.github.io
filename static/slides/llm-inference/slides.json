@@ -149,7 +149,7 @@
       "num": 8,
       "id": "s8",
       "title": "测试时扩展与输出加速：可控思考预算、路由与文法约束",
-      "subtitle": "拖动思考预算 B_tok 观测 Pass@1—延迟帕累托前沿与过度思考区，并对比难度路由与文法 FSM",
+      "subtitle": "拖动思考预算 B 观测 Pass@1—延迟帕累托前沿与过度思考区，并对比难度路由与文法 FSM",
       "layer": "data",
       "url": "https://lska367.github.io/slides/llm-inference/#s8",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=8"
