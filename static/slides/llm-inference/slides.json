@@ -1,36 +1,84 @@
 {
   "title": "高效大模型推理：从物理瓶颈到全栈协同",
-  "total_slides": 26,
+  "edition": "2026 Frontier · 32-Slide 6-Act Edition",
+  "total_slides": 32,
   "web_url": "https://lska367.github.io/slides/llm-inference/",
   "roadmap_blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/",
+  "paper_list_blog_url": "https://lska367.github.io/posts/llm-inference-paper-list/",
   "panorama_svg_url": "https://lska367.github.io/img/llm-inference-knowledge-panorama.svg",
-  "deep_link_pattern": "https://lska367.github.io/slides/llm-inference/#s{1..26}",
-  "query_param_pattern": "https://lska367.github.io/slides/llm-inference/?slide={1..26}",
+  "evolution_timeline_svg_url": "https://lska367.github.io/img/llm-inference-evolution-timeline.svg",
+  "deep_link_pattern": "https://lska367.github.io/slides/llm-inference/#s{1..32}",
+  "query_param_pattern": "https://lska367.github.io/slides/llm-inference/?slide={1..32}",
   "interactive_sliders": [
     {
       "slide": 3,
-      "name": "Roofline 批大小 B 与上下文 L 仿真",
+      "id": "s3",
+      "name": "Hopper vs Blackwell Roofline 拐点仿真（B / L / 硬件预设）",
+      "controls": [
+        "s3-hw",
+        "s3-b",
+        "s3-l"
+      ],
       "url": "https://lska367.github.io/slides/llm-inference/#s3"
     },
     {
-      "slide": 5,
-      "name": "输入信息熵剪枝倍率 r",
-      "url": "https://lska367.github.io/slides/llm-inference/#s5"
+      "slide": 6,
+      "id": "s6",
+      "name": "输入自信息熵剪枝倍率 r 仿真",
+      "controls": [
+        "s6-ratio"
+      ],
+      "url": "https://lska367.github.io/slides/llm-inference/#s6"
     },
     {
-      "slide": 7,
-      "name": "思考预算帕累托上限 B_tok",
-      "url": "https://lska367.github.io/slides/llm-inference/#s7"
+      "slide": 8,
+      "id": "s8",
+      "name": "思考预算帕累托前沿 B_tok 仿真",
+      "controls": [
+        "s8-bud"
+      ],
+      "url": "https://lska367.github.io/slides/llm-inference/#s8"
     },
     {
-      "slide": 12,
-      "name": "量化正交旋转平滑度 θ",
-      "url": "https://lska367.github.io/slides/llm-inference/#s12"
+      "slide": 14,
+      "id": "s14",
+      "name": "量化正交旋转 θ 与 FP16/FP8/MXFP4/NVFP4 字节账本",
+      "controls": [
+        "s14-theta",
+        "s14-fmt"
+      ],
+      "url": "https://lska367.github.io/slides/llm-inference/#s14"
     },
     {
-      "slide": 18,
-      "name": "投机解码草稿步数 k 与接受率 α",
-      "url": "https://lska367.github.io/slides/llm-inference/#s18"
+      "slide": 20,
+      "id": "s20",
+      "name": "投机解码草稿树深度 k 与接受率 α 仿真",
+      "controls": [
+        "s20-k",
+        "s20-a"
+      ],
+      "url": "https://lska367.github.io/slides/llm-inference/#s20"
+    },
+    {
+      "slide": 26,
+      "id": "s26",
+      "name": "Wide-EP MoE 并行度 EP 与热点倾斜 σ 通信重叠仿真",
+      "controls": [
+        "s26-ep",
+        "s26-skew"
+      ],
+      "url": "https://lska367.github.io/slides/llm-inference/#s26"
+    },
+    {
+      "slide": 27,
+      "id": "s27",
+      "name": "分布式 KV 池传输 vs 重算盈亏点（GQA/MLA · L_pre / BW_pool）",
+      "controls": [
+        "s27-arch",
+        "s27-len",
+        "s27-bw"
+      ],
+      "url": "https://lska367.github.io/slides/llm-inference/#s27"
     }
   ],
   "slides": [
@@ -38,16 +86,16 @@
       "num": 1,
       "id": "s1",
       "title": "高效大模型推理：从物理瓶颈到全栈协同",
-      "subtitle": "以因果逻辑链贯通数据、模型、引擎、服务与硬件",
-      "layer": "cover",
+      "subtitle": "六层因果逻辑链贯通数据、模型、内核、集群服务与硬件协同",
+      "layer": "phys",
       "url": "https://lska367.github.io/slides/llm-inference/#s1",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=1"
     },
     {
       "num": 2,
       "id": "s2",
-      "title": "领域全景：用一条因果逻辑链串起高效推理全栈",
-      "subtitle": "每一层优化都在回应上一层的残余物理瓶颈，而非孤立技巧堆砌",
+      "title": "领域全景：六层因果逻辑链与前沿范式演进",
+      "subtitle": "每层技术都在回应上一层的残余物理约束，并在 LRM 长思考与多轮 Agent 负载下演进",
       "layer": "phys",
       "url": "https://lska367.github.io/slides/llm-inference/#s2",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=2"
@@ -55,8 +103,8 @@
     {
       "num": 3,
       "id": "s3",
-      "title": "物理瓶颈溯源：Prefill 与 Decode 的非对称约束",
-      "subtitle": "拖动下方参数滑块，实时观察算术强度跨越硬件拐点引起的瓶颈迁移",
+      "title": "硬件 Roofline 物理约束：Hopper vs Blackwell 非对称拐点",
+      "subtitle": "切换 H100/B200 预设并拖动批大小 B 与上下文 L，实时观察算术强度与算力/带宽占用迁移",
       "layer": "phys",
       "url": "https://lska367.github.io/slides/llm-inference/#s3",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=3"
@@ -64,26 +112,26 @@
     {
       "num": 4,
       "id": "s4",
-      "title": "第一层：数据级优化",
-      "subtitle": "第一层 · 数据级优化 (DATA-LEVEL)",
-      "layer": "funnel",
+      "title": "负载范式迁移：LRM 测试时扩展、推理经济学与 Agentic 交互",
+      "subtitle": "对比单轮问答、长思维链 LRM 与多轮工具调用 Agent 在时延构成、前缀复用与 HBM 占用上的分化",
+      "layer": "phys",
       "url": "https://lska367.github.io/slides/llm-inference/#s4",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=4"
     },
     {
       "num": 5,
       "id": "s5",
-      "title": "输入提示压缩：信息熵剪枝、摘要与连续软提示",
-      "subtitle": "拖动压缩率滑块，观察低信息量词元实时剔除与语义保真权衡",
-      "layer": "data",
+      "title": "CH 01：数据级优化与测试时计算",
+      "subtitle": "CH 01 · 第一层 · 数据级优化与测试时计算",
+      "layer": "funnel",
       "url": "https://lska367.github.io/slides/llm-inference/#s5",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=5"
     },
     {
       "num": 6,
       "id": "s6",
-      "title": "外部知识与长程记忆：从全量拼接到结构化按需召回",
-      "subtitle": "动态对比全历史拼接的二次爆炸与分层索引/演化图谱的选择性脉冲召回",
+      "title": "输入提示压缩与上下文工程：自信息剪枝与连续软提示",
+      "subtitle": "拖动压缩倍率 r 滑块，实时观察低自信息词元剔除、高倍率保真告警与软提示折叠差异",
       "layer": "data",
       "url": "https://lska367.github.io/slides/llm-inference/#s6",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=6"
@@ -91,8 +139,8 @@
     {
       "num": 7,
       "id": "s7",
-      "title": "输出组织与推理压缩：并行分支与可控思考预算",
-      "subtitle": "拖动思考预算滑块，在精度—延迟帕累托前沿观察串行冗思、并行骨架与潜空间折叠",
+      "title": "长程检索与演化式 Agent 记忆：从全历史拼接到结构化召回",
+      "subtitle": "对比全历史稠密拼接的二次膨胀，与分层树/图检索及冷热演化记忆的选择性激活",
       "layer": "data",
       "url": "https://lska367.github.io/slides/llm-inference/#s7",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=7"
@@ -100,26 +148,26 @@
     {
       "num": 8,
       "id": "s8",
-      "title": "第二层：模型级优化",
-      "subtitle": "第二层 · 模型级优化 (MODEL-LEVEL)",
-      "layer": "labyrinth",
+      "title": "测试时扩展与输出加速：可控思考预算、路由与文法约束",
+      "subtitle": "拖动思考预算 B_tok 观测 Pass@1—延迟帕累托前沿与过度思考区，并对比难度路由与文法 FSM",
+      "layer": "data",
       "url": "https://lska367.github.io/slides/llm-inference/#s8",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=8"
     },
     {
       "num": 9,
       "id": "s9",
-      "title": "稀疏条件计算：MoE 动态路由与无辅助损失均衡",
-      "subtitle": "动态观测词元流经门控路由进入专家池：稠密满载 → 热点倾斜拥塞 → 偏置自适应均衡",
-      "layer": "model",
+      "title": "CH 02：模型级架构革新与超低比特压缩",
+      "subtitle": "CH 02 · 第二层 · 模型级架构革新与超低比特压缩",
+      "layer": "labyrinth",
       "url": "https://lska367.github.io/slides/llm-inference/#s9",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=9"
     },
     {
       "num": 10,
       "id": "s10",
-      "title": "高效注意力演进：GQA、MLA 矩阵吸收与原生稀疏",
-      "subtitle": "动画直观呈现隐状态压缩为低秩潜向量，以及推理期上投影矩阵如何无缝吸收进查询投影",
+      "title": "稀疏条件计算：细粒度 MoE 路由与无辅助损失均衡",
+      "subtitle": "对比稠密 FFN 满载、Top-k 热点拥塞与共享专家加动态偏置均衡的词元分流形态",
       "layer": "model",
       "url": "https://lska367.github.io/slides/llm-inference/#s10",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=10"
@@ -127,8 +175,8 @@
     {
       "num": 11,
       "id": "s11",
-      "title": "亚二次架构：选择性 SSM、Delta Rule 与混合范式",
-      "subtitle": "连续流式步进动画对比：不断膨胀的历史 KV 队列 vs 原地擦写更新的定长状态矩阵",
+      "title": "低秩键值注意力：从 GQA 到 MLA 矩阵吸收与解耦 RoPE",
+      "subtitle": "直观演示低秩潜向量缓存如何借矩阵结合律吸收上投影权重，在长文解码中压缩 KV 超 93%",
       "layer": "model",
       "url": "https://lska367.github.io/slides/llm-inference/#s11",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=11"
@@ -136,8 +184,8 @@
     {
       "num": 12,
       "id": "s12",
-      "title": "模型量化：异常值平滑迁移、正交旋转与超低比特",
-      "subtitle": "拖动正交旋转强度滑块，亲眼看高耸的激活异常尖峰被平滑摊平、量化误差骤降",
+      "title": "原生稀疏注意力（NSA / MoBA）：硬件对齐块稀疏预训练",
+      "subtitle": "动态呈现 NSA 三支路硬件对齐块选择与 MoBA 查询到 KV 块的混合专家式稀疏路由",
       "layer": "model",
       "url": "https://lska367.github.io/slides/llm-inference/#s12",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=12"
@@ -145,8 +193,8 @@
     {
       "num": 13,
       "id": "s13",
-      "title": "剪枝与稀疏化：2:4 权重、Prefill 块稀疏与 KV 驱逐",
-      "subtitle": "动态扫描动画呈现权重半结构化筛选、长文注意力在线块探测及头部分工流式驱逐",
+      "title": "线性注意力与混合架构：Mamba-2、Gated DeltaNet 与混合范式",
+      "subtitle": "流式步进对比线性膨胀的 KV 序列、原地擦写的定长关联状态矩阵与 7:1 混合层堆叠",
       "layer": "model",
       "url": "https://lska367.github.io/slides/llm-inference/#s13",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=13"
@@ -154,8 +202,8 @@
     {
       "num": 14,
       "id": "s14",
-      "title": "低秩重构、在线策略蒸馏与词元级动态深度",
-      "subtitle": "三套动态动画分别展示白化截断 SVD、学生自采样闭环蒸馏与难易词元分层早退竞速",
+      "title": "低比特量化演进：正交旋转、块级 FP8 与 NVFP4 / MXFP4 微缩放",
+      "subtitle": "拖动旋转平滑度 θ 并切换 FP16/FP8/MXFP4/NVFP4 预设，实时对比异常值抑制与 70B/671B 权重字节账本",
       "layer": "model",
       "url": "https://lska367.github.io/slides/llm-inference/#s14",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=14"
@@ -163,35 +211,35 @@
     {
       "num": 15,
       "id": "s15",
-      "title": "第三层上：单机推理引擎",
-      "subtitle": "第三层（系统级 · 上）· 单机推理引擎 (ENGINE)",
-      "layer": "grid",
+      "title": "权重剪枝与动态 KV 稀疏：2:4 半结构化、Prefill 块稀疏与头分工驱逐",
+      "subtitle": "扫描光束依次展示 2:4 硬件稀疏掩码、Prefill 垂直-斜线热区识别与检索/流式头分工缓存",
+      "layer": "model",
       "url": "https://lska367.github.io/slides/llm-inference/#s15",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=15"
     },
     {
       "num": 16,
       "id": "s16",
-      "title": "IO 感知注意力内核：SRAM 分块与异步张量流水",
-      "subtitle": "动态对比片外 HBM 反复拥堵落盘与片上 SRAM 循环分块、三段异步流水重叠",
-      "layer": "engine",
+      "title": "低秩分解、在线策略蒸馏与词元级动态深度",
+      "subtitle": "三套动画分别展示激活白化截断 SVD、学生自采样反向 KL 闭环蒸馏与难易词元浅层早退",
+      "layer": "model",
       "url": "https://lska367.github.io/slides/llm-inference/#s16",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=16"
     },
     {
       "num": 17,
       "id": "s17",
-      "title": "低比特与稀疏算子：寄存器即时融合与分块编译栈",
-      "subtitle": "动态观测紧凑 4-bit / 稀疏块穿过窄 HBM 总线，在寄存器内即时解包并直馈 Tensor Core",
-      "layer": "engine",
+      "title": "CH 03：单机推理引擎、底层内核与并行解码",
+      "subtitle": "CH 03 · 第三层（上）· 单机推理引擎与底层内核",
+      "layer": "grid",
       "url": "https://lska367.github.io/slides/llm-inference/#s17",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=17"
     },
     {
       "num": 18,
       "id": "s18",
-      "title": "突破串行解码：投机草稿树、原生 MTP 与扩散并行",
-      "subtitle": "拖动草稿长度 k 与接受率 α 滑块，实时驱动草稿树生成—并行校验动画并计算精确期望提速",
+      "title": "IO 感知与专用注意力核：FlashAttention-3/4 与 FlashMLA",
+      "subtitle": "对比标准注意力 HBM 拥堵、Hopper Warp 特化异步流水与 Blackwell TMEM / FlashMLA 解码核",
       "layer": "engine",
       "url": "https://lska367.github.io/slides/llm-inference/#s18",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=18"
@@ -199,8 +247,8 @@
     {
       "num": 19,
       "id": "s19",
-      "title": "异构分级卸载与端侧推理：热冷分层与跨层异步预取",
-      "subtitle": "动态观测热神经元常驻 GPU、冷神经元 CPU 协同，以及当前层计算如何重叠隐藏下层 KV 搬运",
+      "title": "低比特融合算子与分块编译：DeepGEMM、Marlin 与 TileLang",
+      "subtitle": "演示低比特权重高密度过 HBM 在寄存器内即时解包、DeepGEMM 细粒度 FP8 累加与分块 DSL 编译",
       "layer": "engine",
       "url": "https://lska367.github.io/slides/llm-inference/#s19",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=19"
@@ -208,35 +256,35 @@
     {
       "num": 20,
       "id": "s20",
-      "title": "第三层中：推理服务与硬件协同",
-      "subtitle": "第三层（系统级 · 中下）· 推理服务与硬件协同",
-      "layer": "constellation",
+      "title": "投机解码与并行生成：EAGLE-3 草稿树、原生 MTP 与扩散 LLM",
+      "subtitle": "拖动草稿深度 k 与接受率 α，实时计算期望单步产出 E[τ] 与净加速，对比 MTP 与扩散块并行",
+      "layer": "engine",
       "url": "https://lska367.github.io/slides/llm-inference/#s20",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=20"
     },
     {
       "num": 21,
       "id": "s21",
-      "title": "显存虚拟化与多级前缀树：从分页映射到状态共享",
-      "subtitle": "动态演示多请求到达时按需分配离散物理显存页，以及多轮对话沿基数树零拷贝命中公共前缀",
-      "layer": "serve",
+      "title": "异构分级卸载与端侧推理：热冷分层、异步预取与 LUT 查表",
+      "subtitle": "双轨时间线演示 GPU 计算重叠隐藏 PCIe 稀疏预取，并对比热冷神经元拆分与端侧 LUT 查表",
+      "layer": "engine",
       "url": "https://lska367.github.io/slides/llm-inference/#s21",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=21"
     },
     {
       "num": 22,
       "id": "s22",
-      "title": "迭代级调度演进：连续批处理、分块预填充与微批重叠",
-      "subtitle": "金色时间游标实时扫过调度甘特图，直观揭示每代调度如何依次消除空等、卡顿与单元闲置",
-      "layer": "serve",
+      "title": "CH 04：分布式服务、Wide-EP 与分布式 KV 池",
+      "subtitle": "CH 04 · 第三层（中）· 分布式服务、Wide-EP 与 KV 池",
+      "layer": "constellation",
       "url": "https://lska367.github.io/slides/llm-inference/#s22",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=22"
     },
     {
       "num": 23,
       "id": "s23",
-      "title": "分布式推理：PD 物理/弹性解耦与双路径 RDMA 网络",
-      "subtitle": "动态观测请求流经独立 Prefill 池生成 KV 后经 RDMA/双路径高速池化交付 Decode 池",
+      "title": "显存虚拟化与前缀树：PagedAttention、vAttention 与 RadixAttention",
+      "subtitle": "对比连续预分配碎片、分页物理块按需点亮，以及 Radix 前缀树多轮共享命中脉冲",
       "layer": "serve",
       "url": "https://lska367.github.io/slides/llm-inference/#s23",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=23"
@@ -244,8 +292,8 @@
     {
       "num": 24,
       "id": "s24",
-      "title": "MoE 规模化服务：解耦专家并行与无屏障通信重叠",
-      "subtitle": "游标实时扫过时间轴：对比同步栅栏被热点专家拖垮 vs 微批乒乓重叠与 Attention-FFN 解耦",
+      "title": "迭代级调度演进：连续批、分块预填充与同卡微批重叠",
+      "subtitle": "金色时间游标扫过四代调度甘特图，直观揭示每代如何依次消除气泡、长输入抢占与硬件引擎空转",
       "layer": "serve",
       "url": "https://lska367.github.io/slides/llm-inference/#s24",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=24"
@@ -253,139 +301,198 @@
     {
       "num": 25,
       "id": "s25",
-      "title": "应用感知编排与硬件协同：RAG/Agent 与存算一体 PIM",
-      "subtitle": "动态对比非前缀 RAG 选择性重算、多 Agent 流式接力，以及 PIM 库内并行计算绕过 HBM 引脚墙",
-      "layer": "hw",
+      "title": "PD 与 AF 物理/弹性解耦：异构实例配比与双路径网络",
+      "subtitle": "演示 Prefill 与 Decode 池物理拆分、Attention-FFN 异构解耦与双路径 RDMA 化解存储网卡拥塞",
+      "layer": "serve",
       "url": "https://lska367.github.io/slides/llm-inference/#s25",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=25"
     },
     {
       "num": 26,
       "id": "s26",
-      "title": "全栈正交协同路径：不同场景的最优技术闭环",
-      "subtitle": "点击四大典型部署场景，观察信号流纵向贯通五层架构并实时分解同指标逐步增量倍率",
-      "layer": "finale",
+      "title": "大规模 Wide-EP MoE 服务与 DeepEP 通信-计算重叠",
+      "subtitle": "拖动专家并行度 EP 与热点倾斜 σ，定量观察 FFN 计算、RDMA All-to-All 与热点拖尾的消长",
+      "layer": "serve",
       "url": "https://lska367.github.io/slides/llm-inference/#s26",
       "query_url": "https://lska367.github.io/slides/llm-inference/?slide=26"
+    },
+    {
+      "num": 27,
+      "id": "s27",
+      "title": "分布式 KV 内存层次与全局池：Mooncake、LMCache 与 Dynamo",
+      "subtitle": "切换 GQA/MLA 架构并拖动前缀长度 L 与池带宽 BW，实时求解跨节点拉取 vs 本地重算盈亏点",
+      "layer": "serve",
+      "url": "https://lska367.github.io/slides/llm-inference/#s27",
+      "query_url": "https://lska367.github.io/slides/llm-inference/?slide=27"
+    },
+    {
+      "num": 28,
+      "id": "s28",
+      "title": "Agentic 多轮工作流服务与六大开源推理框架横评",
+      "subtitle": "对比多 Agent 流式接力、RAG 跨块重算与多 LoRA 批服务，并在右侧标签查看六大开源栈定位矩阵",
+      "layer": "serve",
+      "url": "https://lska367.github.io/slides/llm-inference/#s28",
+      "query_url": "https://lska367.github.io/slides/llm-inference/?slide=28"
+    },
+    {
+      "num": 29,
+      "id": "s29",
+      "title": "CH 05：硬件协同与全栈正交综合",
+      "subtitle": "CH 05 · 第三层（下）· 硬件协同与全栈正交综合",
+      "layer": "silicon",
+      "url": "https://lska367.github.io/slides/llm-inference/#s29",
+      "query_url": "https://lska367.github.io/slides/llm-inference/?slide=29"
+    },
+    {
+      "num": 30,
+      "id": "s30",
+      "title": "机柜级互联与芯片演进：NVL72 超节点与算力-带宽剪刀差",
+      "subtitle": "对比跨代算力 70× vs 显存带宽 9× 剪刀差、72 卡全互联 NVLink 域与软硬协同性能仿真",
+      "layer": "hw",
+      "url": "https://lska367.github.io/slides/llm-inference/#s30",
+      "query_url": "https://lska367.github.io/slides/llm-inference/?slide=30"
+    },
+    {
+      "num": 31,
+      "id": "s31",
+      "title": "突破显存引脚墙：近存计算 HBM-PIM 与专用查表加速架构",
+      "subtitle": "演示 DRAM Bank 内并行 MAC 绕过 HBM 引脚墙、GPU+PIM 异构分工与低比特 LUT 专用张量核",
+      "layer": "hw",
+      "url": "https://lska367.github.io/slides/llm-inference/#s31",
+      "query_url": "https://lska367.github.io/slides/llm-inference/?slide=31"
+    },
+    {
+      "num": 32,
+      "id": "s32",
+      "title": "全栈正交协同路径：典型场景的定量组合与开放前沿",
+      "subtitle": "切换四大典型业务场景，观察发光脉冲纵贯六层架构并按同指标顺序增量连乘分解端到端收益",
+      "layer": "finale",
+      "url": "https://lska367.github.io/slides/llm-inference/#s32",
+      "query_url": "https://lska367.github.io/slides/llm-inference/?slide=32"
     }
   ],
   "beginner_roadmap": [
     {
-      "stage": "STAGE 01 · 数学与机器学习根基",
+      "stage": "STAGE 01 · 数学、概率与信息论基础",
       "col": "#3ed6a8",
       "anchor": "#stage-01",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-01",
-      "courses": "MIT 18.06 · 3Blue1Brown · MacKay ITILA · Stanford CS229",
-      "goal": "看懂本报告全部核心公式的符号推导与压缩边界",
+      "courses": "MIT 18.06 · 3Blue1Brown · MacKay ITILA · Stanford CS229 & CS224N",
+      "goal": "掌握本报告全部公式推导所需的线性代数、信息论、拒绝采样与概率基础",
       "topics": [
         [
           "线性代数核心",
-          "矩阵乘法结合律与维度追踪、低秩 SVD 分解、正交矩阵与内积不变性（对应第 10、12、14 页）"
+          "矩阵分块结合律、低秩 SVD 白化分解与正交旋转不变性（对应 P11、P14、P16）"
         ],
         [
           "概率与信息论",
-          "自信息与困惑度、Softmax 归一化、KL 散度、拒绝采样与几何级数期望（对应第 5、14、18 页）"
+          "自信息与困惑度、Softmax 归一化、逆向 KL 散度与拒绝采样期望（对应 P06、P16、P20）"
         ],
         [
-          "数值表示基础",
-          "FP16 / BF16 / FP8 / INT4 位宽字节换算与量化缩放误差（对应第 3、12、17 页）"
+          "序列建模桥梁",
+          "从神经语言模型、注意力机制到预训练大模型表示（对应 P02、P06、P07）"
         ]
       ],
       "slides": [
-        3,
-        5,
-        10,
-        12,
-        14,
-        18
+        2,
+        6,
+        11,
+        16,
+        20
       ]
     },
     {
-      "stage": "STAGE 02 · Transformer 与大模型架构",
-      "col": "#6ea8ff",
+      "stage": "STAGE 02 · Transformer、推理模型与高效架构",
+      "col": "#b196ff",
       "anchor": "#stage-02",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-02",
-      "courses": "Stanford CS336 · Karpathy Zero to Hero · MIT 6.5940",
-      "goal": "理解 Prefill/Decode 过程、KV-Cache 膨胀与原生高效架构",
+      "courses": "Stanford CS336 & CS25 · MIT 6.5940 · Karpathy · Raschka · Lilian Weng",
+      "goal": "亲手核算 Prefill/Decode 显存账本，理解 LRM 测试时扩展与原生高效模型架构",
       "topics": [
         [
-          "标准注意力与 KV-Cache",
-          "Q/K/V 投影、因果掩码、O(L²) 预填充与 O(L) 解码缓存机制（对应第 3、6、10 页）"
+          "推理范式与测试时计算",
+          "LRM 深度思维链、思考预算帕累托前沿与 Agentic 多轮工具流（对应 P04、P07、P08）"
         ],
         [
-          "稀疏路由与线性状态",
-          "FFN 门控与 MoE 专家路由、RoPE 位置编码、RNN/SSM 定长状态更新（对应第 9、10、11 页）"
+          "稀疏与低秩架构",
+          "细粒度 MoE 偏置均衡、MLA 吸收、NSA/MoBA 块稀疏与 Gated DeltaNet（对应 P10–P13）"
         ],
         [
-          "推理范式扩展",
-          "长思维链（CoT）、RAG 检索增强与 Agent 多轮工具调用（对应第 6、7、25 页）"
+          "模型压缩方法论",
+          "2:4 半结构化剪枝、头分工 KV 驱逐、在线策略蒸馏与动态深度（对应 P15、P16）"
         ]
       ],
       "slides": [
-        6,
+        4,
         7,
-        9,
+        8,
         10,
         11,
-        13
+        12,
+        13,
+        15
       ]
     },
     {
-      "stage": "STAGE 03 · 体系结构、GPU 与操作系统",
+      "stage": "STAGE 03 · 体系结构、GPU 内核、FP4 数值与 OS",
       "col": "#f4bf44",
       "anchor": "#stage-03",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-03",
-      "courses": "DeepMind Scaling Book · CMU 15-418 · OSTEP · GPU MODE",
-      "goal": "理解「理论算量降了为什么实际不一定快」及底层软硬兑现机制",
+      "courses": "JAX Scaling Book (/inference/) · CMU 15-418 · CS149 · Harvard MLSysBook · OSTEP · GPU MODE · Triton / CUTLASS / NVFP4",
+      "goal": "打通「算术强度 Roofline → 微缩放 FP4 → 片上融合内核 → 虚拟显存与近存硬件」链路",
       "topics": [
         [
-          "Roofline 与 GPU 存储层次",
-          "算力峰值 vs 显存带宽、片外 HBM vs 高速片上 SRAM、分块 Tiling 与算子融合（对应第 3、16、17 页）"
+          "Roofline 与微缩放数值",
+          "Hopper/Blackwell 拐点算术强度、FP8/MXFP4/NVFP4 字节账本（对应 P03、P14）"
         ],
         [
-          "虚拟内存与异构 I/O",
-          "操作系统分页页表思想、前缀树数据结构、PCIe DMA 异步预取重叠（对应第 19、21 页）"
+          "GPU 存储层次与专用核",
+          "HBM/SRAM/TMEM、FlashAttention-3/4、FlashMLA、DeepGEMM 与 TileLang（对应 P18、P19）"
         ],
         [
-          "近存计算物理边界",
-          "DRAM Bank 内部并发带宽与芯片引脚墙剪刀差（对应第 25 页）"
+          "虚拟内存、异构与硅片",
+          "OSTEP 分页机制、PCIe 异步卸载、NVL72 超节点与 HBM-PIM 近存边界（对应 P21、P23、P30、P31）"
         ]
       ],
       "slides": [
         3,
-        16,
-        17,
+        14,
+        18,
         19,
         21,
-        25
+        23,
+        30,
+        31
       ]
     },
     {
-      "stage": "STAGE 04 · 分布式系统与高并发网络",
-      "col": "#f27b55",
+      "stage": "STAGE 04 · 分布式推理服务、Wide-EP 与 KV 池",
+      "col": "#5cc2f8",
       "anchor": "#stage-04",
       "blog_url": "https://lska367.github.io/posts/llm-inference-learning-roadmap/#stage-04",
-      "courses": "CMU 10-714 · HF Ultra-Scale Playbook · vLLM / SGLang Docs",
-      "goal": "掌握工业级多卡、多机在线推理集群的调度与解耦设计",
+      "courses": "CMU 11-868 · UCSD CSE 234 · CMU 10-714 · HF Ultra-Scale · Thinking Machines · vLLM / SGLang / TRT-LLM / Dynamo / Mooncake / LMCache",
+      "goal": "掌握工业级在线集群的调度、PD/AF 解耦、Wide-EP 通信隐藏与全局 KV 池化架构",
       "topics": [
         [
-          "服务 SLA 与批调度",
-          "TTFT / TPOT / ITL 尾延迟指标、连续批处理与分块预填充混批（对应第 22 页）"
+          "服务 SLO 与调度演进",
+          "TTFT/TPOT/Goodput、连续批处理、分块预填充与微批三引擎重叠（对应 P24）"
         ],
         [
-          "并行策略与集合通信",
-          "张量并行（TP）、专家并行（EP）、AllReduce 与 All-to-All 通信隐藏（对应第 23、24 页）"
+          "解耦并行与 Wide-EP",
+          "PD/AF 物理弹性解耦、DualPath 双路网络、DeepEP 重叠与 EPLB 均衡（对应 P25、P26）"
         ],
         [
-          "高速互联与系统剖析",
-          "NVLink / RDMA 零拷贝传输、负载热点治理与全栈正交组合选型（对应第 23、24、26 页）"
+          "全局 KV 池与开源栈选型",
+          "三级 KV 池传输-重算盈亏点、Agentic 工作流与六大开源框架横向对比（对应 P27、P28、P32）"
         ]
       ],
       "slides": [
-        22,
-        23,
         24,
-        26
+        25,
+        26,
+        27,
+        28,
+        32
       ]
     }
   ],
@@ -393,11 +500,12 @@
     {
       "id": "ch00",
       "chapter": "00",
-      "title": "LLM 高效推理精读（一）：物理瓶颈、Roofline 模型与全栈因果链（P01–P03）",
-      "slide_range": "P01–P03",
+      "title": "LLM 高效推理精读（一）：物理边界、跨代 Roofline 与推理经济学（P01–P04）",
+      "slide_range": "P01–P04",
       "slides": [
         2,
-        3
+        3,
+        4
       ],
       "url": "https://lska367.github.io/posts/llm-inference-ch00-roofline-physics/",
       "svg_url": "https://lska367.github.io/img/llm-inference-ch00-roofline-flow.svg",
@@ -406,65 +514,80 @@
     {
       "id": "ch01",
       "chapter": "01",
-      "title": "LLM 高效推理精读（二）：数据级优化——输入压缩、结构检索与可控思考预算（P04–P07）",
-      "slide_range": "P04–P07",
+      "title": "LLM 高效推理精读（二）：数据级优化——输入压缩、Agent 记忆与测试时预算（P05–P08）",
+      "slide_range": "P05–P08",
       "slides": [
-        5,
         6,
-        7
+        7,
+        8
       ],
       "url": "https://lska367.github.io/posts/llm-inference-ch01-data-level/",
       "svg_url": "https://lska367.github.io/img/llm-inference-ch01-data-flow.svg",
-      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s4"
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s5"
     },
     {
       "id": "ch02",
       "chapter": "02",
-      "title": "LLM 高效推理精读（三）：模型级重构与压缩——MoE、MLA、SSM、量化与稀疏（P08–P14）",
-      "slide_range": "P08–P14",
+      "title": "LLM 高效推理精读（三）：模型级革新——MoE、MLA、NSA、DeltaNet 与 NVFP4（P09–P16）",
+      "slide_range": "P09–P16",
       "slides": [
-        9,
         10,
         11,
         12,
         13,
-        14
+        14,
+        15,
+        16
       ],
       "url": "https://lska367.github.io/posts/llm-inference-ch02-model-level/",
       "svg_url": "https://lska367.github.io/img/llm-inference-ch02-model-flow.svg",
-      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s8"
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s9"
     },
     {
-      "id": "ch03a",
-      "chapter": "3.1",
-      "title": "LLM 高效推理精读（四）：单机推理引擎——FlashAttention、融合核、投机解码与异构卸载（P15–P19）",
-      "slide_range": "P15–P19",
+      "id": "ch03",
+      "chapter": "03",
+      "title": "LLM 高效推理精读（四）：单机内核与并行解码——FA-3/4、FlashMLA、DeepGEMM 与 EAGLE-3（P17–P21）",
+      "slide_range": "P17–P21",
       "slides": [
-        16,
-        17,
         18,
-        19
+        19,
+        20,
+        21
       ],
-      "url": "https://lska367.github.io/posts/llm-inference-ch03a-inference-engine/",
-      "svg_url": "https://lska367.github.io/img/llm-inference-ch03a-engine-flow.svg",
-      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s15"
+      "url": "https://lska367.github.io/posts/llm-inference-ch03-engine-kernels/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch03-engine-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s17"
     },
     {
-      "id": "ch03b",
-      "chapter": "3.2–3.3",
-      "title": "LLM 高效推理精读（五）：分布式推理服务、硬件协同与全栈正交闭环（P20–P26）",
-      "slide_range": "P20–P26",
+      "id": "ch04",
+      "chapter": "04",
+      "title": "LLM 高效推理精读（五）：分布式服务——PD/AF 解耦、Wide-EP、KV 池与开源框架横评（P22–P28）",
+      "slide_range": "P22–P28",
       "slides": [
-        21,
-        22,
         23,
         24,
         25,
-        26
+        26,
+        27,
+        28
       ],
-      "url": "https://lska367.github.io/posts/llm-inference-ch03b-serving-and-hardware/",
-      "svg_url": "https://lska367.github.io/img/llm-inference-ch03b-serving-flow.svg",
-      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s20"
+      "url": "https://lska367.github.io/posts/llm-inference-ch04-distributed-serving/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch04-serving-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s22"
+    },
+    {
+      "id": "ch05",
+      "chapter": "05",
+      "title": "LLM 高效推理精读（六）：硅片超节点、近存计算 HBM-PIM 与全栈正交协同（P29–P32）",
+      "slide_range": "P29–P32",
+      "slides": [
+        30,
+        31,
+        32
+      ],
+      "url": "https://lska367.github.io/posts/llm-inference-ch05-hardware-synergy/",
+      "svg_url": "https://lska367.github.io/img/llm-inference-ch05-hardware-flow.svg",
+      "deck_start_url": "https://lska367.github.io/slides/llm-inference/#s29"
     }
   ]
 }

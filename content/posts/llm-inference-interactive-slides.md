@@ -1,43 +1,52 @@
 ---
-title: "高效大模型推理：从物理瓶颈到全栈协同（交互式网页演示文稿）"
-date: 2026-12-05
-description: "26 页全栈交互式学术网页演示：用实时机制动画、5 组物理参数滑块、LaTeX 核心公式、零基础前置补齐路线与底部可核验文献，串起从 Roofline 到存算一体 PIM 的完整演进链。"
-tags: ["LLM推理", "KV Cache", "系统优化", "交互演示", "学习路线"]
+title: "高效大模型推理：从物理瓶颈到全栈协同（32 页交互式网页演示）"
+date: 2026-12-12T08:00:00+08:00
+description: "32 页六章全栈交互式学术网页演示（2026 前沿版）：含 26 组实时机理动画、7 组物理/系统定量仿真器、KaTeX 核心方程、英文先修路线联动与精选论文清单，完整贯通 Roofline、LRM、NSA、NVFP4、Wide-EP、分布式 KV 池与硬件协同。"
+tags: ["LLM推理", "KV Cache", "NVFP4", "Wide-EP", "交互演示"]
+math: false
 ---
 
-这是一份面向研究梳理与初学者入门的 **26 页全栈交互式网页演示文稿**，以一条自洽的因果逻辑链贯通大模型高效推理的五个层级：物理 Roofline 约束 → 数据级优化 → 模型级重构 → 单机推理引擎与分布式服务 → 硬件存算一体协同。
+这是一份面向研究梳理与系统工程入门的 **32 页六章全栈交互式网页演示文稿（2026 前沿版）**，以一条严密的因果演进逻辑贯通大模型高效推理的六个层级：物理 Roofline 与推理经济学（CH 00）→ 数据级与测试时计算（CH 01）→ 模型级架构革新与微缩放 FP4（CH 02）→ 单机内核与并行解码（CH 03）→ 分布式服务、Wide-EP 与全局 KV 池（CH 04）→ 硅片硬件协同与全栈正交综合（CH 05）。
 
-## 直接访问 Web 入口
+## 核心入口与配套生态
 
-- **全屏交互式演示文稿**：[打开高效大模型推理交互演示 ↗](/slides/llm-inference/)
-- **配套英文先修路线与知识全景**：[LLM 高效推理知识全景与英文先修学习路线 ↗](/posts/llm-inference-learning-roadmap/)
+- **全屏交互式演示文稿（32 页）**：[打开高效大模型推理交互演示 ↗](/slides/llm-inference/)
+- **英文先修学习路线与知识全景**：[4 阶段英文公开课路线与 65 个已核验资源 ↗](/posts/llm-inference-learning-roadmap/)
+- **精选论文清单与 2022–2026 技术演进**：[按六层全栈组织的 T1/T2 论文与一线工程报告清单 ↗](/posts/llm-inference-paper-list/)
 - **静态目录与深链 JSON 接口**：[`/slides/llm-inference/slides.json`](/slides/llm-inference/slides.json)
-- **支持单页直达 URL**：在链接后附加 `#s<页码>` 或 `?slide=<页码>` 即可直接定位到任意一页（例如 [直达第 18 页投机解码互动树](/slides/llm-inference/#s18)）。
+- **任意单页深链直达**：在演示链接后附加 `#s<页码>` 或 `?slide=<页码>` 即可精确定位（例如 [直达第 26 页 Wide-EP 通信重叠仿真](/slides/llm-inference/#s26) 或 [第 27 页 KV 池盈亏点仿真](/slides/llm-inference/#s27)）。
 
-## 章节直达导航与分章精读
+## 7 组实时定量物理 / 系统仿真器
 
-| 章节 | 核心优化变量 | 重点交互动画与参数实验 | 演示直达 | 分章详尽解读 |
-| :--- | :--- | :--- | :--- | :--- |
-| **00 · 物理瓶颈与全景** | 算术强度拐点 `I* = Peak / BW` | Roofline 实时仿真（批大小 `B` / 上下文 `L` 双滑块） | [第 02 页](/slides/llm-inference/#s2) · [第 03 页](/slides/llm-inference/#s3) | [精读（一）：Roofline 与因果链](/posts/llm-inference-ch00-roofline-physics/) |
-| **01 · 数据级优化** | 有效序列长度 `L` | 信息熵剪枝倍率滑块、结构化检索与思考预算帕累托滑块 | [第 04 页章节](/slides/llm-inference/#s4) · [第 05 页](/slides/llm-inference/#s5) · [第 07 页](/slides/llm-inference/#s7) | [精读（二）：数据级序列控制](/posts/llm-inference-ch01-data-level/) |
-| **02 · 模型级重构** | 激活参数 `P_act`、`M_kv`、位宽 `b` | MoE 粒子路由、MLA 矩阵吸收、SSM 流式步进、量化旋转滑块、2:4 扫描 | [第 08 页章节](/slides/llm-inference/#s8) · [第 10 页](/slides/llm-inference/#s10) · [第 12 页](/slides/llm-inference/#s12) | [精读（三）：模型架构与压缩](/posts/llm-inference-ch02-model-level/) |
-| **3.1 · 单机推理引擎** | 片上效率 `η_SRAM`、步产 `τ` | FlashAttention SRAM 分块、寄存器反量化、投机解码 `k/α` 双滑块校验树 | [第 15 页章节](/slides/llm-inference/#s15) · [第 16 页](/slides/llm-inference/#s16) · [第 18 页](/slides/llm-inference/#s18) | [精读（四）：单机推理引擎](/posts/llm-inference-ch03a-inference-engine/) |
-| **3.2 & 3.3 · 服务与硬件** | 集群 Goodput、近存带宽 `BW_PIM` | 分页显存点亮、调度甘特图游标、PD 双路径 RDMA、HBM-PIM 与全栈协同 | [第 20 页章节](/slides/llm-inference/#s20) · [第 22 页](/slides/llm-inference/#s22) · [第 26 页](/slides/llm-inference/#s26) | [精读（五）：分布式服务与硬件](/posts/llm-inference-ch03b-serving-and-hardware/) |
+演示文稿内置 **7 组可实时拖拽与切换硬件/架构预设的定量仿真控制台**，所有计算模型与分章精读中的手工算例保持严格一致：
 
-## PPT 分章深度解读系列
+| 仿真器 | 页码直达 | 可调参数与预设 | 核心物理 / 系统洞见 |
+| :--- | :--- | :--- | :--- |
+| **#1 Hopper vs Blackwell Roofline** | [P03](/slides/llm-inference/#s3) | `H100 FP16 / H100 FP8 / B200 NVFP4` + 批大小 `B` / 上下文 `L` | 直观观察硬件拐点右移 `3.8×`（`295 → 1125`）与 Decode 带宽利用率变化 |
+| **#2 自信息熵剪枝阈值** | [P06](/slides/llm-inference/#s6) | 压缩倍率 `r`（`1.5× – 8.0×`） | 动态过滤低自信息词元，直观标示高倍率下的语义保真边界 |
+| **#3 思考预算帕累托前沿** | [P08](/slides/llm-inference/#s8) | 思考预算 `B_tok`（`200 – 4000 tok`） | 体验 `Pass@1` 收益递减拐点与进入过度思考区的延迟代价 |
+| **#4 正交旋转与 FP4 字节账本** | [P14](/slides/llm-inference/#s14) | 旋转平滑度 `θ` + `FP16 / FP8 / MXFP4 / NVFP4` 预设 | 观察异常通道摊平并实时核对 70B / 671B 权重显存占用 |
+| **#5 投机解码草稿树与加速比** | [P20](/slides/llm-inference/#s20) | 草稿深度 `k` + 接受率 `α` | 实时计算期望单步产出 `E[τ]`、净壁钟加速比 `S` 及树形并行校验过程 |
+| **#6 Wide-EP MoE 与 DeepEP 重叠** | [P26](/slides/llm-inference/#s26) | 专家并行度 `EP`（`8 – 256`）+ 热点倾斜 `σ`（`1.0× – 3.0×`） | 量化单卡权重读降幅 vs 跨机 RDMA All-to-All 抬升及 EPLB 削峰作用 |
+| **#7 分布式 KV 池传输 vs 重算** | [P27](/slides/llm-inference/#s27) | `GQA-70B / MLA-671B` + 前缀 `L_pre` / 池带宽 `BW_pool` | 动态求解远程拉取 KV 与本地重算 Prefill 的盈亏临界前缀长度 `L*` |
 
-针对整套 26 页演示文稿的公式推导、数值算例、机制对比与方法边界，已拆分为五篇独立精读长文并配独立 SVG 架构流程图：
+## 六章架构总览与分章深度精读
 
-1. [LLM 高效推理精读（一）：物理瓶颈、Roofline 模型与全栈因果链（P01–P03）](/posts/llm-inference-ch00-roofline-physics/)
-2. [LLM 高效推理精读（二）：数据级优化——输入压缩、结构检索与可控思考预算（P04–P07）](/posts/llm-inference-ch01-data-level/)
-3. [LLM 高效推理精读（三）：模型级重构与压缩——MoE、MLA、SSM、量化与稀疏（P08–P14）](/posts/llm-inference-ch02-model-level/)
-4. [LLM 高效推理精读（四）：单机推理引擎——FlashAttention、融合核、投机解码与异构卸载（P15–P19）](/posts/llm-inference-ch03a-inference-engine/)
-5. [LLM 高效推理精读（五）：分布式推理服务、硬件协同与全栈正交闭环（P20–P26）](/posts/llm-inference-ch03b-serving-and-hardware/)
+每章均配套独立深度长文（含公式推导、手工可复核数值算例、方法边界分析、可核验参考文献）与极简矢量 SVG 流程图：
 
-## 使用快捷键与初学者导读
+| 章节 | 页码范围 | 核心优化变量与关键技术 | 演示直达 | 分章深度精读 | 精选论文分区 |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **CH 00 · 物理边界与推理经济** | `P01–P04` | `I* = Peak / BW` · Hopper/Blackwell 拐点 · LRM & Agent 经济学 | [P02](/slides/llm-inference/#s2) · [P03](/slides/llm-inference/#s3) · [P04](/slides/llm-inference/#s4) | [CH 00 精读](/posts/llm-inference-ch00-roofline-physics/) | [CH 00 论文](/posts/llm-inference-paper-list/#ch00) |
+| **CH 01 · 数据级与测试时计算** | `P05–P08` | `L_in / L_hist / L_out` · 自信息剪枝 · GraphRAG/A-MEM · 预算与 XGrammar | [P05](/slides/llm-inference/#s5) · [P06](/slides/llm-inference/#s6) · [P08](/slides/llm-inference/#s8) | [CH 01 精读](/posts/llm-inference-ch01-data-level/) | [CH 01 论文](/posts/llm-inference-paper-list/#ch01) |
+| **CH 02 · 模型架构与微缩放压缩** | `P09–P16` | `P_act, M_kv, b` · MoE · MLA · NSA/MoBA · DeltaNet · NVFP4 · 2:4 · SVD/OPD | [P09](/slides/llm-inference/#s9) · [P11](/slides/llm-inference/#s11) · [P14](/slides/llm-inference/#s14) | [CH 02 精读](/posts/llm-inference-ch02-model-level/) | [CH 02 论文](/posts/llm-inference-paper-list/#ch02) |
+| **CH 03 · 单机引擎与并行解码** | `P17–P21` | `η_SRAM, τ` · FA-3/4 & FlashMLA · DeepGEMM/TileLang · EAGLE-3/MTP/dLLM · 卸载 | [P17](/slides/llm-inference/#s17) · [P18](/slides/llm-inference/#s18) · [P20](/slides/llm-inference/#s20) | [CH 03 精读](/posts/llm-inference-ch03-engine-kernels/) | [CH 03 论文](/posts/llm-inference-paper-list/#ch03) |
+| **CH 04 · 分布式服务与 KV 池** | `P22–P28` | `Goodput, L*` · Paged/Radix · NanoFlow · PD/AF · Wide-EP · Mooncake · 六大框架 | [P22](/slides/llm-inference/#s22) · [P26](/slides/llm-inference/#s26) · [P28](/slides/llm-inference/#s28) | [CH 04 精读](/posts/llm-inference-ch04-distributed-serving/) | [CH 04 论文](/posts/llm-inference-paper-list/#ch04) |
+| **CH 05 · 硅片硬件与正交综合** | `P29–P32` | `BW_NVL72, BW_PIM` · 算力-带宽剪刀差 · NVL72 · HBM-PIM · 顺序增量连乘 | [P29](/slides/llm-inference/#s29) · [P30](/slides/llm-inference/#s30) · [P32](/slides/llm-inference/#s32) | [CH 05 精读](/posts/llm-inference-ch05-hardware-synergy/) | [CH 05 论文](/posts/llm-inference-paper-list/#ch05) |
 
-- **翻页与总览**：键盘 `← / →` 或 `Space` 翻页；按 `G` 打开 26 页总览目录；右侧瓷砖条可直接跳转。
-- **全屏演示模式**：按 `F` 或点击底部控制栏 `全屏 (F)` 进入/退出全屏演示模式，静置后底部控制栏与右侧导航条自动淡出，移动鼠标即可唤醒（按 `F` 或 `Esc` 退出）。
-- **动画控制**：按 `P` 或点击舞台右上角 `⏸ 动态 / ▶ 动态` 随时暂停或继续内容动画；点击 `▶ 演进` 切换机制对比状态。
-- **零基础导读与补齐路线**：每页右上角与方法卡底部均配有 `零基础导读 / 先修补齐` 与 `英文课程 ↗` 按钮，可直接跳转到 [博客英文学习路线对应阶段](/posts/llm-inference-learning-roadmap/#knowledge-panorama)；按 `L`（或点击底部 `补齐路线`）可展开 4 阶段总览卡片。
-- **可核验参考文献**：点击每页底部任意参考文献标签，可查看论文作者、顶会年份、原文链接并一键复制标准 IEEE 引用格式。
+## 演示快捷键与交互指南
+
+- **翻页与 32 页目录总览**：键盘 `← / →` 或 `Space` 翻页；按 `G` 打开 32 页六章总览目录；右侧 32 砖矿物导航轨可直接跳转。
+- **全屏沉浸演示**：按 `F` 或点击底部控制栏 `全屏 (F)` 进入全屏演示模式，静置后控制栏自动淡出，移动鼠标即可唤醒（按 `F` 或 `Esc` 退出）。
+- **动态机理控制**：按 `P` 或点击舞台右上角暂停/继续 SVG 机理时钟；点击标签页与步进按钮切换不同算法与架构对比态。
+- **零基础类比导读与补齐路线**：每页均配备 `类比详解` 与 `英文课程 ↗` 按钮，直达 [英文先修学习路线对应阶段](/posts/llm-inference-learning-roadmap/#knowledge-panorama)；按 `L` 可在页内展开 4 阶段路线总览。
+- **可核验参考文献详情**：点击每页底部任意引用芯片，可查阅论文作者、顶会出处、原文直达链接并一键复制标准 IEEE 引用格式；完整分类脉络请查阅 [精选论文清单](/posts/llm-inference-paper-list/)。

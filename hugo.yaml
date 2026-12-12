@@ -25,7 +25,7 @@ params:
   profileMode:
     enabled: true
     title: "lska367"
-    subtitle: "聚焦 LLM 高效推理、KV Cache 压缩与 GPU 推理系统架构的研究笔记、交互演示与工程实践。"
+    subtitle: "聚焦 LLM 高效推理、KV Cache 分级池化、Wide-EP 与 GPU 推理系统架构的研究笔记、交互演示与精选论文脉络。"
     imageUrl: "/img/avatar.svg"
     imageTitle: "lska367"
     imageWidth: 108
@@ -73,18 +73,22 @@ menu:
       name: 学习路线
       url: /posts/llm-inference-learning-roadmap/
       weight: 4
+    - identifier: papers
+      name: 论文清单
+      url: /posts/llm-inference-paper-list/
+      weight: 5
     - identifier: search
       name: 搜索
       url: /search/
-      weight: 5
+      weight: 6
     - identifier: archives
       name: 归档
       url: /archives/
-      weight: 6
+      weight: 7
     - identifier: tags
       name: 标签
       url: /tags/
-      weight: 7
+      weight: 8
 
 markup:
   goldmark:

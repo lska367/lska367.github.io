@@ -1,169 +1,214 @@
 ---
-title: "LLM 高效推理知识全景与英文先修学习路线"
-date: 2026-12-05T10:00:00+08:00
-description: "面向初学者的 LLM 高效推理知识全景图与 4 阶段英文公开课学习路线，涵盖数学基础、Transformer 架构、GPU 内核与操作系统、分布式推理集群，与 26 页交互式演示文稿双向锚点联动。"
+title: "LLM 高效推理知识全景与英文先修学习路线（2026 前沿版）"
+date: 2026-12-12T09:00:00+08:00
+description: "面向系统与算法研究者的 LLM 高效推理知识全景图与 4 阶段英文公开课学习路线，汇总 65 个逐条核验可达的权威英文大学课程、开源教材、内核教程与生产推理框架文档，与 32 页交互演示和精选论文清单双向联动。"
 tags: ["LLM推理", "学习路线", "知识全景", "英文课程", "系统优化"]
+math: false
 ---
 
-大模型推理优化横跨**应用数学、深度学习架构、GPU 体系结构与分布式系统**四个领域。对于刚接触该方向的读者而言，直接啃最新顶会论文往往容易迷失在具体技巧里，难以判断某一篇方法究竟是在缓解算力墙、带宽墙，还是集群调度失衡。
+大模型推理优化横跨**应用数学、深度学习与推理模型架构、GPU 体系结构与低比特内核、分布式服务与高速网络**四个领域。对于刚进入该方向的读者而言，直接啃最新顶会论文往往容易迷失在单点技巧里，难以判断某一方法究竟是在缓解计算峰值墙、显存带宽墙、跨机通信墙，还是长思维链推理经济失衡。
 
-本文作为 [高效大模型推理交互式演示文稿（26 页）](/slides/llm-inference/) 的配套知识指南，先用一张全景架构图建立全局坐标，再按 **4 个递进阶段**整理以**经典英文大学公开课与英文开源经典教材**为主的补齐路线，并在每个阶段提供直达对应交互动画页的跳转链接。
+本文作为 [高效大模型推理交互式演示文稿（32 页）](/slides/llm-inference/) 与 [精选论文清单与技术演进脉络](/posts/llm-inference-paper-list/) 的配套能力指南，先用一张六层知识全景图建立全局坐标，再按 **4 个递进阶段**系统整理**权威英文大学公开课、英文开源经典教材、一线工程手册与开源代码库**（全部外部链接均已逐条核验返回 HTTP 200），并在每个阶段提供直达对应交互演示与分章精读的锚点。
 
 ---
 
 ## 知识全景：LLM 高效推理能力地图 {#knowledge-panorama}
 
-![LLM 高效推理知识全景架构图](/img/llm-inference-knowledge-panorama.svg)
+![LLM 高效推理知识全景架构图（六层全栈 2026 版）](/img/llm-inference-knowledge-panorama.svg)
 
-整套领域都可以收敛到 **Roofline 物理约束方程**：
+整套领域都可以收敛到 **Roofline 物理约束与端到端延迟方程**：
 
-> 算术强度 `I = FLOPs / Byte`，与芯片硬件拐点 `I* = Peak / BW` 对比：
+> 算术强度 `I = FLOPs / Byte`，与硬件拐点 `I* = Peak / BW` 对比（如 H100 FP16 为 `295`、H100 FP8 为 `591`、Blackwell B200 NVFP4 升至 `1125`）：
 > - **Prefill（预填充）** 一次并行处理整段提示，`I > I*`，主要受限于 **计算峰值（Compute-Bound）**；
-> - **Decode（自回归解码）** 每步只产出 1 个词元，却需完整搬运模型权重与全部历史 KV Cache，`I ≪ I*`，主要受限于 **显存带宽（Memory-Bandwidth-Bound）**。
+> - **Decode（自回归解码）** 每步只产出少量词元，却需搬运全部活跃权重与历史 KV Cache，`I ≪ I*`，主要受限于 **显存带宽（Memory-Bandwidth-Bound）**；
+> - 在 **LRM 深度思维链与多轮 Agent** 负载下，长输出解码、工具等待间隙与跨机前缀复用进一步重塑了单位任务成本 `Cost_task / Pass@1`。
 
-围绕这一物理边界，数据级（控长度）、模型级（降单步权重与 KV）、系统级（引擎·服务·硬件提效）按同一指标形成顺序增量协同（`S_total = T_0 / T_n = S_data^inc · S_model^inc · S_sys^inc`，受瓶颈转移与 Amdahl 约束，不可直接拿同基线单点加速比硬乘）：
+围绕这一物理边界，六层全栈优化在同一指标下形成顺序增量协同（`S_total = T_0 / T_n = S_data^inc · S_model^inc · S_engine^inc · S_serve/hw^inc`；受瓶颈转移与 Amdahl 定律约束，不同技术的单点加速比不可直接硬乘）：
 
-| 优化层级 | 核心优化变量 | 解决的物理/系统瓶颈 | 对应交互演示直达 | 分章深度精读 |
+| 优化层级 | 核心优化变量 | 解决的物理 / 系统瓶颈 | 交互演示直达 | 分章精读与论文清单 |
 | :--- | :--- | :--- | :--- | :--- |
-| **00 · 物理瓶颈与全景** | 算术强度拐点 `I* = Peak / BW` | 定位 Prefill 算力墙与 Decode 带宽墙的非对称约束 | [第 02 页全景](/slides/llm-inference/#s2) · [第 03 页 Roofline](/slides/llm-inference/#s3) | [精读（一）P01–P03](/posts/llm-inference-ch00-roofline-physics/) |
-| **01 · 数据级优化** | 有效序列长度 `L_in, L_hist, L_out` | 从源头削减 `O(L²)` 预填充算量、KV 体积与串行步数 | [第 04 页章节](/slides/llm-inference/#s4) · [第 05 页熵剪枝](/slides/llm-inference/#s5) · [第 07 页预算](/slides/llm-inference/#s7) | [精读（二）P04–P07](/posts/llm-inference-ch01-data-level/) |
-| **02 · 模型级重构** | 激活参数 `P_act`、KV 体积 `M_kv`、位宽 `b` | 压低单步前向计算的权重量、KV 存储维度与字节位宽 | [第 08 页章节](/slides/llm-inference/#s8) · [第 10 页 MLA](/slides/llm-inference/#s10) · [第 12 页旋转量化](/slides/llm-inference/#s12) | [精读（三）P08–P14](/posts/llm-inference-ch02-model-level/) |
-| **3.1 · 单机推理引擎** | 片上效率 `η_SRAM`、单步产出 `τ` | 用分块融合算子消除片外 HBM 往返，用投机解码突破串行锁死 | [第 15 页章节](/slides/llm-inference/#s15) · [第 16 页 FlashAttn](/slides/llm-inference/#s16) · [第 18 页投机树](/slides/llm-inference/#s18) | [精读（四）P15–P19](/posts/llm-inference-ch03a-inference-engine/) |
-| **3.2 & 3.3 · 服务与硬件** | 集群有效吞吐 `Goodput`、近存带宽 `BW_eff` | 治理显存碎片、PD 抢占干扰、多卡通信及片外引脚带宽上限 | [第 20 页章节](/slides/llm-inference/#s20) · [第 22 页调度](/slides/llm-inference/#s22) · [第 25 页 HBM-PIM](/slides/llm-inference/#s25) | [精读（五）P20–P26](/posts/llm-inference-ch03b-serving-and-hardware/) |
+| **CH 00 · 物理边界与推理经济** | 拐点 `I* = Peak / BW` · `Cost/Pass@1` | 定位 Hopper/Blackwell 非对称拐点与 LRM/Agent 负载特征 | [P02 全景](/slides/llm-inference/#s2) · [P03 Roofline](/slides/llm-inference/#s3) · [P04 LRM](/slides/llm-inference/#s4) | [CH 00 精读](/posts/llm-inference-ch00-roofline-physics/) · [论文](/posts/llm-inference-paper-list/#ch00) |
+| **CH 01 · 数据级与测试时计算** | 有效序列长度 `L_in, L_hist, L_out` | 从源头压低 `O(L²)` 预填充算量、历史膨胀与过度思考步数 | [P05 章节](/slides/llm-inference/#s5) · [P06 熵剪枝](/slides/llm-inference/#s6) · [P08 预算](/slides/llm-inference/#s8) | [CH 01 精读](/posts/llm-inference-ch01-data-level/) · [论文](/posts/llm-inference-paper-list/#ch01) |
+| **CH 02 · 模型架构与微缩放压缩** | 激活参数 `P_act`、KV `M_kv`、位宽 `b` | 通过 MoE、MLA、NSA、DeltaNet 与 NVFP4 压低单步搬运字节 | [P09 章节](/slides/llm-inference/#s9) · [P11 MLA](/slides/llm-inference/#s11) · [P14 FP4](/slides/llm-inference/#s14) | [CH 02 精读](/posts/llm-inference-ch02-model-level/) · [论文](/posts/llm-inference-paper-list/#ch02) |
+| **CH 03 · 单机引擎、内核与并行解码** | 片上效率 `η_SRAM`、单步步产 `τ` | 用 FA-3/4、FlashMLA、DeepGEMM 与 EAGLE-3/MTP 兑现芯片吞吐 | [P17 章节](/slides/llm-inference/#s17) · [P18 注意力核](/slides/llm-inference/#s18) · [P20 投机树](/slides/llm-inference/#s20) | [CH 03 精读](/posts/llm-inference-ch03-engine-kernels/) · [论文](/posts/llm-inference-paper-list/#ch03) |
+| **CH 04 · 分布式服务与 KV 池** | 集群有效吞吐 `Goodput` · 盈亏点 `L*` | 治理碎片、PD/AF 干扰、Wide-EP All-to-All 与跨机 KV 池化 | [P22 章节](/slides/llm-inference/#s22) · [P26 Wide-EP](/slides/llm-inference/#s26) · [P27 KV池](/slides/llm-inference/#s27) | [CH 04 精读](/posts/llm-inference-ch04-distributed-serving/) · [论文](/posts/llm-inference-paper-list/#ch04) |
+| **CH 05 · 硅片硬件与正交综合** | 互联域与近存带宽 `BW_NVL72 / BW_PIM` | 应对算力-带宽剪刀差、机柜超节点、HBM-PIM 与全栈组合选型 | [P29 章节](/slides/llm-inference/#s29) · [P30 NVL72](/slides/llm-inference/#s30) · [P32 综合](/slides/llm-inference/#s32) | [CH 05 精读](/posts/llm-inference-ch05-hardware-synergy/) · [论文](/posts/llm-inference-paper-list/#ch05) |
 
 ---
 
-## Stage 01 · 数学、概率与数值基础 {#stage-01}
+## Stage 01 · 数学、概率、信息论与序列建模基础 {#stage-01}
 
-**阶段目标**：能独立追踪矩阵维度变换、理解低秩投影与正交变换的不变性，并看懂信息熵、KL 散度、拒绝采样以及低比特浮点/定点数误差的来源。
+**阶段目标**：能独立追踪矩阵维度与结合律重排、理解低秩投影与正交变换不变性，并掌握信息熵、KL 散度、拒绝采样以及神经语言模型概率建模基础。
 
-### 推荐英文课程与权威教材
+### 推荐英文大学课程与开源经典
 
 1. **MIT 18.06 — Linear Algebra（Gilbert Strang）**
-   - 课程主页（含完整视频与习题）：[MIT OCW 18.06 Spring 2010](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) ｜ 自学精编版：[MIT 18.06SC Scholar](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/)
-   - **重点聚焦**：矩阵乘法分块视角、正交矩阵（`QᵀQ = I`）、奇异值分解（SVD）与低秩近似——这直接对应 MLA 潜在压缩、正交旋转量化（QuaRot/SpinQuant）与结构化剪枝的数学根基。
+   - 课程主页（完整视频与习题）：[MIT OCW 18.06 Spring 2010](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) ｜ 自学精编版：[MIT 18.06SC Scholar Fall 2011](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/)
+   - **重点聚焦**：矩阵分块视角、正交矩阵（`QᵀQ = I`）、奇异值分解（SVD）与低秩近似——分别对应 MLA 权重吸收、QuaRot/SpinQuant 正交旋转量化与白化 SVD 压缩的代数根基。
 2. **3Blue1Brown — Essence of Linear Algebra（Grant Sanderson）**
    - 官方播放列表：[YouTube Essence of Linear Algebra](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab)
-   - **重点聚焦**：用 3–4 小时快速建立线性变换、基变换与特征向量的几何直觉，适合在进入 Strang 习题前打通空间感。
-3. **Information Theory, Inference, and Learning Algorithms（David MacKay, University of Cambridge）**
+   - **重点聚焦**：用 3–4 小时建立线性变换、基变换与正交投影的直观几何感，适合作为 18.06 前导热身。
+3. **David MacKay — Information Theory, Inference, and Learning Algorithms（University of Cambridge）**
    - 官方免费全文与公开课：[Cambridge Inference Group ITILA](https://www.inference.org.uk/mackay/itila/)
-   - **重点聚焦**：第 1–4 章（香农信息量、熵、KL 散度）与第 29 章（拒绝采样 Rejection Sampling）。分别对应提示压缩的困惑度剪枝边界、知识蒸馏目标，以及投机解码“无损接收概率 `min(1, p/q)`”的严格证明。
+   - **重点聚焦**：第 1–4 章（香农自信息、熵、KL 散度）与第 29 章（拒绝采样 Rejection Sampling），直接支撑提示词熵剪枝、在线策略蒸馏逆向 KL，以及投机解码“接收概率 `min(1, p/q)` 分布严格无损”的数学证明。
 4. **Stanford CS229 — Machine Learning**
    - 课程主页与英文讲义：[Stanford CS229](https://cs229.stanford.edu/)
-   - **重点聚焦**：概率建模、指数族/Softmax 归一化、正则化与偏差-方差权衡。
+   - **重点聚焦**：概率建模、指数族与 Softmax 归一化、泛化误差与优化基础。
+5. **Stanford CS224N — Natural Language Processing with Deep Learning**
+   - 课程主页与公开讲义：[Stanford CS224N](https://web.stanford.edu/class/cs224n/)
+   - **重点聚焦**：从词嵌入、循环网络、自注意力机制平滑过渡到现代预训练大语言模型与指令对齐。
 
 ### 核心概念核对清单
 
-- [ ] 矩阵乘法结合律 `(A B) C = A (B C)` 如何在不改变数学结果的前提下显著减少 FLOPs（MLA 权重吸收原理）。
-- [ ] 正交矩阵为何保持向量内积与范数不变，却能把单一通道的激活异常尖峰均匀摊平。
-- [ ] 信息熵、交叉熵、困惑度（PPL）与 KL 散度的计算定义与直观含义。
-- [ ] FP32 / BF16 / FP16 / FP8 / INT4 的指数位、尾数位与每元素字节数换算。
+- [ ] 矩阵乘法结合律 `(A B) C = A (B C)` 如何在 MLA 解码中将上投影融入查询侧、免去高维 KV 还原。
+- [ ] 正交矩阵保持内积与范数不变的性质如何支撑 W4A4 旋转平滑激活异常尖峰。
+- [ ] 自信息 `I(x) = -log p`、困惑度（PPL）、逆向 KL 散度与拒绝采样期望 `E[τ]` 的推导。
 
-> **回到交互演示对应页面**：[第 03 页 Roofline](/slides/llm-inference/#s3) · [第 05 页输入熵剪枝](/slides/llm-inference/#s5) · [第 10 页 MLA 矩阵吸收](/slides/llm-inference/#s10) · [第 12 页正交旋转量化](/slides/llm-inference/#s12) · [第 14 页蒸馏与早退](/slides/llm-inference/#s14) · [第 18 页投机解码期望推导](/slides/llm-inference/#s18)
+> **对应交互演示直达**：[P02 六层全景](/slides/llm-inference/#s2) · [P06 输入熵剪枝](/slides/llm-inference/#s6) · [P11 MLA 矩阵吸收](/slides/llm-inference/#s11) · [P16 白化 SVD 与在线蒸馏](/slides/llm-inference/#s16) · [P20 投机解码期望推导](/slides/llm-inference/#s20)
 
 ---
 
-## Stage 02 · Transformer 与高效大模型架构 {#stage-02}
+## Stage 02 · Transformer、推理模型（LRM）与高效架构 {#stage-02}
 
-**阶段目标**：亲手推导并实现一遍标准 Transformer 的 Prefill 与 Decode 显存账本，理解 KV Cache 为何随序列长度线性膨胀，以及 MoE、MLA、线性状态空间（SSM）与压缩方法各自修改了计算图的哪一部分。
+**阶段目标**：亲手推导并编码实现 Transformer Prefill/Decode 的显存与算量账本，理解 LRM 测试时扩展规律，以及 MoE、MLA、原生块稀疏（NSA/MoBA）、线性混合架构（DeltaNet）与压缩方法对计算图的结构改造。
 
-### 推荐英文课程与权威教材
+### 推荐英文大学课程与权威技术指南
 
 1. **Stanford CS336 — Language Modeling from Scratch**
-   - 课程主页（英文讲义、代码作业全公开）：[Stanford CS336](https://cs336.stanford.edu/)
-   - **重点聚焦**：目前最具工程深度的英文 LLM 公开课之一，从零实现 BPE 分词、RoPE、RMSNorm、SwiGLU、KV Cache、缩放定律到基础算子与并行训练，与推理系统无缝衔接。
-2. **Andrej Karpathy — Neural Networks: Zero to Hero**
-   - 官方代码库与视频目录：[karpathy/nn-zero-to-hero](https://github.com/karpathy/nn-zero-to-hero)
-   - **重点聚焦**：特别是 *Let's build GPT: from scratch* 与 *Let's reproduce GPT-2*，通过几百行 PyTorch 彻底看清因果掩码（Causal Mask）、多头注意力张量形状与自回归采样循环。
-3. **MIT 6.5940 — TinyML and Efficient Deep Learning Computing（Song Han）**
-   - 课程主页（全部英文 PPT 与讲座视频免费开放）：[efficientml.ai](https://efficientml.ai/)
-   - **重点聚焦**：系统梳理模型剪枝（2:4 结构化稀疏）、量化（PTQ/AWQ/SmoothQuant）、知识蒸馏、神经网络架构搜索以及大语言模型高效推理专题，覆盖第二层模型优化的完整方法论。
+   - 课程主页：[Stanford CS336](https://cs336.stanford.edu/) ｜ 开源作业与代码组织：[github.com/stanford-cs336](https://github.com/stanford-cs336)
+   - **重点聚焦**：极具工程深度的英文 LLM 公开课，从零手写 BPE、RoPE、RMSNorm、SwiGLU、KV Cache、MoE、缩放定律与底层系统算子，无缝衔接推理架构研究。
+2. **MIT 6.5940 — TinyML and Efficient AI Computing（Song Han）**
+   - 课程总站：[efficientml.ai](https://efficientml.ai/) ｜ 2024 秋季完整归档：[MIT HAN Lab 6.5940](https://hanlab.mit.edu/courses/2024-fall-65940)
+   - **重点聚焦**：系统覆盖模型级压缩全栈——2:4 半结构化剪枝、PTQ/AWQ/SmoothQuant/FP4 量化、知识蒸馏与高效大模型推理专题。
+3. **Andrej Karpathy — Neural Networks: Zero to Hero**
+   - 官方代码与视频目录：[karpathy/nn-zero-to-hero](https://github.com/karpathy/nn-zero-to-hero)
+   - **重点聚焦**：亲手用 PyTorch 写通 GPT 因果掩码、张量形状追踪与自回归采样循环。
+4. **Stanford CS25 — Transformers United**
+   - 课程主页：[Stanford CS25](https://web.stanford.edu/class/cs25/)
+   - **重点聚焦**：一线研究者的前沿专题研讨，覆盖 Transformer 变体、推理模型、稀疏注意力与多模态长上下文演进。
+5. **Sebastian Raschka — Understanding Reasoning LLMs**
+   - 深度英文技术长文：[Understanding Reasoning LLMs](https://magazine.sebastianraschka.com/p/understanding-reasoning-llms)
+   - **重点聚焦**：清晰拆解大推理模型（LRM）、测试时计算扩展、RLVR 强化学习与思考预算权衡。
+6. **Lilian Weng — Large Transformer Model Inference Optimization**
+   - 经典英文技术综述：[Large Transformer Model Inference Optimization](https://lilianweng.github.io/posts/2023-01-10-inference-optimization/)
+   - **重点聚焦**：精炼串起注意力计算瓶颈、KV 显存公式、量化与投机解码的数学脉络。
 
 ### 核心概念核对清单
 
-- [ ] 手算给定模型（层数 `N`、隐维 `d`、头数 `H`、词表 `V`）的参数量、单步 Decode 权重读取字节数与 KV Cache 占用公式 `2 · N · H_kv · d_h · L · b`。
-- [ ] MHA → MQA → GQA → MLA 的 KV 压缩演进逻辑，以及 RoPE 与低秩吸收的解耦方式。
-- [ ] 稀疏专家混合（MoE）为何能把激活参数 `P_act` 与总容量解耦，以及专家负载不均衡带来的通信与显存代价。
-- [ ] 线性注意力 / 状态空间模型（Mamba / Hybrid SSM）如何将每步计算压到 `O(1)` 恒定状态，以及其在精确长距离回忆任务上的能力边界。
+- [ ] 手算 70B 稠密与 671B MoE 模型的单步激活权重读字节数，以及 GQA（`320 KB/tok` FP16）vs MLA（`70 KB/tok` BF16）KV 缓存账本。
+- [ ] 对比后处理 KV 驱逐（H2O/DuoAttention）与原生块稀疏预训练（NSA/MoBA）在训练-推理一致性与长文召回上的边界。
+- [ ] 理解 Gated DeltaNet 固定状态矩阵 `O(1)` 内存与全注意力在精确长程回忆上的权衡（7:1 混合架构动机）。
 
-> **回到交互演示对应页面**：[第 06 页结构化检索](/slides/llm-inference/#s6) · [第 07 页思考预算](/slides/llm-inference/#s7) · [第 09 页 MoE 路由](/slides/llm-inference/#s9) · [第 10 页 MLA/GQA](/slides/llm-inference/#s10) · [第 11 页线性注意力与混合架构](/slides/llm-inference/#s11) · [第 13 页结构化稀疏与动态 Token 剪枝](/slides/llm-inference/#s13)
+> **对应交互演示直达**：[P04 LRM 推理经济](/slides/llm-inference/#s4) · [P07 Agent 记忆](/slides/llm-inference/#s7) · [P08 思考预算与 FSM](/slides/llm-inference/#s8) · [P10 细粒度 MoE](/slides/llm-inference/#s10) · [P12 NSA/MoBA](/slides/llm-inference/#s12) · [P13 Gated DeltaNet](/slides/llm-inference/#s13) · [P15 2:4 与 KV 稀疏](/slides/llm-inference/#s15)
 
 ---
 
-## Stage 03 · 计算机体系结构、GPU 内核与操作系统 {#stage-03}
+## Stage 03 · 计算机体系结构、GPU 内核、FP4/FP8 数值与操作系统 {#stage-03}
 
-**阶段目标**：回答推理系统里最关键的问题——**为什么理论 FLOPs 减半，端到端延迟却几乎没变？** 掌握 GPU 存储层次（Register / Shared Memory SRAM / L2 / HBM）、Tiling 分块、算子融合、虚拟内存分页与异步 I/O 重叠。
+**阶段目标**：透彻回答推理系统最核心的工程问题——**为什么理论 FLOPs 减半，端到端延迟却可能纹丝不动？** 掌握 GPU 存储层次（HBM / L2 / SRAM / TMEM / Register）、Hopper/Blackwell 算术强度拐点、微缩放 FP4 数值格式、片上融合核、操作系统虚拟分页与近存计算物理边界。
 
-### 推荐英文课程与权威教材
+### 推荐英文课程、开源教材与硬件/内核手册
 
-1. **How To Scale Your Model（Google DeepMind / JAX-ML）**
-   - 免费在线英文书：[jax-ml.github.io/scaling-book](https://jax-ml.github.io/scaling-book/) ｜ 开源仓库：[jax-ml/scaling-book](https://github.com/jax-ml/scaling-book)
-   - **重点聚焦**：第 1–3 章与推理专题章（Inference）用极清晰的 Roofline 算术推导，把芯片算力、HBM 带宽、批大小 `B` 拐点以及 KV 缓存字节流讲得一清二楚，是当前入门 LLM 推理性能建模的首选英文读物。
+1. **Google DeepMind / JAX-ML — How To Scale Your Model（含 Inference 专题章）**
+   - 在线全书：[jax-ml.github.io/scaling-book](https://jax-ml.github.io/scaling-book/) ｜ 推理专题直达：[Transformer Inference Chapter](https://jax-ml.github.io/scaling-book/inference/) ｜ 开源仓库：[jax-ml/scaling-book](https://github.com/jax-ml/scaling-book)
+   - **重点聚焦**：从第一性原理推导 Roofline 拐点、临界批大小 `B*`、KV 字节账本与并行通信开销，是入门推理性能建模的首选英文读物。
 2. **CMU 15-418 / 15-618 — Parallel Computer Architecture and Programming**
-   - 课程主页与英文讲义：[CMU 15-418](https://www.cs.cmu.edu/~15418/)
-   - **重点聚焦**：SIMT 执行模型、Warp 调度、内存合并访问（Coalescing）、Shared Memory Bank Conflict、Cache 局部性与 Roofline 性能剖析。
-3. **Operating Systems: Three Easy Pieces（OSTEP, Remzi & Andrea Arpaci-Dusseau）**
-   - 官方免费英文在线全书：[OSTEP Homepage](https://pages.cs.wisc.edu/~remzi/OSTEP/)
-   - **重点聚焦**：虚拟化篇中的**分页（Paging）与页表（Page Tables）**章节（第 18–20 章）。读完这几章后，再看 vLLM 的 PagedAttention 与前缀块共享就会有“原来是经典操作系统虚拟内存平移到显存”的豁然开朗。
-4. **GPU MODE Open Lectures & NVIDIA CUDA Programming Guide**
-   - 开源 GPU 内核公开讲座：[github.com/gpu-mode/lectures](https://github.com/gpu-mode/lectures)
-   - 官方硬件编程手册：[NVIDIA CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/)
-   - **重点聚焦**：Warp-level Primitives、Tensor Core（WMMA / WGMMA）、异步拷贝（`cp.async` / TMA）、Triton 与 FlashAttention 的片上分块 Online Softmax 实现。
+   - 课程主页与最新英文大纲：[CMU 15-418 (`/~418/`)](https://www.cs.cmu.edu/~418/)
+   - **重点聚焦**：SIMT 执行模型、Warp 调度、合并访存（Memory Coalescing）、Cache 局部性与 Roofline 性能剖析。
+3. **Stanford CS149 — Parallel Computing**
+   - 课程主页：[Stanford CS149](https://cs149.stanford.edu/)
+   - **重点聚焦**：从多核 CPU 到现代 GPU 与 AI 加速器的现代并行体系结构与编程抽象。
+4. **OSTEP — Operating Systems: Three Easy Pieces（Remzi & Andrea Arpaci-Dusseau）**
+   - 官方免费在线全书：[OSTEP Homepage](https://pages.cs.wisc.edu/~remzi/OSTEP/)
+   - **重点聚焦**：虚拟化篇第 18–20 章（分页 Paging 与页表 Page Tables），直接对应 vLLM PagedAttention 与 CUDA VMM（vAttention）的底层思想。
+5. **Harvard CS249r — Machine Learning Systems（MLSysBook）**
+   - 开源英文教材：[mlsysbook.org](https://mlsysbook.org/) ｜ 源码仓库：[harvard-edge/cs249r_book](https://github.com/harvard-edge/cs249r_book)
+   - **重点聚焦**：贯通硬件加速器、AI 编译器、低比特量化与端云协同部署的开源体系教材。
+6. **GPU 性能第一性原理与硬件词汇表**
+   - **Horace He**：[Making Deep Learning Go Brrrr From First Principles](https://horace.io/brrr_intro.html)（透彻区分算力墙、带宽墙与框架调度开销）
+   - **Modal GPU Glossary**：[在线交互词汇表](https://modal.com/gpu-glossary/readme) ｜ [GitHub 源码](https://github.com/modal-labs/gpu-glossary)（系统图解 SM、Tensor Core、Warp、HBM/SRAM、PTX 与 CUDA 执行模型）
+   - **GPU MODE 公开讲座**：[github.com/gpu-mode/lectures](https://github.com/gpu-mode/lectures)（一线内核工程师讲授 CUDA/Triton、Hopper TMA/WGMMA、FlashAttention 与低精度 GEMM）
+7. **官方内核文档、微缩放 FP4 与编译教程**
+   - **NVIDIA CUDA & GEMM 性能指南**：[CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/) ｜ [DL Matrix Multiplication Performance Guide](https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html)
+   - **OpenAI Triton 官方内核教程**：[Triton Getting-Started Tutorials](https://triton-lang.org/main/getting-started/tutorials/index.html)（含 Fused Softmax、Matmul、Fused Attention、Grouped GEMM、Persistent 与 Block-Scaled Matmul 可运行案例）
+   - **NVIDIA CUTLASS**：[CUTLASS 最新文档](https://docs.nvidia.com/cutlass/latest/index.html) ｜ [NVIDIA/cutlass 仓库](https://github.com/NVIDIA/cutlass)（CuTe 布局代数与 Hopper/Blackwell FP8/MXFP4/NVFP4 模板）
+   - **NVIDIA NVFP4 技术报告**：[Introducing NVFP4 for Efficient and Accurate Low-Precision Inference](https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/)（Blackwell `E2M1 + G=16 FP8` 微缩放原理与精度边界）
+8. **一线参考内核实现仓库（源码精读）**
+   - **FlashAttention**：[Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)（IO 感知片上分块与 FlashAttention-2/3/4）
+   - **FlashInfer**：[FlashInfer 文档](https://docs.flashinfer.ai/) ｜ [flashinfer-ai/flashinfer](https://github.com/flashinfer-ai/flashinfer)（面向推理服务的可组合 Paged/Ragged/MLA 与 FP4/FP8 注意力核）
+   - **TileLang**：[tile-ai/tilelang](https://github.com/tile-ai/tilelang)（分块级 DSL，显著降低 FlashMLA、稀疏注意力与低比特内核编写门槛）
+   - **DeepSeek FlashMLA**：[deepseek-ai/FlashMLA](https://github.com/deepseek-ai/FlashMLA)（Hopper/Blackwell 生产级分页 MLA 解码核）
+   - **DeepSeek DeepGEMM**：[deepseek-ai/DeepGEMM](https://github.com/deepseek-ai/DeepGEMM)（轻量 JIT 细粒度块缩放 FP8 稠密与 MoE 分组 GEMM）
+   - **PyTorch torchao**：[pytorch/ao](https://github.com/pytorch/ao)（PyTorch 原生 INT4/FP8/MXFP4 量化与稀疏工作流）
 
 ### 核心概念核对清单
 
-- [ ] 区分 GPU 的 Global Memory（HBM，大容量但较慢）与 On-Chip SRAM / Shared Memory（小容量但极快），量化两者带宽的数量级差异。
-- [ ] 推导 Online Softmax 递推更新公式，理解 FlashAttention 如何在不将 `N × N` 注意力矩阵写回 HBM 的情况下完成精确注意力计算。
-- [ ] 理解 W4A16 权重量化为何必须配合**寄存器级即时反量化融合核（On-the-fly Dequantization）**才能把位宽压缩真正兑现为端到端速度。
-- [ ] 理解多级存储（HBM ↔ CPU DRAM ↔ NVMe Flash）之间 PCIe DMA 异步预取重叠以及 HBM-PIM 近存计算的物理带宽瓶颈。
+- [ ] 量化比较 H100 FP16 (`I*=295`)、H100 FP8 (`I*=591`) 与 B200 NVFP4 (`I*=1125`) 的拐点跃迁及对临界批大小 `B*` 的影响。
+- [ ] 推导 Online Softmax 递推重标定公式，并说明为何超快 FP8/FP4 张量核下 `exp2` 特殊函数单元（SFU）仍可能成为瓶颈。
+- [ ] 分清寄存器反量化融合核（Marlin，小批内存受限占优）与原生 FP8/NVFP4 张量核 GEMM（大批量算力受限占优）的切换边界。
 
-> **回到交互演示对应页面**：[第 03 页 Roofline 仿真](/slides/llm-inference/#s3) · [第 16 页 FlashAttention 分块](/slides/llm-inference/#s16) · [第 17 页算子融合与编译](/slides/llm-inference/#s17) · [第 19 页分级卸载与端侧协同](/slides/llm-inference/#s19) · [第 21 页 PagedAttention & RadixAttention](/slides/llm-inference/#s21) · [第 25 页 HBM-PIM 近存硬件](/slides/llm-inference/#s25)
+> **对应交互演示直达**：[P03 Roofline 仿真](/slides/llm-inference/#s3) · [P14 NVFP4/MXFP4 字节账本](/slides/llm-inference/#s14) · [P18 FA-3/4 与 FlashMLA](/slides/llm-inference/#s18) · [P19 DeepGEMM 与 TileLang](/slides/llm-inference/#s19) · [P21 异步卸载与端侧 LUT](/slides/llm-inference/#s21) · [P23 Paged/Radix 虚拟显存](/slides/llm-inference/#s23) · [P30 NVL72 超节点](/slides/llm-inference/#s30) · [P31 HBM-PIM](/slides/llm-inference/#s31)
 
 ---
 
-## Stage 04 · 分布式推理系统与高速互联网络 {#stage-04}
+## Stage 04 · 分布式推理服务、Wide-EP MoE 与分布式 KV 池 {#stage-04}
 
-**阶段目标**：从单卡内核跃升至工业级在线服务集群，掌握 SLO 尾延迟指标（TTFT / TPOT / ITL）、连续批处理、分块预填充、Prefill-Decode（PD）解耦架构、张量/专家并行（TP / EP）与高速互联通信隐藏。
+**阶段目标**：从单卡算子跃升至数据中心在线推理集群，掌握双 SLO 指标（TTFT / TPOT / Goodput）、连续批与微批重叠、PD/AF 解耦、大规模 Wide-EP MoE 通信隐藏、多级 KV 内存池与开源生产推理框架选型。
 
-### 推荐英文课程与权威教材
+### 推荐英文研究生课程、手册与前沿工程报告
 
-1. **CMU 10-714 — Deep Learning Systems（Zico Kolter & Tianqi Chen）**
-   - 课程主页（全套英文视频、讲义与框架实验）：[dlsyscourse.org](https://dlsyscourse.org/)
-   - **重点聚焦**：计算图调度、算子自动代码生成、显存生命周期管理与后端运行时设计。
-2. **Hugging Face — The Ultra-Scale Playbook**
+1. **CMU 11-868 — Large Language Model Systems**
+   - 2026 秋季课程主页：[CMU 11-868 Fall 2026](https://llmsystem.github.io/llmsystem2026fall/) ｜ 2026 春季归档：[CMU 11-868 Spring 2026](https://llmsystem.github.io/llmsystem2026spring/)
+   - **重点聚焦**：紧贴 2026 前沿的研究生课程，系统讲授 Hopper/Blackwell 内核、MoE 系统、vLLM/SGLang 调度、KV 缓存体系与投机解码。
+2. **UCSD CSE 234 — Data Systems for Machine Learning（Hao Zhang）**
+   - 课程主页与阅读清单：[UCSD CSE 234](https://haoailab.com/cse234-w25/)
+   - **重点聚焦**：深入剖析在线 LLM 服务引擎、Prefill/Decode 解耦、注意力系统与 Agentic 推理调度。
+3. **CMU 10-714 — Deep Learning Systems（Zico Kolter & Tianqi Chen）**
+   - 课程主页（完整视频、讲义与框架实验）：[dlsyscourse.org](https://dlsyscourse.org/)
+   - **重点聚焦**：自动微分、计算图调度、算子代码生成与底层运行时架构的扎实工程根基。
+4. **Hugging Face — The Ultra-Scale Playbook**
    - 免费互动英文指南：[Hugging Face Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook)
-   - **重点聚焦**：用大量直观图解讲透 Data / Tensor / Pipeline / Context / Expert Parallelism 的通信量公式、AllReduce / All-to-All 集合通信模式，以及计算-通信重叠（Overlap）的边界条件。
-3. **一线开源推理引擎代码与架构文档（工程实战对照）**
-   - **FlashAttention**：[Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)（核级 IO 感知优化标杆）
-   - **vLLM**：[vllm-project/vllm](https://github.com/vllm-project/vllm)（PagedAttention、Continuous Batching、Chunked Prefill、多并行后端）
-   - **SGLang**：[sgl-project/sglang](https://github.com/sgl-project/sglang)（RadixAttention 前缀树缓存、结构化约束解码与 PD 解耦调度）
+   - **重点聚焦**：用第一性原理图解 DP / TP / PP / CP / EP 集合通信量公式与计算-通信重叠（Overlap）边界条件。
+5. **一线前沿工程剖析（必读英文技术博客）**
+   - **Thinking Machines Lab**：[Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)（深度剖析批大小不变性、浮点归约顺序与确定性推理内核设计）
+   - **NVIDIA Dynamo 架构博文**：[Introducing NVIDIA Dynamo for Scaling Reasoning AI Models](https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models/)（数据中心级 PD 解耦、KV 感知路由与动态 GPU 配比规划器）
+6. **生产级推理引擎、解耦框架与分布式 KV 池生态（全部官方入口）**
+   - **vLLM**：[官方文档](https://docs.vllm.ai/en/latest/) ｜ [vllm-project/vllm](https://github.com/vllm-project/vllm) ｜ [工程博客](https://vllm.ai/blog)（PagedAttention、V1 引擎、Chunked Prefill 与多后端服务）
+   - **SGLang & LMSYS**：[官方文档](https://docs.sglang.io/) ｜ [sgl-project/sglang](https://github.com/sgl-project/sglang) ｜ [LMSYS 博客](https://www.lmsys.org/blog/)（RadixAttention、零开销调度、XGrammar 与大规模 Wide-EP PD 解耦）
+   - **NVIDIA TensorRT-LLM**：[官方文档](https://nvidia.github.io/TensorRT-LLM/) ｜ [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM)（FP8/NVFP4 张量核编译、解耦服务与 Blackwell 极致优化）
+   - **NVIDIA Dynamo**：[官方文档](https://docs.nvidia.com/dynamo/) ｜ [ai-dynamo/dynamo](https://github.com/ai-dynamo/dynamo)（多节点解耦编排、NIXL 零拷贝 KV 传输与 KV 感知路由）
+   - **DeepSeek 分布式基础设施**：[open-infra-index 总索引](https://github.com/deepseek-ai/open-infra-index) ｜ [DeepEP](https://github.com/deepseek-ai/DeepEP) ｜ [DualPipe](https://github.com/deepseek-ai/DualPipe) ｜ [3FS](https://github.com/deepseek-ai/3FS)（Wide-EP NVLink/RDMA 通信核、双微批重叠与高吞吐 KV 分布式文件系统）
+   - **Mooncake**：[官方文档](https://kvcache-ai.github.io/Mooncake/) ｜ [kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake)（以 KVCache 为中心的解耦架构与 RDMA Transfer Engine）
+   - **LMCache**：[官方文档](https://docs.lmcache.ai/) ｜ [LMCache/LMCache](https://github.com/LMCache/LMCache)（GPU/DRAM/NVMe/网络跨引擎分级 KV 共享与 CacheBlend）
+   - **vLLM AIBrix**：[vllm-project/aibrix](https://github.com/vllm-project/aibrix)（Kubernetes 原生分布式 KV 路由、弹性扩缩容与多 LoRA 控制面）
 
 ### 核心概念核对清单
 
-- [ ] 精确区分 **TTFT**（首字延迟）、**TPOT / ITL**（字间延迟）与 **Goodput**（满足双 SLA 约束下的有效吞吐），理解为什么裸吞吐高不代表线上服务可用。
-- [ ] 理解为什么传统静态批处理会产生严重“木桶空洞”，以及 Continuous Batching + Chunked Prefill 如何在单卡上平衡延迟与吞吐。
-- [ ] 理解 **Prefill-Decode 解耦（PD Disaggregation）**为何需要高速 KV 传输（NVLink / InfiniBand RDMA），以及在大规模 MoE 场景下为何要分离注意力并行与专家并行（EP）并治理热点路由。
-- [ ] 能够针对特定业务画像（长上下文 RAG、深度 CoT 推理、高并发 Agent、端侧受限部署）做出正交协同的组合选型，而非盲目叠加冲突技术。
+- [ ] 精确区分 **TTFT**、**TPOT / ITL** 与 **Goodput**，理解为何高裸吞吐在高尾延迟下依然违反线上 SLO。
+- [ ] 推导 **Wide-EP MoE** 在 `EP = 8 → 64 → 256` 下单卡权重读取与跨机 RDMA All-to-All 的消长，以及双微批重叠（TBO）与 EPLB 冗余副本的收益边界。
+- [ ] 手算 **分布式 KV 池** 传输时间 `T_fetch = M_kv / BW_pool + T_lat` 与本地重算 `T_recomp` 的盈亏点 `L*`（对比 GQA-70B 与 MLA-671B）。
+- [ ] 根据业务画像（长文 RAG、LRM 深度推理、高并发多轮 Agent、端侧部署）构建无冲突的六层正交组合。
 
-> **回到交互演示对应页面**：[第 22 页连续批处理与分块预填充](/slides/llm-inference/#s22) · [第 23 页 PD 解耦与分布式缓存池](/slides/llm-inference/#s23) · [第 24 页集群并行与 MoE 通信治理](/slides/llm-inference/#s24) · [第 26 页全栈正交协同路径](/slides/llm-inference/#s26)
+> **对应交互演示直达**：[P24 迭代级调度演进](/slides/llm-inference/#s24) · [P25 PD/AF 解耦与双路径](/slides/llm-inference/#s25) · [P26 Wide-EP 与 DeepEP 仿真](/slides/llm-inference/#s26) · [P27 分布式 KV 池盈亏仿真](/slides/llm-inference/#s27) · [P28 Agentic 与六大框架矩阵](/slides/llm-inference/#s28) · [P32 全栈正交综合](/slides/llm-inference/#s32)
 
 ---
 
-## 自修节奏与动手实践闭环 {#study-plan}
+## 12 周自修节奏与动手实践闭环 {#study-plan}
 
-如果希望在 **8–12 周**内建立扎实的研究与工程直觉，建议采用“**边学英文主课、边写微型复现、边用交互演示校验物理直觉**”的闭环节奏：
+建议采用“**英文主课建直觉 + 微型代码复现 + 7 组交互仿真器校验定量边界**”的闭环节奏：
 
-| 周次 | 核心学习主线 | 推荐动手小实验（Micro-Project） | 配套交互滑块自检 |
+| 周次 | 核心学习主线 | 推荐动手小实验（Micro-Project） | 配套交互仿真自检 |
 | :--- | :--- | :--- | :--- |
-| **W1–W2** | Stage 01 线性代数与信息论补齐 | 用 NumPy 实现 SVD 低秩近似、Hadamard 正交旋转对异常峰值的平滑实验 | [第 12 页旋转平滑度 `θ` 滑块](/slides/llm-inference/#s12) |
-| **W3–W4** | Stage 02 Karpathy + CS336 前半段 | 手写带 KV Cache 的精简 GPT 解码循环，精确打印每步内存增量与 FLOPs | [第 05 页熵剪枝](/slides/llm-inference/#s5) · [第 07 页思考预算](/slides/llm-inference/#s7) |
-| **W5–W7** | Stage 03 Scaling Book + OSTEP 分页 + GPU MODE | 用 Triton 写一个最小版分块 Online Softmax / FlashAttention 前向核，并在 Nsight 上看算术强度 | [第 03 页 Roofline `B/L` 双滑块](/slides/llm-inference/#s3) · [第 18 页投机树 `k/α` 双滑块](/slides/llm-inference/#s18) |
-| **W8–W12** | Stage 04 Ultra-Scale + vLLM / SGLang 源码精读 | 阅读 vLLM BlockManager 与调度器核心文件，压测对比开启 Chunked Prefill / Radix Cache 前后的 TTFT 与 TPOT 分位数 | [第 22 页调度甘特图](/slides/llm-inference/#s22) · [第 26 页全栈协同闭环](/slides/llm-inference/#s26) |
+| **W1–W2** | Stage 01 线代、信息论与序列建模 | 用 NumPy 复现白化 SVD、Hadamard 正交旋转压平激活尖峰与信息熵阈值剪枝 | [P06 熵剪枝滑块](/slides/llm-inference/#s6) · [P14 旋转与 FP4 字节账本](/slides/llm-inference/#s14) |
+| **W3–W4** | Stage 02 Karpathy + CS336 + 6.5940 + LRM 指南 | 手写带 KV Cache 与 GQA/MLA 对比的精简解码循环，并统计 CoT 长度 vs 准确率曲线 | [P08 思考预算滑块](/slides/llm-inference/#s8) · [P11 MLA 吸收](/slides/llm-inference/#s11) |
+| **W5–W7** | Stage 03 Scaling Book + CMU 15-418 + OSTEP + Triton/CUTLASS | 用 Triton 实现分块 Online Softmax 注意力前向核，并在 Nsight 中对照 Roofline 拐点 | [P03 H100/B200 Roofline 仿真](/slides/llm-inference/#s3) · [P20 投机树 `k/α` 仿真](/slides/llm-inference/#s20) |
+| **W8–W12** | Stage 04 CMU 11-868 + CSE 234 + Ultra-Scale + 开源源码精读 | 压测对比 vLLM/SGLang 开启 Chunked Prefill、Radix/LMCache 前缀复用与 PD 解耦后的 P99 TTFT/TPOT | [P26 Wide-EP 仿真](/slides/llm-inference/#s26) · [P27 KV 池盈亏仿真](/slides/llm-inference/#s27) · [P32 全栈综合](/slides/llm-inference/#s32) |
 
 ---
 
 ### 快捷返回
 
-- **打开全屏交互式演示文稿**：[高效大模型推理：从物理瓶颈到全栈协同（26 页）](/slides/llm-inference/)
-- **查看演示文稿导航说明与 JSON 目录接口**：[交互式演示文稿总览页](/posts/llm-inference-interactive-slides/)
-- **PPT 分章深度解读系列**：[一·物理瓶颈与 Roofline](/posts/llm-inference-ch00-roofline-physics/) · [二·数据级优化](/posts/llm-inference-ch01-data-level/) · [三·模型级重构与压缩](/posts/llm-inference-ch02-model-level/) · [四·单机推理引擎](/posts/llm-inference-ch03a-inference-engine/) · [五·分布式服务与硬件协同](/posts/llm-inference-ch03b-serving-and-hardware/)
+- **打开 32 页全屏交互式演示文稿**：[高效大模型推理：从物理瓶颈到全栈协同（32 页 · 7 组仿真）](/slides/llm-inference/)
+- **浏览精选论文清单与 2022–2026 演进脉络**：[LLM 高效推理精选论文清单与技术演进脉络](/posts/llm-inference-paper-list/)
+- **查看演示文稿导航说明与 JSON 目录接口**：[交互式演示文稿总览页](/posts/llm-inference-interactive-slides/) · [`slides.json`](/slides/llm-inference/slides.json)
+- **PPT 六章深度解读系列**：[CH 00 物理与推理经济](/posts/llm-inference-ch00-roofline-physics/) · [CH 01 数据级与测试时](/posts/llm-inference-ch01-data-level/) · [CH 02 模型与 FP4](/posts/llm-inference-ch02-model-level/) · [CH 03 单机内核与并行解码](/posts/llm-inference-ch03-engine-kernels/) · [CH 04 分布式服务与 KV 池](/posts/llm-inference-ch04-distributed-serving/) · [CH 05 硬件协同与正交综合](/posts/llm-inference-ch05-hardware-synergy/)

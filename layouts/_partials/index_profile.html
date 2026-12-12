@@ -16,9 +16,9 @@
         <p class="ob-hero-sub">{{ .subtitle | markdownify }}</p>
         <div class="ob-domain-chips" aria-label="研究领域">
           <span class="ob-chip ob-chip--lapis">LLM Inference</span>
-          <span class="ob-chip ob-chip--emerald">KV Cache Compression</span>
-          <span class="ob-chip ob-chip--gold">GPU Kernels</span>
-          <span class="ob-chip ob-chip--clay">Serving Systems</span>
+          <span class="ob-chip ob-chip--emerald">NVFP4 &amp; Kernels</span>
+          <span class="ob-chip ob-chip--gold">Wide-EP &amp; KV Pool</span>
+          <span class="ob-chip ob-chip--clay">Reasoning Systems</span>
         </div>
         <div class="ob-hero-actions">
           <a class="ob-btn ob-btn--primary" href="{{ "/slides/llm-inference/" | relURL }}">
@@ -29,6 +29,9 @@
           </a>
           <a class="ob-btn ob-btn--secondary" href="{{ "/posts/llm-inference-learning-roadmap/" | relURL }}">
             <span>英文先修路线</span>
+          </a>
+          <a class="ob-btn ob-btn--ghost" href="{{ "/posts/llm-inference-paper-list/" | relURL }}">
+            <span>精选论文清单</span>
           </a>
           <div class="ob-hero-social">
             {{- partial "social_icons.html" -}}
@@ -43,7 +46,7 @@
     <div class="ob-section-head">
       <h2 class="ob-section-title">
         <span class="ob-kicker">FEATURED</span>
-        <span>精选专题 · 交互演示与学习路线</span>
+        <span>精选专题 · 交互演示、学习路线与论文脉络</span>
       </h2>
       <a class="ob-section-more" href="{{ "/slides/llm-inference/slides.json" | relURL }}">目录 JSON ↗</a>
     </div>
@@ -51,7 +54,7 @@
     <div class="ob-featured-grid">
       <a class="ob-feature-card ob-feature-card--lapis" href="{{ "/slides/llm-inference/" | relURL }}">
         <div class="ob-feature-top">
-          <span class="ob-badge ob-badge--lapis">26 SLIDES · INTERACTIVE</span>
+          <span class="ob-badge ob-badge--lapis">32 SLIDES · 7 SIMULATORS</span>
           <svg class="ob-feature-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3" y="4" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/>
             <path d="M8 20H16M12 16V20" stroke="#f4bf44" stroke-width="1.6" stroke-linecap="round"/>
@@ -59,12 +62,12 @@
           </svg>
         </div>
         <h3 class="ob-feature-title">高效大模型推理：从物理瓶颈到全栈协同</h3>
-        <p class="ob-feature-desc">用 21 组动态机制动画、5 组实时物理参数滑块与严格公式推导，贯通 Roofline、数据、模型、引擎、服务与 HBM-PIM。</p>
+        <p class="ob-feature-desc">用 26 组动态机理动画、7 组实时物理/系统定量仿真器与严格公式推导，贯通 Roofline、LRM、NSA、NVFP4、Wide-EP、KV 池与 HBM-PIM。</p>
         <div class="ob-feature-tags">
           <span>Roofline</span>
-          <span>MLA / SSM</span>
-          <span>FlashAttention</span>
-          <span>HBM-PIM</span>
+          <span>MLA / NSA</span>
+          <span>NVFP4</span>
+          <span>Wide-EP</span>
         </div>
       </a>
 
@@ -78,12 +81,31 @@
           </svg>
         </div>
         <h3 class="ob-feature-title">LLM 高效推理知识全景与英文先修学习路线</h3>
-        <p class="ob-feature-desc">精选 4 阶段英文大学公开课与开源教材，配独立 SVG 全景架构图，并与交互式演示文稿双向锚点直达。</p>
+        <p class="ob-feature-desc">精选 4 阶段 65 个已核验英文大学公开课、GPU 内核教程与开源生产框架文档，配六层 SVG 知识全景图并与演示双向直达。</p>
         <div class="ob-feature-tags">
-          <span>MIT 18.06</span>
-          <span>Stanford CS336</span>
+          <span>CS336</span>
+          <span>MIT 6.5940</span>
+          <span>CMU 11-868</span>
           <span>Scaling Book</span>
-          <span>OSTEP</span>
+        </div>
+      </a>
+
+      <a class="ob-feature-card ob-feature-card--gold" href="{{ "/posts/llm-inference-paper-list/" | relURL }}">
+        <div class="ob-feature-top">
+          <span class="ob-badge ob-badge--gold">2022–2026 · CURATED PAPERS</span>
+          <svg class="ob-feature-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="3.5" width="16" height="17" rx="2.2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M8 8.5H16M8 12.2H16M8 15.9H13" stroke="#f4bf44" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="15.8" cy="15.9" r="1.2" fill="#3ed6a8"/>
+          </svg>
+        </div>
+        <h3 class="ob-feature-title">LLM 高效推理精选论文清单与技术演进脉络</h3>
+        <p class="ob-feature-desc">按六层全栈架构梳理 T1 里程碑论文、2025–2026 前沿顶会与一线工程报告，配四轨演进时间轴 SVG 与六大开源框架横评。</p>
+        <div class="ob-feature-tags">
+          <span>T1 里程碑</span>
+          <span>2026 前沿</span>
+          <span>工程报告</span>
+          <span>六大框架</span>
         </div>
       </a>
     </div>
@@ -93,36 +115,41 @@
     <div class="ob-section-head">
       <h2 class="ob-section-title">
         <span class="ob-kicker">CHAPTER SERIES</span>
-        <span>PPT 分章精读 · 5 篇深度解读</span>
+        <span>PPT 分章精读 · 6 篇深度解读</span>
       </h2>
       <a class="ob-section-more" href="{{ "/posts/llm-inference-interactive-slides/" | relURL }}">演示总览 ↗</a>
     </div>
 
     <div class="ob-series-grid">
       <a class="ob-series-card ob-series-card--lapis" href="{{ "/posts/llm-inference-ch00-roofline-physics/" | relURL }}">
-        <span class="ob-badge ob-badge--lapis">CH 00 · P01–P03</span>
-        <h3 class="ob-series-title">物理瓶颈与 Roofline</h3>
-        <p class="ob-series-desc">端到端延迟拆解、I vs I* 算术强度拐点与 70B 数值算例。</p>
+        <span class="ob-badge ob-badge--lapis">CH 00 · P01–P04</span>
+        <h3 class="ob-series-title">物理瓶颈与推理经济</h3>
+        <p class="ob-series-desc">Hopper vs Blackwell Roofline 拐点算例、LRM 测试时扩展与 Agentic 成本建模。</p>
       </a>
       <a class="ob-series-card ob-series-card--emerald" href="{{ "/posts/llm-inference-ch01-data-level/" | relURL }}">
-        <span class="ob-badge ob-badge--emerald">CH 01 · P04–P07</span>
-        <h3 class="ob-series-title">数据级序列控制</h3>
-        <p class="ob-series-desc">信息熵剪枝、软提示折叠、结构化检索与思考预算帕累托前沿。</p>
+        <span class="ob-badge ob-badge--emerald">CH 01 · P05–P08</span>
+        <h3 class="ob-series-title">数据级与测试时计算</h3>
+        <p class="ob-series-desc">自信息剪枝、演化式 Agent 记忆、思考预算帕累托前沿与 XGrammar 文法约束。</p>
       </a>
-      <a class="ob-series-card ob-series-card--gold" href="{{ "/posts/llm-inference-ch02-model-level/" | relURL }}">
-        <span class="ob-badge ob-badge--gold">CH 02 · P08–P14</span>
-        <h3 class="ob-series-title">模型级架构与压缩</h3>
-        <p class="ob-series-desc">MoE 偏置均衡、MLA 矩阵吸收、DeltaNet 递推与正交旋转量化。</p>
+      <a class="ob-series-card ob-series-card--amethyst" href="{{ "/posts/llm-inference-ch02-model-level/" | relURL }}">
+        <span class="ob-badge ob-badge--amethyst">CH 02 · P09–P16</span>
+        <h3 class="ob-series-title">模型革新与超低比特</h3>
+        <p class="ob-series-desc">细粒度 MoE、MLA 吸收、NSA/MoBA、Gated DeltaNet 与 NVFP4/MXFP4 字节账本。</p>
       </a>
-      <a class="ob-series-card ob-series-card--clay" href="{{ "/posts/llm-inference-ch03a-inference-engine/" | relURL }}">
-        <span class="ob-badge ob-badge--clay">CH 3.1 · P15–P19</span>
-        <h3 class="ob-series-title">单机引擎与内核</h3>
-        <p class="ob-series-desc">Online Softmax、寄存器融合反量化、投机树推导与异步卸载。</p>
+      <a class="ob-series-card ob-series-card--gold" href="{{ "/posts/llm-inference-ch03-engine-kernels/" | relURL }}">
+        <span class="ob-badge ob-badge--gold">CH 03 · P17–P21</span>
+        <h3 class="ob-series-title">单机内核与并行解码</h3>
+        <p class="ob-series-desc">FA-3/4 与 FlashMLA、DeepGEMM/TileLang、EAGLE-3/MTP/dLLM 与异步分级卸载。</p>
       </a>
-      <a class="ob-series-card ob-series-card--lapis" href="{{ "/posts/llm-inference-ch03b-serving-and-hardware/" | relURL }}">
-        <span class="ob-badge ob-badge--lapis">CH 3.2 · P20–P26</span>
-        <h3 class="ob-series-title">分布式服务与硬件</h3>
-        <p class="ob-series-desc">分页虚拟显存、连续/分块调度、PD 解耦、EP 重叠与 HBM-PIM。</p>
+      <a class="ob-series-card ob-series-card--sky" href="{{ "/posts/llm-inference-ch04-distributed-serving/" | relURL }}">
+        <span class="ob-badge ob-badge--sky">CH 04 · P22–P28</span>
+        <h3 class="ob-series-title">分布式服务与 KV 池</h3>
+        <p class="ob-series-desc">Paged/Radix、PD/AF 解耦、Wide-EP DeepEP 重叠、全局 KV 池与六大开源框架横评。</p>
+      </a>
+      <a class="ob-series-card ob-series-card--clay" href="{{ "/posts/llm-inference-ch05-hardware-synergy/" | relURL }}">
+        <span class="ob-badge ob-badge--clay">CH 05 · P29–P32</span>
+        <h3 class="ob-series-title">硬件协同与正交综合</h3>
+        <p class="ob-series-desc">算力-带宽剪刀差、NVL72 超节点、HBM-PIM 近存边界与全栈顺序增量连乘。</p>
       </a>
     </div>
   </section>
