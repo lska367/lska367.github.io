@@ -1,0 +1,345 @@
+{
+  "title": "多租户大模型推理 KV 缓存管理优化：研究初期调研与立项汇报",
+  "edition": "2026 Research Kickoff · 15-Slide 4-Act Edition",
+  "total_slides": 15,
+  "verified_paper_count": 60,
+  "verified_corpus": {
+    "total_papers": 60,
+    "peer_reviewed_published": 50,
+    "arxiv_preprints": 10,
+    "open_source_systems": 15,
+    "traces_and_benchmarks": 20
+  },
+  "web_url": "https://lska367.github.io/slides/multi-tenant-kvcache/",
+  "companion_blog_url": "https://lska367.github.io/posts/multi-tenant-kvcache-slides/",
+  "roadmap_blog_url": "https://lska367.github.io/posts/multi-tenant-kvcache-learning-roadmap/",
+  "survey_blog_url": "https://lska367.github.io/posts/multi-tenant-kvcache-survey/",
+  "figures": {
+    "architecture_svg_url": "https://lska367.github.io/img/mt-kvcache-architecture.svg",
+    "taxonomy_svg_url": "https://lska367.github.io/img/mt-kvcache-taxonomy.svg",
+    "roadmap_svg_url": "https://lska367.github.io/img/mt-kvcache-roadmap.svg"
+  },
+  "deep_link_pattern": "https://lska367.github.io/slides/multi-tenant-kvcache/#s{1..15}",
+  "query_param_pattern": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide={1..15}",
+  "interactive_simulators": [
+    {
+      "slide": 4,
+      "id": "s4",
+      "name": "分级卸载带宽 vs. 本地重算物理盈亏平衡仿真器",
+      "models": [
+        "Llama-3-8B",
+        "Llama-3-70B (TP4)",
+        "Llama-2-13B (MHA)",
+        "GQA-MoE 235B/A22B"
+      ],
+      "controls": [
+        "model-preset",
+        "context-length-T",
+        "concurrent-tenants-C"
+      ],
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s4"
+    }
+  ],
+  "acts": [
+    {
+      "id": "act-01",
+      "num": 1,
+      "title": "问题空间、形式化建模与物理边界",
+      "title_en": "Problem Space, Formal Model & Physics Boundary",
+      "slide_range": "P01–P04",
+      "slides": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "summary": "界定多租户 KV 缓存与传统 OS/DB 缓存及单租户推理的四项结构差异，建立三目标帕累托优化模型，并通过交互式仿真器量化多租户并发争用下的带宽-重算盈亏平衡。"
+    },
+    {
+      "id": "act-02",
+      "num": 2,
+      "title": "60 篇核验文献全景与四大支柱深度综述",
+      "title_en": "60-Paper Panorama & Four-Pillar Taxonomy",
+      "slide_range": "P05–P09",
+      "slides": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "summary": "按四大支柱（调度公平与 SLO、分层卸载与分布式池、广义共享与侧信道安全、异构压缩与 Multi-LoRA 共管）系统梳理 50 篇顶会/期刊发表论文与 10 篇 arXiv 预印本。"
+    },
+    {
+      "id": "act-03",
+      "num": 3,
+      "title": "15 个生产开源系统断层与 20 个轨迹评测协议",
+      "title_en": "Production Systems Gap Matrix & Evaluation Protocol",
+      "slide_range": "P10–P11",
+      "slides": [
+        10,
+        11
+      ],
+      "summary": "横向核验 15 个单机引擎、分布式中间件与云原生控制平面在 R1–R6 六大需求上的横切空白，并给出基于 20 个轨迹/仿真器/工具的可复现组合评测协议与三维指标体系。"
+    },
+    {
+      "id": "act-04",
+      "num": 4,
+      "title": "研究空白、D1–D4 候选立项与 12 周执行路线",
+      "title_en": "Research Gaps, D1–D4 Proposals & 12-Week Execution Plan",
+      "slide_range": "P12–P15",
+      "slides": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "summary": "从四处横切结构空白提炼 D1–D4 四个可证伪候选选题，提供硬件/风险/顶会决策矩阵、三模块原型草图、E1–E4 动机证伪门控与 W1–W12 四阶段推进路线。"
+    }
+  ],
+  "candidate_directions": [
+    {
+      "id": "D1",
+      "name_en": "Joint Routing & Tiered KV Quota Control under Multi-Tenant SLOs",
+      "name_zh": "路由与分级配额协同控制",
+      "hardware_tier": "单机 4–8 卡 GPU + 大内存 + NVMe SSD",
+      "venues": [
+        "OSDI",
+        "SOSP",
+        "NSDI",
+        "EuroSys",
+        "ASPLOS",
+        "SIGMOD"
+      ],
+      "slide_url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s13",
+      "survey_url": "https://lska367.github.io/posts/multi-tenant-kvcache-survey/#d1"
+    },
+    {
+      "id": "D2",
+      "name_en": "Side-Channel-Bounded Multi-Tenant Prefix Sharing",
+      "name_zh": "侧信道有界的安全前缀共享",
+      "hardware_tier": "单机 1–4 卡 GPU（硬件门槛最低）",
+      "venues": [
+        "USENIX Security",
+        "NDSS",
+        "IEEE S&P",
+        "CCS",
+        "OSDI"
+      ],
+      "slide_url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s13",
+      "survey_url": "https://lska367.github.io/posts/multi-tenant-kvcache-survey/#d2"
+    },
+    {
+      "id": "D3",
+      "name_en": "Sensitivity- & SLO-Aware Heterogeneous KV Compression",
+      "name_zh": "SLO 与敏感度感知的异构压缩",
+      "hardware_tier": "单机 1–4 卡 GPU + 语义精度评测基准",
+      "venues": [
+        "MLSys",
+        "OSDI",
+        "NSDI",
+        "SIGCOMM",
+        "ICLR"
+      ],
+      "slide_url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s14",
+      "survey_url": "https://lska367.github.io/posts/multi-tenant-kvcache-survey/#d3"
+    },
+    {
+      "id": "D4",
+      "name_en": "Contention-Isolated Disaggregated PD KV Pooling",
+      "name_zh": "PD 分离池化下的争用隔离",
+      "hardware_tier": "多机 RDMA (IB/RoCE) GPU 集群（初期可辅以 LLMServingSim 2.0）",
+      "venues": [
+        "NSDI",
+        "SIGCOMM",
+        "FAST",
+        "OSDI",
+        "SOSP"
+      ],
+      "slide_url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s14",
+      "survey_url": "https://lska367.github.io/posts/multi-tenant-kvcache-survey/#d4"
+    }
+  ],
+  "slides": [
+    {
+      "num": 1,
+      "id": "s1",
+      "act_id": "act-01",
+      "act_title": "问题空间、形式化建模与物理边界",
+      "title": "封面：多租户 KV 缓存管理优化立项汇报",
+      "heading": "多租户大模型推理 KV 缓存管理优化：研究初期调研与立项汇报",
+      "summary": "60 篇核验文献 · 15 系统 · 20 轨迹 · D1–D4 提案",
+      "accent": "lapis",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s1",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=1"
+    },
+    {
+      "num": 2,
+      "id": "s2",
+      "act_id": "act-01",
+      "act_title": "问题空间、形式化建模与物理边界",
+      "title": "问题背景与架构争用边界",
+      "heading": "为什么多租户 KV 缓存区别于单机推理与传统 OS/DB 缓存？",
+      "summary": "四大本质差异 + 全栈三平面架构图",
+      "accent": "lapis",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s2",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=2"
+    },
+    {
+      "num": 3,
+      "id": "s3",
+      "act_id": "act-01",
+      "act_title": "问题空间、形式化建模与物理边界",
+      "title": "形式化多目标优化模型",
+      "heading": "多租户 KV 缓存管理的形式化多目标优化模型",
+      "summary": "租户契约、四级存储约束与三目标帕累托前沿",
+      "accent": "gold",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s3",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=3"
+    },
+    {
+      "num": 4,
+      "id": "s4",
+      "act_id": "act-01",
+      "act_title": "问题空间、形式化建模与物理边界",
+      "title": "带宽 vs 重算物理边界与交互仿真",
+      "heading": "分层卸载与本地重算的物理盈亏平衡（交互仿真）",
+      "summary": "4 类核验模型预设 + 上下文 T 与并发 C 实时仿真",
+      "accent": "gold",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s4",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=4"
+    },
+    {
+      "num": 5,
+      "id": "s5",
+      "act_id": "act-02",
+      "act_title": "60 篇核验文献全景与四大支柱深度综述",
+      "title": "文献全景与四支柱分类谱系",
+      "heading": "2023–2026 文献全景统计与四支柱分类谱系",
+      "summary": "60 篇年份/支柱分布 + 研究分类与权衡全景图",
+      "accent": "gold",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s5",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=5"
+    },
+    {
+      "num": 6,
+      "id": "s6",
+      "act_id": "act-02",
+      "act_title": "60 篇核验文献全景与四大支柱深度综述",
+      "title": "支柱一：公平调度、SLO 隔离与前缀路由",
+      "heading": "支柱一：公平调度、SLO 性能隔离与集群前缀路由",
+      "summary": "VTC → FairCache → FairInference → QoServe / LMetric",
+      "accent": "lapis",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s6",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=6"
+    },
+    {
+      "num": 7,
+      "id": "s7",
+      "act_id": "act-02",
+      "act_title": "60 篇核验文献全景与四大支柱深度综述",
+      "title": "支柱二：分级卸载、分布式 KV 池与热迁移",
+      "heading": "支柱二：分级卸载、分布式 KV 池与跨节点热迁移",
+      "summary": "Strata / DirectKV / Beluga / Mooncake / DualPath / SYMPHONY",
+      "accent": "sky",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s7",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=7"
+    },
+    {
+      "num": 8,
+      "id": "s8",
+      "act_id": "act-02",
+      "act_title": "60 篇核验文献全景与四大支柱深度综述",
+      "title": "支柱三：前缀共享与侧信道安全光谱",
+      "heading": "支柱三：广义前缀共享与跨租户侧信道安全隔离光谱",
+      "summary": "PROMPTPEEK / HijackKV / KV-Cloak / CacheSolidarity / SafeKV",
+      "accent": "clay",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s8",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=8"
+    },
+    {
+      "num": 9,
+      "id": "s9",
+      "act_id": "act-02",
+      "act_title": "60 篇核验文献全景与四大支柱深度综述",
+      "title": "支柱四：异构压缩与 Multi-LoRA 共管",
+      "heading": "支柱四：异构 KV 压缩与 Multi-LoRA / 多模型显存共管",
+      "summary": "CAKE / HACK / EVICPRESS / KVServe / SLoRA / ELORA / Prism",
+      "accent": "verdigris",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s9",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=9"
+    },
+    {
+      "num": 10,
+      "id": "s10",
+      "act_id": "act-03",
+      "act_title": "15 个生产开源系统断层与 20 个轨迹评测协议",
+      "title": "15 个生产开源系统能力断层矩阵",
+      "heading": "15 个主流开源生产系统多租户 KV 能力断层矩阵",
+      "summary": "引擎 / 中间件 / 控制平面在 R1–R6 的工程现状与空白",
+      "accent": "amethyst",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s10",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=10"
+    },
+    {
+      "num": 11,
+      "id": "s11",
+      "act_id": "act-03",
+      "act_title": "15 个生产开源系统断层与 20 个轨迹评测协议",
+      "title": "公开轨迹、仿真器与多租户评测协议",
+      "heading": "20 个公开轨迹、仿真器与标准化多租户评测协议",
+      "summary": "20 个核验工具分类 + 组合负载 W1–W4 + 标准化指标公式",
+      "accent": "sky",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s11",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=11"
+    },
+    {
+      "num": 12,
+      "id": "s12",
+      "act_id": "act-04",
+      "act_title": "研究空白、D1–D4 候选立项与 12 周执行路线",
+      "title": "研究空白与 D1–D4 候选决策矩阵",
+      "heading": "研究空白汇总与四个候选研究方向（D1–D4）决策矩阵",
+      "summary": "四处横切空白 → 硬件、技术栈、风险与周期综合对照",
+      "accent": "gold",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s12",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=12"
+    },
+    {
+      "num": 13,
+      "id": "s13",
+      "act_id": "act-04",
+      "act_title": "研究空白、D1–D4 候选立项与 12 周执行路线",
+      "title": "候选方向深度立项：D1 与 D2",
+      "heading": "候选方向深度立项（上）：D1 路由-配额协同 · D2 安全前缀共享",
+      "summary": "路由-分级配额协同控制 · 侧信道有界安全前缀共享",
+      "accent": "lapis",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s13",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=13"
+    },
+    {
+      "num": 14,
+      "id": "s14",
+      "act_id": "act-04",
+      "act_title": "研究空白、D1–D4 候选立项与 12 周执行路线",
+      "title": "候选方向深度立项：D3 与 D4",
+      "heading": "候选方向深度立项（下）：D3 异构压缩 · D4 PD 分离池隔离",
+      "summary": "SLO 与敏感度异构压缩 · PD 分离池化双平面争用隔离",
+      "accent": "verdigris",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s14",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=14"
+    },
+    {
+      "num": 15,
+      "id": "s15",
+      "act_id": "act-04",
+      "act_title": "研究空白、D1–D4 候选立项与 12 周执行路线",
+      "title": "12 周执行路线与 4 周切入计划",
+      "heading": "12 周研究执行路线、首月切入节奏与 W4 证伪门控",
+      "summary": "W1–W12 四阶段交付 + 首月读论文/代码节奏 + E1–E4 证伪判据",
+      "accent": "verdigris",
+      "url": "https://lska367.github.io/slides/multi-tenant-kvcache/#s15",
+      "query_url": "https://lska367.github.io/slides/multi-tenant-kvcache/?slide=15"
+    }
+  ]
+}

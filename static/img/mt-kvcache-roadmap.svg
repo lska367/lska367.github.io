@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="Early-Stage Research Execution Roadmap and D1 to D4 Pathways">
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", "Segoe UI", sans-serif;
+      }
+      .title { font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12.5px; font-weight: 400; fill: #64748B; }
+      .stage-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px; fill: #FFFFFF; }
+      .stage-en { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .stage-zh { font-size: 11px; font-weight: 500; fill: #475569; }
+      .card-en { font-size: 11.8px; font-weight: 700; fill: #0F172A; }
+      .card-zh { font-size: 10.5px; font-weight: 500; fill: #64748B; }
+      .chip-text { font-size: 10px; font-weight: 600; }
+      .dir-badge { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+      .dir-zh { font-size: 13px; font-weight: 700; fill: #0F172A; }
+      .dir-en { font-size: 11px; font-weight: 600; }
+      .metric-line { font-size: 10.2px; font-weight: 600; fill: #4338CA; }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1120" height="600" rx="14" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="1118" height="598" rx="13" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Early-Stage Research Execution Roadmap &amp; D1–D4 Pathways</text>
+  <text x="32" y="59" class="subtitle">多租户 KV Cache 课题前期 12 周推进流程（W1–W12）与四大候选研究方向</text>
+
+  <!-- =================================================================== -->
+  <!-- TOP TIMELINE BAR                                                    -->
+  <!-- =================================================================== -->
+  <rect x="32" y="78" width="196" height="30" rx="8" fill="#1D4ED8"/>
+  <text x="130" y="97" text-anchor="middle" class="stage-pill">STAGE 1  ·  W1–2</text>
+
+  <line x1="232" y1="93" x2="249" y2="93" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="254" y="78" width="376" height="30" rx="8" fill="#B45309"/>
+  <text x="442" y="97" text-anchor="middle" class="stage-pill">STAGE 2  ·  W3–4  (SELECTION &amp; D1–D4)</text>
+
+  <line x1="634" y1="93" x2="651" y2="93" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="656" y="78" width="202" height="30" rx="8" fill="#0F766E"/>
+  <text x="757" y="97" text-anchor="middle" class="stage-pill">STAGE 3  ·  W5–9</text>
+
+  <line x1="862" y1="93" x2="879" y2="93" stroke="#64748B" stroke-width="1.8" marker-end="url(#arr-slate)"/>
+
+  <rect x="884" y="78" width="204" height="30" rx="8" fill="#4F46E5"/>
+  <text x="986" y="97" text-anchor="middle" class="stage-pill">STAGE 4  ·  W10–12</text>
+
+  <!-- =================================================================== -->
+  <!-- STAGE 1 (W1-2): TRACE REPLAY & CHARACTERIZATION                     -->
+  <!-- =================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="32" y="120" width="196" height="422" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  </g>
+  <!-- Icon: Activity / Trace Waveform -->
+  <g transform="translate(46, 134)" stroke="#1D4ED8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="1,9 4,9 6,3 9,14 11,7 13,9 16,9"/>
+  </g>
+  <text x="68" y="144" class="stage-en">Trace Replay &amp;</text>
+  <text x="68" y="161" class="stage-en">Characterization</text>
+  <text x="46" y="179" class="stage-zh">生产轨迹回放与负载画像</text>
+
+  <!-- S1 Card 1: Production Traces -->
+  <rect x="44" y="192" width="172" height="106" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="56" y="212" class="card-en">Production Traces</text>
+  <text x="56" y="228" class="card-zh">真实前缀与突发到达轨迹</text>
+  <rect x="54" y="238" width="82" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="95" y="252.5" text-anchor="middle" class="chip-text" fill="#1D4ED8">Qwen-Bailian</text>
+  <rect x="142" y="238" width="64" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="174" y="252.5" text-anchor="middle" class="chip-text" fill="#1D4ED8">Mooncake</text>
+  <rect x="54" y="266" width="152" height="22" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="130" y="280.5" text-anchor="middle" class="chip-text" fill="#1D4ED8">ServeGen (ClientPool)</text>
+
+  <!-- S1 Card 2: Serving Baselines -->
+  <rect x="44" y="309" width="172" height="86" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="56" y="329" class="card-en">Serving Engines</text>
+  <text x="56" y="345" class="card-zh">基准推理引擎回放环境</text>
+  <rect x="54" y="357" width="72" height="24" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="90" y="372.5" text-anchor="middle" class="chip-text" fill="#1D4ED8">vLLM</text>
+  <rect x="132" y="357" width="74" height="24" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="169" y="372.5" text-anchor="middle" class="chip-text" fill="#1D4ED8">SGLang</text>
+
+  <!-- S1 Card 3: Characterization Outputs -->
+  <rect x="44" y="406" width="172" height="122" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="56" y="426" class="card-en">Bottleneck Profile</text>
+  <text x="56" y="442" class="card-zh">多租户核心瓶颈定位</text>
+  <circle cx="60" cy="462" r="2.5" fill="#1D4ED8"/>
+  <text x="70" y="466" font-size="10.5" font-weight="600" fill="#334155">Prefix Hit Skew</text>
+  <circle cx="60" cy="485" r="2.5" fill="#1D4ED8"/>
+  <text x="70" y="489" font-size="10.5" font-weight="600" fill="#334155">Noisy-Neighbor Drift</text>
+  <circle cx="60" cy="508" r="2.5" fill="#1D4ED8"/>
+  <text x="70" y="512" font-size="10.5" font-weight="600" fill="#334155">BW-Recompute Knee</text>
+
+  <!-- Arrow Stage 1 -> Stage 2 Selection Gate -->
+  <line x1="228" y1="168" x2="250" y2="168" stroke="#B45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+  <!-- =================================================================== -->
+  <!-- STAGE 2 (W3-4): BOTTLENECK VALIDATION & D1-D4 CANDIDATE PATHWAYS    -->
+  <!-- =================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="254" y="120" width="376" height="422" rx="12" fill="#FFFBEB" stroke="#B45309" stroke-width="1.5"/>
+  </g>
+
+  <!-- Stage 2 Top Gate Card -->
+  <rect x="266" y="132" width="352" height="68" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+  <!-- Gate Icon -->
+  <g transform="translate(278, 145)" stroke="#B45309" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="8,1 15,8 8,15 1,8"/>
+    <circle cx="8" cy="8" r="2" fill="#B45309"/>
+  </g>
+  <text x="301" y="156" class="stage-en">Bottleneck Validation &amp; Direction Selection</text>
+  <text x="301" y="178" class="stage-zh">受控争用复现与主攻方向定锚</text>
+  <rect x="544" y="165" width="62" height="20" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="575" y="178.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#92400E">W4 Gate</text>
+
+  <!-- Branching Spine from Gate into D1..D4 -->
+  <path d="M 282 200 L 282 494" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="282" y1="251" x2="298" y2="251" stroke="#B45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <line x1="282" y1="332" x2="298" y2="332" stroke="#B45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <line x1="282" y1="413" x2="298" y2="413" stroke="#B45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+  <line x1="282" y1="494" x2="298" y2="494" stroke="#B45309" stroke-width="1.6" marker-end="url(#arr-amber)"/>
+
+  <!-- Direction D1 (Blue) -->
+  <rect x="302" y="215" width="302" height="72" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="313" y="229" width="38" height="44" rx="8" fill="#1D4ED8"/>
+  <text x="332" y="255" text-anchor="middle" class="dir-badge">D1</text>
+  <text x="362" y="245" class="dir-zh">路由与分级配额协同控制</text>
+  <text x="362" y="268" class="dir-en" fill="#1D4ED8">Joint Routing &amp; Tiered Quota</text>
+
+  <!-- Direction D2 (Coral) -->
+  <rect x="302" y="296" width="302" height="72" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.5"/>
+  <rect x="313" y="310" width="38" height="44" rx="8" fill="#BE123C"/>
+  <text x="332" y="336" text-anchor="middle" class="dir-badge">D2</text>
+  <text x="362" y="326" class="dir-zh">侧信道有界的安全前缀共享</text>
+  <text x="362" y="349" class="dir-en" fill="#BE123C">Side-Channel-Bounded Sharing</text>
+
+  <!-- Direction D3 (Teal) -->
+  <rect x="302" y="377" width="302" height="72" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <rect x="313" y="391" width="38" height="44" rx="8" fill="#0F766E"/>
+  <text x="332" y="417" text-anchor="middle" class="dir-badge">D3</text>
+  <text x="362" y="407" class="dir-zh">SLO 与敏感度感知异构压缩</text>
+  <text x="362" y="430" class="dir-en" fill="#0F766E">Heterogeneous KV Compression</text>
+
+  <!-- Direction D4 (Indigo) -->
+  <rect x="302" y="458" width="302" height="72" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="313" y="472" width="38" height="44" rx="8" fill="#4F46E5"/>
+  <text x="332" y="498" text-anchor="middle" class="dir-badge">D4</text>
+  <text x="362" y="488" class="dir-zh">PD 分离池化下的争用隔离</text>
+  <text x="362" y="511" class="dir-en" fill="#4F46E5">PD Pool Contention Isolation</text>
+
+  <!-- Converging Collector Bus inside Stage 2 -> single exit arrow into Stage 3 -->
+  <path d="M 604 251 L 617 251 M 604 332 L 617 332 M 604 413 L 617 413 M 604 494 L 617 494 M 617 251 L 617 494" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="617" y1="332" x2="652" y2="332" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- =================================================================== -->
+  <!-- STAGE 3 (W5-9): CONTROL / DATA-PLANE PROTOTYPE                      -->
+  <!-- =================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="656" y="120" width="202" height="422" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  </g>
+  <!-- Icon: Modular Blocks -->
+  <g transform="translate(670, 134)" stroke="#0F766E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="1" width="6" height="6" rx="1"/>
+    <rect x="9" y="1" width="6" height="6" rx="1"/>
+    <rect x="1" y="9" width="6" height="6" rx="1"/>
+    <rect x="9" y="9" width="6" height="6" rx="1"/>
+  </g>
+  <text x="692" y="144" class="stage-en">Control / Data-Plane</text>
+  <text x="692" y="161" class="stage-en">Prototype</text>
+  <text x="670" y="179" class="stage-zh">核心机制与原型系统实现</text>
+
+  <!-- S3 Card 1 -->
+  <rect x="668" y="192" width="178" height="102" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+  <text x="680" y="212" class="card-en">Control-Plane Hook</text>
+  <text x="680" y="228" class="card-zh">路由、配额与安全域插件</text>
+  <rect x="678" y="239" width="158" height="21" rx="5" fill="#F0FDFA"/>
+  <text x="757" y="253" text-anchor="middle" class="chip-text" fill="#0F766E">Fair Quota / Router Policy</text>
+  <rect x="678" y="264" width="158" height="21" rx="5" fill="#F0FDFA"/>
+  <text x="757" y="278" text-anchor="middle" class="chip-text" fill="#0F766E">Tenant Admission &amp; Salt</text>
+
+  <!-- S3 Card 2 -->
+  <rect x="668" y="306" width="178" height="102" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+  <text x="680" y="326" class="card-en">Data-Plane Engine</text>
+  <text x="680" y="342" class="card-zh">显存池、分级卸载与压缩核</text>
+  <rect x="678" y="353" width="158" height="21" rx="5" fill="#F0FDFA"/>
+  <text x="757" y="367" text-anchor="middle" class="chip-text" fill="#0F766E">HBM / DRAM / RDMA Pool</text>
+  <rect x="678" y="378" width="158" height="21" rx="5" fill="#F0FDFA"/>
+  <text x="757" y="392" text-anchor="middle" class="chip-text" fill="#0F766E">Adaptive Evict / Compress</text>
+
+  <!-- S3 Card 3 -->
+  <rect x="668" y="419" width="178" height="109" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+  <text x="680" y="438" class="card-en">Ablation Harness</text>
+  <text x="680" y="454" class="card-zh">可复现基线与消融开关</text>
+  <circle cx="684" cy="472" r="2.5" fill="#0F766E"/>
+  <text x="694" y="476" font-size="10.5" font-weight="600" fill="#334155">Global Share Upper Bound</text>
+  <circle cx="684" cy="492" r="2.5" fill="#0F766E"/>
+  <text x="694" y="496" font-size="10.5" font-weight="600" fill="#334155">Static Isolation Baseline</text>
+  <circle cx="684" cy="512" r="2.5" fill="#0F766E"/>
+  <text x="694" y="516" font-size="10.5" font-weight="600" fill="#334155">vLLM / SGLang Integration</text>
+
+  <!-- Arrow Stage 3 -> Stage 4 -->
+  <line x1="858" y1="332" x2="880" y2="332" stroke="#4F46E5" stroke-width="2" marker-end="url(#arr-indigo)"/>
+
+  <!-- =================================================================== -->
+  <!-- STAGE 4 (W10-12): MULTI-METRIC EVALUATION                           -->
+  <!-- =================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="884" y="120" width="204" height="422" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  </g>
+  <!-- Icon: Chart Bars -->
+  <g transform="translate(898, 134)" stroke="#4F46E5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="1" y1="15" x2="15" y2="15"/>
+    <rect x="2.5" y="9" width="2.8" height="6"/>
+    <rect x="6.8" y="5" width="2.8" height="10"/>
+    <rect x="11.1" y="2" width="2.8" height="13"/>
+  </g>
+  <text x="920" y="144" class="stage-en">Multi-Metric</text>
+  <text x="920" y="161" class="stage-en">Evaluation</text>
+  <text x="898" y="179" class="stage-zh">四维帕累托指标评测验证</text>
+
+  <!-- S4 Metric 1: SLO -->
+  <rect x="896" y="192" width="180" height="76" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="908" y="212" class="card-en">1. SLO Attainment</text>
+  <text x="908" y="229" class="card-zh">分档达标率与有效吞吐</text>
+  <rect x="906" y="238" width="160" height="21" rx="5" fill="#EEF2FF"/>
+  <text x="986" y="252" text-anchor="middle" class="metric-line">TTFT / ITL P99 · Goodput</text>
+
+  <!-- S4 Metric 2: Fairness -->
+  <rect x="896" y="277" width="180" height="76" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="908" y="297" class="card-en">2. Fairness</text>
+  <text x="908" y="314" class="card-zh">跨租户均衡与防饥饿界</text>
+  <rect x="906" y="323" width="160" height="21" rx="5" fill="#EEF2FF"/>
+  <text x="986" y="337" text-anchor="middle" class="metric-line">Jain Index · Max Slowdown</text>
+
+  <!-- S4 Metric 3: Isolation -->
+  <rect x="896" y="362" width="180" height="76" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="908" y="382" class="card-en">3. Isolation</text>
+  <text x="908" y="399" class="card-zh">噪声邻居与侧信道安全界</text>
+  <rect x="906" y="408" width="160" height="21" rx="5" fill="#FFF1F2"/>
+  <text x="986" y="422" text-anchor="middle" font-size="10.2" font-weight="600" fill="#BE123C">Noisy-Neighbor · Leakage</text>
+
+  <!-- S4 Metric 4: Efficiency -->
+  <rect x="896" y="447" width="180" height="81" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="908" y="467" class="card-en">4. Efficiency</text>
+  <text x="908" y="484" class="card-zh">分级命中率、带宽与精度</text>
+  <rect x="906" y="494" width="160" height="22" rx="5" fill="#EEF2FF"/>
+  <text x="986" y="508.5" text-anchor="middle" class="metric-line">Hit Rate · BW · Accuracy</text>
+
+  <!-- =================================================================== -->
+  <!-- BOTTOM ITERATIVE FEEDBACK LOOP                                      -->
+  <!-- =================================================================== -->
+  <path d="M 986 542 L 986 574 L 442 574 L 442 546" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr-slate)"/>
+  <line x1="757" y1="574" x2="757" y2="546" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arr-slate)"/>
+  <rect x="526" y="562" width="376" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="714" y="578" text-anchor="middle" font-size="10.8" font-weight="600" fill="#475569">Iterative Pareto &amp; Bottleneck Refinement  ·  闭环消融调优</text>
+</svg>

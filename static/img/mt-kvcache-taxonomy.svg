@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="Multi-Tenant KV Cache Research Taxonomy and Core Tradeoff Space">
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", "Segoe UI", sans-serif;
+      }
+      .title { font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .subtitle { font-size: 12.5px; font-weight: 400; fill: #64748B; }
+      .track-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; }
+      .pillar-en { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+      .pillar-zh { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .sub-en { font-size: 11.8px; font-weight: 700; fill: #0F172A; }
+      .sub-zh { font-size: 10.5px; font-weight: 500; fill: #64748B; }
+      .anchor-tag { font-size: 10.2px; font-weight: 600; }
+      .axis-en { font-size: 11.6px; font-weight: 700; fill: #0F172A; }
+      .axis-zh { font-size: 10.8px; font-weight: 500; fill: #475569; }
+      .pole-text { font-size: 9.8px; font-weight: 600; fill: #334155; }
+    </style>
+
+    <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1120" height="620" rx="14" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="1118" height="618" rx="13" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Multi-Tenant KV Cache Research Taxonomy &amp; Core Tradeoff Space</text>
+  <text x="32" y="59" class="subtitle">多租户 KV Cache 四大研究脉络与底层系统权衡轴（2023–2026 代表性文献映射）</text>
+
+  <!-- Corpus Pill -->
+  <rect x="866" y="25" width="222" height="30" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="882" cy="40" r="4" fill="#1D4ED8"/>
+  <circle cx="894" cy="40" r="4" fill="#4F46E5"/>
+  <circle cx="906" cy="40" r="4" fill="#BE123C"/>
+  <circle cx="918" cy="40" r="4" fill="#0F766E"/>
+  <text x="932" y="44" font-size="11" font-weight="600" fill="#334155">4 Tracks · 4 Core Axes</text>
+
+  <!-- =================================================================== -->
+  <!-- PILLAR 1: SCHEDULING, FAIRNESS & SLO ISOLATION (BLUE)               -->
+  <!-- =================================================================== -->
+  <g filter="url(#soft-shadow)">
+    <rect x="32" y="80" width="252" height="322" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  </g>
+  <!-- Icon: Balance Scales / Queue -->
+  <g transform="translate(46, 94)" stroke="#1D4ED8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="2" y1="4" x2="14" y2="4"/>
+    <line x1="8" y1="2" x2="8" y2="14"/>
+    <line x1="4" y1="14" x2="12" y2="14"/>
+    <path d="M 2 4 L 0.5 9 L 4.5 9 Z"/>
+    <path d="M 14 4 L 11.5 9 L 15.5 9 Z"/>
+  </g>
+  <text x="68" y="104" class="track-badge" fill="#1D4ED8">TRACK 1 · CONTROL PLANE</text>
+  <text x="46" y="125" class="pillar-en">Scheduling, Fairness &amp; SLO</text>
+  <text x="46" y="142" class="pillar-zh">调度、公平性与 SLO 隔离</text>
+
+  <!-- Sub 1.1 -->
+  <rect x="44" y="154" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="56" y="173" class="sub-en">Fairness &amp; Latency Bound</text>
+  <text x="56" y="189" class="sub-zh">多维缓存公平与瞬时延迟界</text>
+  <rect x="54" y="198" width="208" height="21" rx="5" fill="#EFF6FF"/>
+  <text x="158" y="212" text-anchor="middle" class="anchor-tag" fill="#1D4ED8">VTC · FairCache · FairInference</text>
+
+  <!-- Sub 1.2 -->
+  <rect x="44" y="235" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="56" y="254" class="sub-en">SLO &amp; Preemption Control</text>
+  <text x="56" y="270" class="sub-zh">混部 SLO 保障与细粒度抢占</text>
+  <rect x="54" y="279" width="208" height="21" rx="5" fill="#EFF6FF"/>
+  <text x="158" y="293" text-anchor="middle" class="anchor-tag" fill="#1D4ED8">QoServe · Libra · FastServe</text>
+
+  <!-- Sub 1.3 -->
+  <rect x="44" y="316" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.3"/>
+  <text x="56" y="335" class="sub-en">Prefix Routing &amp; Attribution</text>
+  <text x="56" y="351" class="sub-zh">前缀感知路由与微秒级归因</text>
+  <rect x="54" y="360" width="208" height="21" rx="5" fill="#EFF6FF"/>
+  <text x="158" y="374" text-anchor="middle" class="anchor-tag" fill="#1D4ED8">Preble · LMetric · LLMVisor</text>
+
+  <!-- =================================================================== -->
+  <!-- PILLAR 2: TIERED & DISAGGREGATED KV POOLS (INDIGO)                  -->
+  <!-- =================================================================== -->
+  <g filter="url(#soft-shadow)">
+    <rect x="300" y="80" width="252" height="322" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  </g>
+  <!-- Icon: Tiered Layers -->
+  <g transform="translate(314, 94)" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="8,1 15,5 8,9 1,5"/>
+    <polyline points="1,9 8,13 15,9"/>
+    <polyline points="1,13 8,17 15,13"/>
+  </g>
+  <text x="336" y="104" class="track-badge" fill="#4F46E5">TRACK 2 · STORAGE PLANE</text>
+  <text x="314" y="125" class="pillar-en">Tiered &amp; Disaggregated Pools</text>
+  <text x="314" y="142" class="pillar-zh">分层卸载与分布式 KV 池</text>
+
+  <!-- Sub 2.1 -->
+  <rect x="312" y="154" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="324" y="173" class="sub-en">Tiered Offload &amp; Interconnect</text>
+  <text x="324" y="189" class="sub-zh">DRAM/SSD/CXL/C2C 零拷贝</text>
+  <rect x="322" y="198" width="208" height="21" rx="5" fill="#EEF2FF"/>
+  <text x="426" y="212" text-anchor="middle" class="anchor-tag" fill="#4F46E5">Strata · Beluga · DirectKV</text>
+
+  <!-- Sub 2.2 -->
+  <rect x="312" y="235" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="324" y="254" class="sub-en">Distributed Pool &amp; PD I/O</text>
+  <text x="324" y="270" class="sub-zh">全局池化与双路径网卡收割</text>
+  <rect x="322" y="279" width="208" height="21" rx="5" fill="#EEF2FF"/>
+  <text x="426" y="293" text-anchor="middle" class="anchor-tag" fill="#4F46E5">Mooncake · LMCache · DualPath</text>
+
+  <!-- Sub 2.3 -->
+  <rect x="312" y="316" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.3"/>
+  <text x="324" y="335" class="sub-en">Live Migration &amp; Co-Schedule</text>
+  <text x="324" y="351" class="sub-zh">跨实例热迁移与存算双向协同</text>
+  <rect x="322" y="360" width="208" height="21" rx="5" fill="#EEF2FF"/>
+  <text x="426" y="374" text-anchor="middle" class="anchor-tag" fill="#4F46E5">Llumnix · SYMPHONY · Bidaw</text>
+
+  <!-- =================================================================== -->
+  <!-- PILLAR 3: PREFIX SHARING & SECURITY ISOLATION (CORAL)               -->
+  <!-- =================================================================== -->
+  <g filter="url(#soft-shadow)">
+    <rect x="568" y="80" width="252" height="322" rx="12" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.5"/>
+  </g>
+  <!-- Icon: Shield -->
+  <g transform="translate(582, 93)" stroke="#BE123C" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 7.5 1 L 14 3.5 L 14 8.5 C 14 12.2 11.2 14.8 7.5 16 C 3.8 14.8 1 12.2 1 8.5 L 1 3.5 Z"/>
+    <polyline points="4.8,8.5 6.8,10.5 10.6,6.5"/>
+  </g>
+  <text x="604" y="104" class="track-badge" fill="#BE123C">TRACK 3 · TRUST BOUNDARY</text>
+  <text x="582" y="125" class="pillar-en">Prefix Sharing &amp; Security</text>
+  <text x="582" y="142" class="pillar-zh">跨租户前缀共享与安全隔离</text>
+
+  <!-- Sub 3.1 -->
+  <rect x="580" y="154" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.3"/>
+  <text x="592" y="173" class="sub-en">Cross-Tenant Attack Surface</text>
+  <text x="592" y="189" class="sub-zh">时序侧信道探测与 PIC 静默劫持</text>
+  <rect x="590" y="198" width="208" height="21" rx="5" fill="#FFF1F2"/>
+  <text x="694" y="212" text-anchor="middle" class="anchor-tag" fill="#BE123C">PROMPTPEEK · HijackKV</text>
+
+  <!-- Sub 3.2 -->
+  <rect x="580" y="235" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.3"/>
+  <text x="592" y="254" class="sub-en">Selective &amp; Cloaked Defense</text>
+  <text x="592" y="270" class="sub-zh">混淆编码与监测驱动选择性隔离</text>
+  <rect x="590" y="279" width="208" height="21" rx="5" fill="#FFF1F2"/>
+  <text x="694" y="293" text-anchor="middle" class="anchor-tag" fill="#BE123C">KV-Cloak · SCX · CacheSolidarity</text>
+
+  <!-- Sub 3.3 -->
+  <rect x="580" y="316" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.3"/>
+  <text x="592" y="335" class="sub-en">Generalized Prefix Reuse</text>
+  <text x="592" y="351" class="sub-zh">基数树、非前缀融合与跨变体复用</text>
+  <rect x="590" y="360" width="208" height="21" rx="5" fill="#FFF1F2"/>
+  <text x="694" y="374" text-anchor="middle" class="anchor-tag" fill="#BE123C">RadixAttention · CacheBlend · SafeKV</text>
+
+  <!-- =================================================================== -->
+  <!-- PILLAR 4: HETEROGENEOUS COMPRESSION & MULTI-LORA (TEAL)             -->
+  <!-- =================================================================== -->
+  <g filter="url(#soft-shadow)">
+    <rect x="836" y="80" width="252" height="322" rx="12" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.5"/>
+  </g>
+  <!-- Icon: Compression Arrows / Blocks -->
+  <g transform="translate(850, 94)" stroke="#0F766E" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4.5" y="4.5" width="7" height="7" rx="1"/>
+    <polyline points="1,1 4,4"/>
+    <polyline points="15,1 12,4"/>
+    <polyline points="1,15 4,12"/>
+    <polyline points="15,15 12,12"/>
+  </g>
+  <text x="872" y="104" class="track-badge" fill="#0F766E">TRACK 4 · MEMORY &amp; ADAPTERS</text>
+  <text x="850" y="125" class="pillar-en">Compression &amp; Multi-LoRA</text>
+  <text x="850" y="142" class="pillar-zh">异构压缩与多租户模型共置</text>
+
+  <!-- Sub 4.1 -->
+  <rect x="848" y="154" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+  <text x="860" y="173" class="sub-en">Adaptive KV Compression</text>
+  <text x="860" y="189" class="sub-zh">带宽自适应与压缩域同态加速</text>
+  <rect x="858" y="198" width="208" height="21" rx="5" fill="#F0FDFA"/>
+  <text x="962" y="212" text-anchor="middle" class="anchor-tag" fill="#0F766E">CacheGen · HACK · KVServe</text>
+
+  <!-- Sub 4.2 -->
+  <rect x="848" y="235" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+  <text x="860" y="254" class="sub-en">Layer &amp; Tier-Aware Eviction</text>
+  <text x="860" y="270" class="sub-zh">跨层级联预算与压缩驱逐联合</text>
+  <rect x="858" y="279" width="208" height="21" rx="5" fill="#F0FDFA"/>
+  <text x="962" y="293" text-anchor="middle" class="anchor-tag" fill="#0F766E">CAKE · EVICPRESS · IMPRESS</text>
+
+  <!-- Sub 4.3 -->
+  <rect x="848" y="316" width="228" height="72" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3"/>
+  <text x="860" y="335" class="sub-en">Multi-LoRA &amp; Multi-LLM Pool</text>
+  <text x="860" y="351" class="sub-zh">统一分页、依赖换入与显存气球</text>
+  <rect x="858" y="360" width="208" height="21" rx="5" fill="#F0FDFA"/>
+  <text x="962" y="374" text-anchor="middle" class="anchor-tag" fill="#0F766E">S-LoRA · ELORA · Prism</text>
+
+  <!-- =================================================================== -->
+  <!-- MIDDLE COUPLING BAND & VERTICAL ARROWS                              -->
+  <!-- =================================================================== -->
+  <!-- Pillars -> Coupling Bus -->
+  <line x1="158" y1="402" x2="158" y2="425" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="426" y1="402" x2="426" y2="425" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <line x1="694" y1="402" x2="694" y2="425" stroke="#BE123C" stroke-width="1.8" marker-end="url(#arr-coral)"/>
+  <line x1="962" y1="402" x2="962" y2="425" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- Coupling Bus -->
+  <rect x="32" y="428" width="1056" height="32" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="560" y="448" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">CROSS-LAYER MULTI-TENANT COUPLING BUS  ·  多租户跨层系统权衡映射面</text>
+
+  <!-- Coupling Bus -> Tradeoff Axes -->
+  <line x1="158" y1="460" x2="158" y2="483" stroke="#1D4ED8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <line x1="426" y1="460" x2="426" y2="483" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arr-indigo)"/>
+  <line x1="694" y1="460" x2="694" y2="483" stroke="#BE123C" stroke-width="1.8" marker-end="url(#arr-coral)"/>
+  <line x1="962" y1="460" x2="962" y2="483" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+  <!-- =================================================================== -->
+  <!-- BOTTOM ROW: 4 FUNDAMENTAL TRADEOFF AXES                             -->
+  <!-- =================================================================== -->
+
+  <!-- Tradeoff 1: Throughput vs Fairness -->
+  <g filter="url(#soft-shadow)">
+    <rect x="32" y="486" width="252" height="112" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  </g>
+  <rect x="44" y="497" width="76" height="18" rx="4" fill="#EFF6FF"/>
+  <text x="82" y="509.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">TRADEOFF 1</text>
+  <text x="44" y="532" class="axis-en">Throughput vs Fairness</text>
+  <text x="44" y="549" class="axis-zh">集群吞吐效率 vs 多租户公平隔离</text>
+  <!-- Balance Bar -->
+  <line x1="130" y1="574" x2="186" y2="574" stroke="#B45309" stroke-width="1.6" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <polygon points="158,568 164,574 158,580 152,574" fill="#1D4ED8"/>
+  <text x="44" y="578" class="pole-text">Goodput</text>
+  <text x="272" y="578" text-anchor="end" class="pole-text">Tail Bound</text>
+
+  <!-- Tradeoff 2: Bandwidth vs Recompute -->
+  <g filter="url(#soft-shadow)">
+    <rect x="300" y="486" width="252" height="112" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+  </g>
+  <rect x="312" y="497" width="76" height="18" rx="4" fill="#EEF2FF"/>
+  <text x="350" y="509.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4F46E5">TRADEOFF 2</text>
+  <text x="312" y="532" class="axis-en">Bandwidth vs Recompute</text>
+  <text x="312" y="549" class="axis-zh">分级加载带宽 vs 预填充重算拐点</text>
+  <!-- Balance Bar -->
+  <line x1="398" y1="574" x2="454" y2="574" stroke="#B45309" stroke-width="1.6" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <polygon points="426,568 432,574 426,580 420,574" fill="#4F46E5"/>
+  <text x="312" y="578" class="pole-text">Offload I/O</text>
+  <text x="540" y="578" text-anchor="end" class="pole-text">Prefill FLOPs</text>
+
+  <!-- Tradeoff 3: Cache Reuse vs Side-Channel Bound -->
+  <g filter="url(#soft-shadow)">
+    <rect x="568" y="486" width="252" height="112" rx="10" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.5"/>
+  </g>
+  <rect x="580" y="497" width="76" height="18" rx="4" fill="#FFF1F2"/>
+  <text x="618" y="509.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#BE123C">TRADEOFF 3</text>
+  <text x="580" y="532" class="axis-en">Cache Reuse vs Side-Channel Bound</text>
+  <text x="580" y="549" class="axis-zh">跨租户前缀复用 vs 侧信道安全界</text>
+  <!-- Balance Bar -->
+  <line x1="666" y1="574" x2="722" y2="574" stroke="#B45309" stroke-width="1.6" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <polygon points="694,568 700,574 694,580 688,574" fill="#BE123C"/>
+  <text x="580" y="578" class="pole-text">Prefix Hit</text>
+  <text x="808" y="578" text-anchor="end" class="pole-text">Leakage Bound</text>
+
+  <!-- Tradeoff 4: Compression vs Accuracy -->
+  <g filter="url(#soft-shadow)">
+    <rect x="836" y="486" width="252" height="112" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  </g>
+  <rect x="848" y="497" width="76" height="18" rx="4" fill="#F0FDFA"/>
+  <text x="886" y="509.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E">TRADEOFF 4</text>
+  <text x="848" y="532" class="axis-en">Compression vs Accuracy</text>
+  <text x="848" y="549" class="axis-zh">异构显存压缩率 vs 生成质量下界</text>
+  <!-- Balance Bar -->
+  <line x1="934" y1="574" x2="990" y2="574" stroke="#B45309" stroke-width="1.6" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+  <polygon points="962,568 968,574 962,580 956,574" fill="#0F766E"/>
+  <text x="848" y="578" class="pole-text">KV Saving</text>
+  <text x="1076" y="578" text-anchor="end" class="pole-text">Quality SLO</text>
+</svg>
